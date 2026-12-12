@@ -1,0 +1,102 @@
+% A bilingual four-page report. Run XeLaTeX on figures.tex before compiling this file.
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=19mm,top=19mm,bottom=18mm,headheight=13pt,headsep=4.5mm,footskip=8mm]{geometry}
+\usepackage{graphicx,booktabs,fancyhdr}
+\input{style.tex}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.3pt}
+\fancyhead[L]{\typesize{8.8}RiichiForge \bi{and}{与} MahJax 0.3.4}
+\fancyhead[R]{\typesize{8.8}\bi{Performance measurements}{性能测量}\qquad 2026-12-12}
+\fancyfoot[C]{\typesize{9.5}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\heading}[1]{%
+  {\centering\typesize{15.2}\bfseries #1\par}\vspace{2.7mm}}
+\newcommand{\plotpage}[1]{\par\nointerlineskip\includegraphics[width=\linewidth,page=#1]{figures.pdf}\par}
+\newcommand{\captionline}[2]{{\centering\typesize{9.5}\textbf{#1}\enspace #2\par}\vspace{1.3mm}}
+\newcommand{\bodytext}[1]{{\fontsize{10}{13}\selectfont #1\par}}
+\newcommand{\note}[1]{{\color{muted}\fontsize{9}{11.8}\selectfont #1\par}}
+\newcommand{\thlabel}[1]{{\bfseries #1}}
+\newcommand{\envtable}{%
+\captionline{\bi{Table 1}{表 1}}{\bi{Environment rates in millions of decisions per second}{规则推进吞吐，单位为每秒百万次决策}}
+{\typesize{8.4}\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+ & &\multicolumn{2}{c}{\thlabel{MahJax}} &\multicolumn{2}{c}{\thlabel{RiichiForge CPU}}
+ &\multicolumn{2}{c}{\thlabel{RiichiForge CUDA}} &\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+\bi{Tables}{桌数} & \bi{Decisions}{决策数} &
+\bi{Median}{中位数} & \bi{[min, max]}{[最小值，最大值]} &
+\bi{Median}{中位数} & \bi{[min, max]}{[最小值，最大值]} &
+\bi{Median}{中位数} & \bi{[min, max]}{[最小值，最大值]} & $S$\\
+\midrule
+\EnvironmentRows
+\bottomrule
+\end{tabular*}\par}}
+\newcommand{\ppotable}{%
+\captionline{\bi{Table 2}{表 2}}{\bi{Paired throughput in millions of decisions per second}{配对吞吐，单位为每秒百万次决策}}
+{\typesize{9.2}\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+&&\multicolumn{3}{c}{\thlabel{\bi{Rollout}{轨迹采集}}}
+&\multicolumn{3}{c}{\thlabel{\bi{End-to-end PPO}{端到端 PPO}}}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+\bi{Tables}{桌数} & \bi{Decisions}{决策数} & MahJax & RiichiForge & $S$ & MahJax & RiichiForge & $S$\\
+\midrule
+\TrainingRows
+\bottomrule
+\end{tabular*}\par}}
+\newcommand{\environmentPage}[2]{%
+\heading{\bi{RiichiForge and MahJax on a single GPU}{RiichiForge 与 MahJax 单卡性能对比}}
+\bodytext{\bi{On one \GPU\ GPU with CUDA 12.8, RiichiForge achieved \EnvRatio$\times$ the environment throughput of MahJax at 4,096 tables. With a shared PyTorch policy, rollout reached \RollRatio$\times$ and end-to-end PPO reached \PPORatio$\times$. Each ratio compares the same workload across backends.}{在单张 \GPU{} 显卡（CUDA 12.8）上并行运行 4,096 桌时，RiichiForge 的环境吞吐量为 MahJax 的 \EnvRatio{} 倍。接入相同 PyTorch 策略后，采集和端到端 PPO 吞吐量分别为其 \RollRatio{} 倍和 \PPORatio{} 倍。}}
+\vfill
+\plotpage{#1}
+\note{\bi{Environment steps use a mixed legal policy. Rollout and PPO use a shared MLP. Each run plays complete four-player red-fives hanchans with automatic round transitions. Counts include forced moves and passes, excluding padding.}{规则推进使用混合合法策略。采集和 PPO 共用同一个多层感知机。双方都打完整四人赤牌半庄并自动换局，计入强制动作和过牌，排除终局后的填充步。}}
+\vfill
+\plotpage{#2}
+\note{\bi{CPU and CUDA matched the reference on \Prompts\ checked decisions in \Matches\ hanchans. The three timed datasets are a subset of those matches. Playing strength was outside this experiment.}{CPU 和 CUDA 分别在 \Matches{} 场半庄中核对了 \Prompts{} 次决策，所检查的字段均与参考一致。表 1 只计其中三组混合策略对局。本实验未评估牌力。}}
+\vfill
+\envtable
+\vspace{2mm}
+\bodytext{\bi{With $N$ active decisions and elapsed times $t_i$ in seconds, the environment rate and speedup are}{设有效决策数为 $N$，第 $i$ 次计时为 $t_i$ 秒。环境吞吐和相对于 MahJax 的加速比为}}
+\[
+ R_{\mathrm{env}}=\frac{N}{10^6\,\operatorname{median}_{i}(t_i)},\qquad
+ S=\frac{R_{\mathrm{RiichiForge\ CUDA}}}{R_{\mathrm{MahJax}}}.
+\]
+\note{\bi{The ranges cover five GPU or three 16-thread CPU timings after warm-up. The host used an AMD EPYC 9335. JAX 0.7.2 advances a batch until its last table ends. CUDA advances each table in one thread. Scheduling and wall handling differ.}{表中区间为预热后的实测范围。GPU 重复计时 5 次，CPU（AMD EPYC 9335，16 线程）重复 3 次。JAX 0.7.2 批量推进至最后一桌结束，CUDA 每线程推进一桌。计时包含调度和发牌。}}
+\newpage}
+\newcommand{\trainingPage}[2]{%
+\heading{\bi{PPO training throughput and elapsed time}{PPO 训练吞吐量与耗时分解}}
+\bodytext{\bi{Both backends used the same 120,408-parameter FP32 network, paired walls, sampling draws, per-seat GAE and two PPO epochs with Adam. All 20 paired updates matched on trajectory, table index, final points and updated weight hashes.}{两端使用相同的 FP32 网络（120,408 个参数）、牌山和采样随机数，按座位计算 GAE，每轮用 Adam 对同一批样本训练两遍。20 轮配对更新的轨迹、桌号、终局点数和更新后权重的哈希均一致。}}
+\vfill
+\plotpage{#1}
+\vfill
+\ppotable
+\vspace{1.8mm}
+\bodytext{\bi{The first of five updates warms up the run. For the next four, let $N_i$ denote decisions, $c_i$ rollout time and $\ell_i$ learning time in seconds. Rates use pooled counts and elapsed times.}{每档共五轮，第一轮预热。其余各轮的有效决策数为 $N_i$，采集与学习用时分别为 $c_i$ 和 $\ell_i$ 秒。吞吐按总决策数与累计耗时计算。}}
+\[
+ R_{\mathrm{rollout}}=\frac{\sum_{i=2}^{5}N_i}{10^6\sum_{i=2}^{5}c_i},\qquad
+ R_{\mathrm{PPO}}=\frac{\sum_{i=2}^{5}N_i}{10^6\sum_{i=2}^{5}(c_i+\ell_i)} .
+\]
+\note{\bi{Each batch size was tested once with seed 8028. Successive updates share optimizer state. The ranges in Fig.\,3 are descriptive. No confidence intervals were estimated. Ratios use unrounded rates.}{每档进行一次训练，种子为 8028。连续更新共享优化器状态，图 3 的须线仅表示实测范围，未估计置信区间。倍率按原始计时计算。}}
+\vfill
+\plotpage{#2}
+\vfill
+\bodytext{\bi{At 4,096 tables, the same \Decisions\ decisions took \JaxTotal\,s with MahJax and \ForgeTotal\,s with RiichiForge. The \Saved\,s saving (\Reduction\%) came almost entirely from rollout.}{4,096 桌完成同样的 \Decisions{} 次决策，MahJax 和 RiichiForge 分别用时 \JaxTotal{} 秒和 \ForgeTotal{} 秒，共节省 \Saved{} 秒（\Reduction\%），时间主要省在轨迹采集。}}
+\vspace{1mm}
+\note{\bi{MahJax includes DLPack transfers to and from PyTorch. The comparison excludes initial deals, paired-wall preparation and hashing. Source data are in the RiichiForge repository under \texttt{bench/results/2026-12-12}.}{MahJax 的计时包含与 PyTorch 的 DLPack 交接。双方均排除初始发牌、配对牌山准备与哈希检查。原始计时见项目目录 \texttt{bench/results/2026-12-12}。}}}
+\begin{document}
+\color{ink}
+\zhtrue
+\environmentPage{5}{6}
+\trainingPage{7}{8}
+\newpage
+\zhfalse
+\environmentPage{1}{2}
+\trainingPage{3}{4}
+\end{document}

@@ -1,0 +1,45 @@
+name: CPU and release checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check public files and build the exact release tree
+        run: |
+          python tools/export_public.py --zip dist/source.zip
+          python -m zipfile -e dist/source.zip dist
+      - name: Build and test the C++ engine
+        working-directory: dist/RiichiForge
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 2
+          ctest --test-dir build --output-on-failure
+      - name: Install the package and run the model-free example
+        working-directory: dist/RiichiForge
+        run: |
+          python -m pip install .
+          python examples/first_match.py
+          python examples/first_match.py --rules mahjax_red_4p
+      - name: Run the CPU tests and recompute the recorded comparisons
+        working-directory: dist/RiichiForge
+        run: |
+          python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install pytest
+          python -m pytest -q
+          python bench/rules/audit.py bench/results/2026-12-12 --verify 1025 --pair 1024 --pair 1029 --pair 1028 --pair 1030 --train 1026 --out summary.json
+          python bench/rules/charts.py --check

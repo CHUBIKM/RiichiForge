@@ -1,0 +1,150 @@
+% XeLaTeX. Pages 1--4 are English and 5--8 are Chinese.
+\documentclass[tikz,border=0pt]{standalone}
+\input{style.tex}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{
+  paper/.style={
+    scale only axis, axis lines*=left,axis line style={ink,line width=.45pt},
+    tick style={ink,line width=.4pt},tick align=outside,major tick length=1.7pt,
+    ticklabel style={font=\typesize{9.2},inner sep=2.7pt},
+    label style={font=\typesize{9.6},inner sep=2pt},scaled ticks=false,
+    grid style={rulegray,line width=.3pt,densely dotted},
+    enlarge x limits=false,enlarge y limits=false,clip=false,
+    legend style={font=\typesize{9.4},draw=none,fill=none,inner sep=0pt,
+      at={(.5,1.07)},anchor=south,legend columns=-1,
+      /tikz/every even column/.append style={column sep=5mm}},
+    legend cell align=left,
+    /pgf/number format/assume math mode,/pgf/number format/fixed,
+    /pgf/number format/1000 sep={,}},
+  baseline/.style={draw=ink,mark=*,mark size=2.3pt,line width=.8pt,dashed,
+    mark options={solid,draw=ink,fill=white,line width=.8pt}},
+  device/.style={draw=forge,mark=square*,mark size=2.05pt,line width=1pt,
+    mark options={solid,draw=forge,fill=forge}},
+  host/.style={draw=cpu,mark=triangle*,mark size=2.9pt,line width=.85pt,dashdotted,
+    mark options={solid,draw=cpu,fill=white,line width=.75pt}},
+  scaling/.style={paper,at={(19mm,21mm)},anchor=south west,width=150mm,
+    xlabel={\batch},ylabel={\units},
+    xlabel style={at={(axis description cs:.5,-.135)},anchor=north},
+    ylabel style={at={(axis description cs:-.070,.5)},anchor=south},
+    ymajorgrids,minor x tick num=0,minor y tick num=0},
+}
+\tikzset{canvas/.style={x=1mm,y=1mm,text=ink,font=\typesize{9.4},every node/.style={inner sep=0pt}}}
+\newcommand{\sheet}[1]{\path[use as bounding box,fill=white] (0,0) rectangle (176,#1);}
+\newcommand{\figcaption}[2]{%
+  \node[anchor=south,font=\typesize{9.4},align=center] at (88,2)
+    {\textbf{\bi{Fig.\,#1.}{图~#1}}\enspace #2};}
+\newcommand{\fixed}[2]{\pgfmathprintnumber[fixed,precision=#1,fixed zerofill,assume math mode]{#2}}
+
+% On a log axis a pair's horizontal separation represents the log ratio.
+% Compute all endpoints from the audited rates. Annotate the ratio before rounding.
+\newcommand{\ratepair}[4]{%
+  \draw[ink!75,line width=.6pt] (axis cs:#2,#1) --
+    node[midway,above=2.5pt,fill=white,inner sep=.6pt,font=\typesize{9.4}] {#4\(\times\)}
+    (axis cs:#3,#1);
+  \node[circle,draw=ink,fill=white,line width=.8pt,minimum size=5pt] at (axis cs:#2,#1) {};
+  \node[rectangle,draw=forge,fill=forge,minimum size=4.6pt] at (axis cs:#3,#1) {};
+  \node[anchor=east,xshift=-4.5pt,fill=white,inner sep=.7pt] at (axis cs:#2,#1) {\fixed{3}{#2}};
+  \node[anchor=west,xshift=4.5pt,fill=white,inner sep=.7pt] at (axis cs:#3,#1) {\fixed{3}{#3}};}
+\newcommand{\overviewplot}{%
+\begin{tikzpicture}[canvas]
+  \sheet{67}
+  \begin{axis}[paper,at={(32mm,20mm)},anchor=south west,width=139mm,height=36mm,
+    xmode=log,log basis x=2,xmin=.35,xmax=22,
+    xtick={.5,1,2,4,8,16},xticklabels={0.5,1,2,4,8,16},xmajorgrids,
+    ymin=.55,ymax=3.62,ytick={1,2,3},ytick style={draw=none},
+    yticklabels={\bi{End-to-end PPO}{端到端 PPO},\bi{Rollout}{轨迹采集},\bi{Environment}{规则推进}},
+    xlabel={\units\bi{, log scale}{，对数刻度}},
+    xlabel style={at={(axis description cs:.5,-.17)},anchor=north},
+    legend style={at={(.40,1.12)}}]
+    \addlegendimage{baseline,only marks}\addlegendentry{MahJax 0.3.4}
+    \addlegendimage{device,only marks}\addlegendentry{RiichiForge CUDA}
+    \OverviewPairs
+  \end{axis}
+  \figcaption{1}{\bi{Paired throughput at 4,096 tables. Ratios compare RiichiForge with MahJax.}
+    {4,096 桌的配对吞吐量。连线上方为 RiichiForge 与 MahJax 的吞吐量之比。}}
+\end{tikzpicture}}
+
+% Use actual batch counts, rather than treating the unequally spaced runs as categories.
+\newcommand{\envplot}{%
+\begin{tikzpicture}[canvas]
+  \sheet{81}
+  \begin{axis}[xmode=log,log basis x=2,scaling,height=49mm,xmin=410,xmax=20000,
+    xtick={512,1024,2048,4096,8192,16384},xticklabels={{512},{1,024},{2,048},{4,096},{8,192},{16,384}},
+    ymode=log,log basis y=2,ymin=.193,ymax=70,
+    ytick={.25,.5,1,2,4,8,16,32,64},yticklabels={0.25,0.5,1,2,4,8,16,32,64}]
+    \addplot[baseline] table[x=batch,y=jax]{environment.dat};
+    \addlegendentry{MahJax 0.3.4}
+    \addplot[host] table[x=batch,y=cpu]{environment.dat};
+    \addlegendentry{\bi{RiichiForge CPU (16 threads)}{RiichiForge CPU（16 线程）}}
+    \addplot[device] table[x=batch,y=cuda]{environment.dat};
+    \addlegendentry{RiichiForge CUDA}
+  \end{axis}
+  \figcaption{2}{\bi{Environment throughput on logarithmic axes. Symbols denote measured batch sizes.}
+    {规则引擎吞吐量。两轴均为对数刻度，仅标记处有实测数据。}}
+\end{tikzpicture}}
+
+% Each point pools four updates; whiskers are the observed single-update extrema.
+\newcommand{\trainingplot}{%
+\begin{tikzpicture}[canvas]
+  \sheet{82}
+  \begin{axis}[xmode=log,log basis x=2,scaling,height=50mm,xmin=910,xmax=9200,
+    xtick={1024,2048,4096,8192},xticklabels={{1,024},{2,048},{4,096},{8,192}},
+    ymin=0,ymax=2.75,ytick={0,.5,...,2.5},
+    error bars/y dir=both,error bars/y explicit,
+    error bars/error bar style={solid,ink,line width=.55pt},
+    error bars/error mark options={solid,draw=ink,rotate=90,line width=.55pt,mark size=3.5pt}]
+    \addplot[baseline,mark size=1.7pt] table[x=batch,y=rate,y error minus=minus,y error plus=plus]{ppo-jax.dat};
+    \addlegendentry{MahJax + PyTorch}
+    \addplot[device,mark size=1.6pt] table[x=batch,y=rate,y error minus=minus,y error plus=plus]{ppo-cuda.dat};
+    \addlegendentry{RiichiForge + PyTorch}
+  \end{axis}
+  \figcaption{3}{\bi{End-to-end PPO throughput. Whiskers show the range of four successive updates.}
+    {端到端 PPO 吞吐量。点为汇总吞吐量，须线表示四轮更新各自吞吐量的范围。}}
+\end{tikzpicture}}
+
+% A shared linear origin and scale in seconds; distinguish phases in monochrome.
+\newcommand{\hatchbox}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \clip (0,0) rectangle (#3,#4);
+    \foreach \i in {-6,...,24} {
+      \draw[black!55,line width=.32pt] ({\i*1.3},0) -- ++(#4,#4);}
+  \end{scope}
+  \draw[ink,line width=.4pt] (#1,#2) rectangle ++(#3,#4);}
+\newcommand{\phasebar}[5]{%
+  \node[anchor=east] at (28,#1) {#2};
+  \draw[fill=black!14,draw=ink,line width=.4pt] (31,#1-3.0) rectangle ++({#3*4.6},6);
+  \hatchbox{{31+#3*4.6}}{#1-3.0}{{#4*4.6}}{6}
+  \node at ({31+#3*2.3},#1) {\fixed{2}{#3}};
+  \node[fill=white,inner sep=.8pt] at ({31+#3*4.6+#4*2.3},#1) {\fixed{2}{#4}};
+  \node[anchor=west,xshift=5pt] at ({31+(#3+#4)*4.6},#1) {#5\,s};}
+\newcommand{\timeplot}{%
+\begin{tikzpicture}[canvas]
+  \sheet{57}
+  \draw[fill=black!14,draw=ink,line width=.4pt] (60,49.7) rectangle ++(5,2.8);
+  \node[anchor=west] at (67,51.1) {\bi{Rollout}{轨迹采集}};
+  \hatchbox{92}{49.7}{5}{2.8}
+  \node[anchor=west] at (99,51.1) {\bi{Learning}{学习更新}};
+  \draw[ink,line width=.45pt] (31,45)--(31,22)--(157.5,22);
+  \foreach \t in {0,5,...,25}{
+    \draw[ink,line width=.4pt] ({31+\t*4.6},22)--++(0,-.8);
+    \node[anchor=north,font=\typesize{9.2}] at ({31+\t*4.6},20) {\t};}
+  \phasebar{40}{MahJax}{\JaxCollect}{\JaxLearn}{\JaxTotal}
+  \phasebar{28.5}{RiichiForge}{\ForgeCollect}{\ForgeLearn}{\ForgeTotal}
+  \node at (94,12) {\bi{Elapsed time (s)}{累计耗时（秒）}};
+  \figcaption{4}{\bi{Wall time for four PPO updates at 4,096 tables (\Decisions\ decisions).}
+    {4,096 桌下四轮 PPO 更新的累计耗时，共 \Decisions 次决策。}}
+\end{tikzpicture}}
+
+\begin{document}
+\zhfalse
+\overviewplot
+\envplot
+\trainingplot
+\timeplot
+\zhtrue
+\overviewplot
+\envplot
+\trainingplot
+\timeplot
+\end{document}

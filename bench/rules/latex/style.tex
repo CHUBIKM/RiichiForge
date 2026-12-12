@@ -1,0 +1,18 @@
+% Use the same type families for plots, captions, tables and running text.
+\usepackage{lmodern,fontspec,xeCJK,xcolor,amsmath}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\definecolor{ink}{gray}{0.08}
+\definecolor{muted}{gray}{0.24}
+\definecolor{rulegray}{gray}{0.78}
+\definecolor{forge}{HTML}{224D69}
+\definecolor{cpu}{gray}{0.38}
+\newif\ifzh
+\newcommand{\bi}[2]{\ifzh#2\else#1\fi}
+\newcommand{\typesize}[1]{\rmfamily\fontsize{#1}{\fpeval{#1*1.22}}\selectfont}
+\newcommand{\units}{\bi{Throughput ($10^6$ decisions/s)}{吞吐量（$10^6$ 次决策/秒）}}
+\newcommand{\batch}{\bi{Concurrent tables}{并行桌数}}
+\newcommand{\GPU}{RTX PRO 6000 Blackwell}
+\input{numbers.tex}

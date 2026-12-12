@@ -1,0 +1,28 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "riichiforge"
+version = "0.5.0"
+description = "Riichi mahjong with shared C++20 and CUDA rules, batched self-play and PyTorch PPO"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.urls]
+Repository = "https://github.com/CHUBIKM/RiichiForge"
+
+[project.optional-dependencies]
+rl = ["torch>=2.2"]
+test = ["pytest>=8"]
+
+[tool.scikit-build]
+wheel.packages = ["python/mahjong", "python/riichiforge"]
+build.targets = ["mahjong_core", "mahjong_training", "mahjong_linear"]
+
+[tool.scikit-build.cmake.define]
+RIICHI_BUILD_PYTHON = "ON"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]

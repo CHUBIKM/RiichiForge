@@ -1,0 +1,148 @@
+{
+  "batch": 1024,
+  "seed": 8028,
+  "weights": 120408,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "updates": [
+    {
+      "jax": {
+        "n": 1089024,
+        "ticks": 1344,
+        "collect_s": 18.297647355124354,
+        "learn_s": 0.3730879258364439,
+        "trace": "b6c05d786c47b357c43a0fd79e3d6a100f27f22b60f7bf0732f2447871d20e05",
+        "lanes": "f2161821d5fec0c34a2455b95f98186d310bacc19057abab53053397af7d3fb2",
+        "pay": "177a22be4ec1792aec8656dd8adad5855eb798941f4c766d601f7a47b3e1e749",
+        "optimizer_steps": 266,
+        "logp_error": 0.0,
+        "post": "4316728a20ec3cd2547a621489f11ab7194452410f5fafc55bf155634caad046"
+      },
+      "cuda": {
+        "n": 1089024,
+        "ticks": 1344,
+        "collect_s": 0.870469621848315,
+        "learn_s": 0.28006088896654546,
+        "trace": "b6c05d786c47b357c43a0fd79e3d6a100f27f22b60f7bf0732f2447871d20e05",
+        "lanes": "f2161821d5fec0c34a2455b95f98186d310bacc19057abab53053397af7d3fb2",
+        "pay": "177a22be4ec1792aec8656dd8adad5855eb798941f4c766d601f7a47b3e1e749",
+        "optimizer_steps": 266,
+        "logp_error": 0.0,
+        "post": "4316728a20ec3cd2547a621489f11ab7194452410f5fafc55bf155634caad046"
+      }
+    },
+    {
+      "cuda": {
+        "n": 1086457,
+        "ticks": 1376,
+        "collect_s": 0.915163533994928,
+        "learn_s": 0.28716744715347886,
+        "trace": "ca6fd343e77e3ffd46ca85074798f7199b5e8a9ee685b86709edf39771ad37c9",
+        "lanes": "399e5b3b7994e80697cd819ce56a6a74efa3f84acecb02dfefe42cd2cac75789",
+        "pay": "95a8657e3253d26ee2c7508226932fd4820641b3c5be2c9ab3040cea9cd38955",
+        "optimizer_steps": 266,
+        "logp_error": 0.0,
+        "post": "c3dad2231d581b22400014b7497216b3a749ef7840599cce75877d61c6bd8d2a"
+      },
+      "jax": {
+        "n": 1086457,
+        "ticks": 1376,
+        "collect_s": 2.8770451159216464,
+        "learn_s": 0.28570583602413535,
+        "trace": "ca6fd343e77e3ffd46ca85074798f7199b5e8a9ee685b86709edf39771ad37c9",
+        "lanes": "399e5b3b7994e80697cd819ce56a6a74efa3f84acecb02dfefe42cd2cac75789",
+        "pay": "95a8657e3253d26ee2c7508226932fd4820641b3c5be2c9ab3040cea9cd38955",
+        "optimizer_steps": 266,
+        "logp_error": 0.0,
+        "post": "c3dad2231d581b22400014b7497216b3a749ef7840599cce75877d61c6bd8d2a"
+      }
+    },
+    {
+      "jax": {
+        "n": 1074819,
+        "ticks": 1376,
+        "collect_s": 2.8784665698185563,
+        "learn_s": 0.28407951607368886,
+        "trace": "9fe91a360f6282f76e699acb0bedf0264f887a882dc0f5d22aca33c9eedace1c",
+        "lanes": "611b129ffb12e8655ebe964de27ac992178b54ec6dda0964a6a258ef39bd3b72",
+        "pay": "5d88822e6d67f33d7f40c9117cf486da357b47cbf135a084acd18d4a55210b20",
+        "optimizer_steps": 264,
+        "logp_error": 0.0,
+        "post": "a6066e3edc3913d927dd1913bdb7a724dbbf51128ea357351e41cd9497b4764b"
+      },
+      "cuda": {
+        "n": 1074819,
+        "ticks": 1376,
+        "collect_s": 0.9230781169608235,
+        "learn_s": 0.2844192881602794,
+        "trace": "9fe91a360f6282f76e699acb0bedf0264f887a882dc0f5d22aca33c9eedace1c",
+        "lanes": "611b129ffb12e8655ebe964de27ac992178b54ec6dda0964a6a258ef39bd3b72",
+        "pay": "5d88822e6d67f33d7f40c9117cf486da357b47cbf135a084acd18d4a55210b20",
+        "optimizer_steps": 264,
+        "logp_error": 0.0,
+        "post": "a6066e3edc3913d927dd1913bdb7a724dbbf51128ea357351e41cd9497b4764b"
+      }
+    },
+    {
+      "cuda": {
+        "n": 1062141,
+        "ticks": 1472,
+        "collect_s": 0.9718892141245306,
+        "learn_s": 0.2809170288965106,
+        "trace": "02a18fa64f3c4c8496798a12b2d94466913b6f87031d9dfaae99c32e80ceca27",
+        "lanes": "43756ea1f454a26788c964c015f8be17b373618d29bd7cd9faaa267905e156e5",
+        "pay": "f0f894afdd3d92029a2d600c9ff8efe9b9d73353418833a7318615fc04587438",
+        "optimizer_steps": 260,
+        "logp_error": 0.0,
+        "post": "146f0f986d5360470ca17c8ac0f72fb06d07889d177a93082d33c26ae46330c0"
+      },
+      "jax": {
+        "n": 1062141,
+        "ticks": 1472,
+        "collect_s": 3.080144891049713,
+        "learn_s": 0.279857950983569,
+        "trace": "02a18fa64f3c4c8496798a12b2d94466913b6f87031d9dfaae99c32e80ceca27",
+        "lanes": "43756ea1f454a26788c964c015f8be17b373618d29bd7cd9faaa267905e156e5",
+        "pay": "f0f894afdd3d92029a2d600c9ff8efe9b9d73353418833a7318615fc04587438",
+        "optimizer_steps": 260,
+        "logp_error": 0.0,
+        "post": "146f0f986d5360470ca17c8ac0f72fb06d07889d177a93082d33c26ae46330c0"
+      }
+    },
+    {
+      "jax": {
+        "n": 1051691,
+        "ticks": 1472,
+        "collect_s": 3.0775462789461017,
+        "learn_s": 0.27912730909883976,
+        "trace": "7b41dc535ca68f7c95431b3ca9fe382d9e1be183d14e44364b1bc9defec971ef",
+        "lanes": "7a20f5e78de1cf69648d34436761a593bb88da11ff9919fb74b41521d2a3d4ec",
+        "pay": "627d8ea7990d8c52ac775e84bc62015084067609fb7e36057f302f1bde18fde6",
+        "optimizer_steps": 258,
+        "logp_error": 0.0,
+        "post": "8c4008d6c3fc33b20c9d0d7c10d6023e6aa3b33163401824a459a511b77b9f8c"
+      },
+      "cuda": {
+        "n": 1051691,
+        "ticks": 1472,
+        "collect_s": 0.9950510589405894,
+        "learn_s": 0.27769785886630416,
+        "trace": "7b41dc535ca68f7c95431b3ca9fe382d9e1be183d14e44364b1bc9defec971ef",
+        "lanes": "7a20f5e78de1cf69648d34436761a593bb88da11ff9919fb74b41521d2a3d4ec",
+        "pay": "627d8ea7990d8c52ac775e84bc62015084067609fb7e36057f302f1bde18fde6",
+        "optimizer_steps": 258,
+        "logp_error": 0.0,
+        "post": "8c4008d6c3fc33b20c9d0d7c10d6023e6aa3b33163401824a459a511b77b9f8c"
+      }
+    }
+  ],
+  "jax": {
+    "decisions": 4275108,
+    "rollout_dps": 358854.6297557255,
+    "dps": 327796.09700302855
+  },
+  "cuda": {
+    "decisions": 4275108,
+    "rollout_dps": 1123496.3492842847,
+    "dps": 866215.9605638431
+  }
+}

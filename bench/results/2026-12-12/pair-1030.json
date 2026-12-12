@@ -1,0 +1,148 @@
+{
+  "batch": 8192,
+  "seed": 8028,
+  "weights": 120408,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "updates": [
+    {
+      "jax": {
+        "n": 8720106,
+        "ticks": 1376,
+        "collect_s": 53.70267427107319,
+        "learn_s": 2.353420768864453,
+        "trace": "1d3c35d4d09014f33e6ae0f6dbaba4246f66c879c43a729b846dd13f4cab3981",
+        "lanes": "e11aab8ba908e32540d013e2a9fca28779e07ff01c676cccbd4934d4674054b1",
+        "pay": "53c8d915899bb195a197d23fa020ee00770f5019028656d4128f9aa0d4fbd37a",
+        "optimizer_steps": 2130,
+        "logp_error": 4.76837158203125e-07,
+        "post": "30fee263cd89d701dff5d01b3b8697e2a52d938526b79942b0cc5752131e647f"
+      },
+      "cuda": {
+        "n": 8720106,
+        "ticks": 1376,
+        "collect_s": 1.1320861680433154,
+        "learn_s": 2.230088473064825,
+        "trace": "1d3c35d4d09014f33e6ae0f6dbaba4246f66c879c43a729b846dd13f4cab3981",
+        "lanes": "e11aab8ba908e32540d013e2a9fca28779e07ff01c676cccbd4934d4674054b1",
+        "pay": "53c8d915899bb195a197d23fa020ee00770f5019028656d4128f9aa0d4fbd37a",
+        "optimizer_steps": 2130,
+        "logp_error": 4.76837158203125e-07,
+        "post": "30fee263cd89d701dff5d01b3b8697e2a52d938526b79942b0cc5752131e647f"
+      }
+    },
+    {
+      "cuda": {
+        "n": 8640619,
+        "ticks": 1376,
+        "collect_s": 1.178586923982948,
+        "learn_s": 2.211020865943283,
+        "trace": "30f208fee4ebd7a7756459dbd6ff663c949bfd3596b9c54af47768ce8c97456f",
+        "lanes": "8e49fbd69314b643fda222e58f9f355d450a5e47d797bd305b9eefbae418a41f",
+        "pay": "dbf61e530e74cf4a0ad2ae3ef625ecb7a0ab64b94cfcfa51046194a94c520c7e",
+        "optimizer_steps": 2110,
+        "logp_error": 4.76837158203125e-07,
+        "post": "cdbe63d49cd21eef487629c9482ed99cb95c1cf39dbc834fbb6d9076b376f53e"
+      },
+      "jax": {
+        "n": 8640619,
+        "ticks": 1376,
+        "collect_s": 7.120085538132116,
+        "learn_s": 2.2112499678041786,
+        "trace": "30f208fee4ebd7a7756459dbd6ff663c949bfd3596b9c54af47768ce8c97456f",
+        "lanes": "8e49fbd69314b643fda222e58f9f355d450a5e47d797bd305b9eefbae418a41f",
+        "pay": "dbf61e530e74cf4a0ad2ae3ef625ecb7a0ab64b94cfcfa51046194a94c520c7e",
+        "optimizer_steps": 2110,
+        "logp_error": 4.76837158203125e-07,
+        "post": "cdbe63d49cd21eef487629c9482ed99cb95c1cf39dbc834fbb6d9076b376f53e"
+      }
+    },
+    {
+      "jax": {
+        "n": 8564732,
+        "ticks": 1472,
+        "collect_s": 7.558899653144181,
+        "learn_s": 2.1948522760067135,
+        "trace": "f5b88fc68a24261827ec48f2c5ba9b451046bfb76075cd62fe2e68b59b79d051",
+        "lanes": "c217cff7a9b2d1ff2732e7a7decb76972ea3ce5b067bba6da684a4288ac2ffa9",
+        "pay": "ed8e774d1a2390f1c9c80d56732f0f386e75a235152b8ebd6d061eaddceccabb",
+        "optimizer_steps": 2092,
+        "logp_error": 4.76837158203125e-07,
+        "post": "348f3440f3fc21473d3062adb7e75897e66d4a290f92741640cfad0fe8a8de4d"
+      },
+      "cuda": {
+        "n": 8564732,
+        "ticks": 1472,
+        "collect_s": 1.2382951718755066,
+        "learn_s": 2.1877882389817387,
+        "trace": "f5b88fc68a24261827ec48f2c5ba9b451046bfb76075cd62fe2e68b59b79d051",
+        "lanes": "c217cff7a9b2d1ff2732e7a7decb76972ea3ce5b067bba6da684a4288ac2ffa9",
+        "pay": "ed8e774d1a2390f1c9c80d56732f0f386e75a235152b8ebd6d061eaddceccabb",
+        "optimizer_steps": 2092,
+        "logp_error": 4.76837158203125e-07,
+        "post": "348f3440f3fc21473d3062adb7e75897e66d4a290f92741640cfad0fe8a8de4d"
+      }
+    },
+    {
+      "cuda": {
+        "n": 8409731,
+        "ticks": 1504,
+        "collect_s": 1.2909667200874537,
+        "learn_s": 2.1529149080161005,
+        "trace": "5f96f66c6c3dc9edcd7aee4828fa8a35c6e0e63fb1de0f5e1dd94fc0803a842d",
+        "lanes": "986df1573ef61eb2970d4f09cf401bcfaa2323c8c1347eb9f943170c35f37137",
+        "pay": "9f5c53352f5b604d4d7e3ed02998c814ae996228dfa22a3ff071b69022be36aa",
+        "optimizer_steps": 2054,
+        "logp_error": 4.76837158203125e-07,
+        "post": "9aeb5d9f1bdc351637f221a926549290e0cf87241dedbee9b869d021e7af58c7"
+      },
+      "jax": {
+        "n": 8409731,
+        "ticks": 1504,
+        "collect_s": 7.711183323059231,
+        "learn_s": 2.190476146992296,
+        "trace": "5f96f66c6c3dc9edcd7aee4828fa8a35c6e0e63fb1de0f5e1dd94fc0803a842d",
+        "lanes": "986df1573ef61eb2970d4f09cf401bcfaa2323c8c1347eb9f943170c35f37137",
+        "pay": "9f5c53352f5b604d4d7e3ed02998c814ae996228dfa22a3ff071b69022be36aa",
+        "optimizer_steps": 2054,
+        "logp_error": 4.76837158203125e-07,
+        "post": "9aeb5d9f1bdc351637f221a926549290e0cf87241dedbee9b869d021e7af58c7"
+      }
+    },
+    {
+      "jax": {
+        "n": 8322710,
+        "ticks": 1536,
+        "collect_s": 7.888949424028397,
+        "learn_s": 2.1684036990627646,
+        "trace": "00f1d6b5e4676a1ec99b852db1c5f2192cf430d9aa79b226b934796deaf8e13a",
+        "lanes": "221d6b686368ee454beb18022231e747b79b4d2e4f17a326f6908f458106f099",
+        "pay": "41a1fda6738f325f9e96d3e7b557d8d9edea89969afaf0bb45d5e7ad592b7bcb",
+        "optimizer_steps": 2032,
+        "logp_error": 4.76837158203125e-07,
+        "post": "d1f7920fe4d4efceb077ed59859211cb8728626dff33be3c64859d5874db4a16"
+      },
+      "cuda": {
+        "n": 8322710,
+        "ticks": 1536,
+        "collect_s": 1.334236741065979,
+        "learn_s": 2.128643461037427,
+        "trace": "00f1d6b5e4676a1ec99b852db1c5f2192cf430d9aa79b226b934796deaf8e13a",
+        "lanes": "221d6b686368ee454beb18022231e747b79b4d2e4f17a326f6908f458106f099",
+        "pay": "41a1fda6738f325f9e96d3e7b557d8d9edea89969afaf0bb45d5e7ad592b7bcb",
+        "optimizer_steps": 2032,
+        "logp_error": 4.76837158203125e-07,
+        "post": "d1f7920fe4d4efceb077ed59859211cb8728626dff33be3c64859d5874db4a16"
+      }
+    }
+  ],
+  "jax": {
+    "decisions": 33937792,
+    "rollout_dps": 1120831.5932149563,
+    "dps": 869216.9105053545
+  },
+  "cuda": {
+    "decisions": 33937792,
+    "rollout_dps": 6730903.634271668,
+    "dps": 2473157.818311038
+  }
+}
