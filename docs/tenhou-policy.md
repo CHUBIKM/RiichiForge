@@ -1,6 +1,6 @@
 # 天凤牌谱推理与高和牌率在线 PPO
 
-2026-12-13 · [后续 CUDA 学习器优化](learner.md) · [逐批结果](../bench/results/tenhou-policy-2026-12-13) · [复算程序](../bench/tenhou/audit_neural.py) · [纯规则回放](tenhou-speed.md) · [English figure](figures/tenhou-neural.svg)
+2026-12-13 · [天凤牌谱使用说明](data-usage.md) · [后续 CUDA 学习器优化](learner.md) · [逐批结果](../bench/results/tenhou-policy-2026-12-13) · [复算程序](../bench/tenhou/audit_neural.py) · [纯规则回放](tenhou-speed.md) · [English figure](figures/tenhou-neural.svg)
 
 在 8,192 桌在线自博弈中，五次计时更新覆盖 26,439,090 个有效决策，和牌率为 **86.26%**。同一套 PyTorch 学习器下，RiichiForge CUDA 为 **162.39 万决策/秒**，MahJax 为 **59.39 万决策/秒**。另用原生 JAX 采集与学习做独立的单次更新实验，RiichiForge 的配对加速比中位数为 **2.21×**。
 

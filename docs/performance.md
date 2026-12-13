@@ -2,6 +2,8 @@
 
 [English README](../README.md) · [中文首页](../README.zh-CN.md) · [Bilingual PDF · 双语报告](figures/riichiforge-v0.6.0.pdf) · [Timings](../bench/results)
 
+The measurements and PDF retain their v0.6.0 version. The v0.6.1 release updates licensing and packaging. See [data use / 天凤牌谱使用说明](data-usage.md) for the inputs to the high-win-rate experiments.
+
 ## Choose a measurement
 
 | Question | Method and limitations | Evidence |

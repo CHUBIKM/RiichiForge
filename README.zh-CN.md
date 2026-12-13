@@ -4,14 +4,14 @@
 
 [English](README.md) · [向量环境 API v1](docs/vector-env.md) · [性能与复现](docs/performance.md) · [系统架构](docs/architecture.md) · [版本记录](CHANGELOG.md)
 
-**v0.6.0 · 源码预览。** 项目许可证待定，详见[发布状态与第三方说明](THIRD_PARTY.md)。
+**v0.6.1** · [MIT 许可证](LICENSE) · [第三方软件](THIRD_PARTY.md) · [天凤牌谱使用说明](docs/data-usage.md)
 
 ## 在 CPU 上完成第一场半庄
 
 需要 Python 3.10 及以上版本、C++20 编译器和 CMake 3.20 及以上版本。CPU 示例只依赖原生扩展和 NumPy。以下命令适用于 Unix Shell。
 
 ```bash
-git clone --branch v0.6.0 https://github.com/CHUBIKM/RiichiForge.git
+git clone --branch v0.6.1 https://github.com/CHUBIKM/RiichiForge.git
 cd RiichiForge
 python3 -m venv .venv
 source .venv/bin/activate
@@ -75,9 +75,11 @@ python -m mahjong.rl.train_device --resume artifacts/gpu-demo/latest.pt --update
 | ResNet | 84.46% | 719,535 | 360,350 | 2.00× |
 | Transformer | 84.04% | 760,973 | 350,980 | 2.17× |
 
+初始策略使用 80,000 场天凤半庄做行为克隆。在线 PPO 在新模拟对局中自主采样。[数据来源与使用范围](docs/data-usage.md)
+
 吞吐量取五次计时的中位数，每次从同一初始策略开始。和牌率为自摸或荣和结束的小局占比。ResNet 有一桌在动作分数非常接近时产生分歧，最终点数一致。实验结论限于这些网络和测试显卡，未验证牌力或长期训练等价性。
 
-[六页双语报告](docs/figures/riichiforge-v0.6.0.pdf) · [实验方法与限制](docs/performance.md) · [逐轮计时](bench/results) · [XeLaTeX 源码](bench/figures)
+[v0.6.0 双语报告](docs/figures/riichiforge-v0.6.0.pdf) · [实验方法与限制](docs/performance.md) · [逐轮计时](bench/results) · [XeLaTeX 源码](bench/figures)
 
 ## 规则验证与复算
 
@@ -92,4 +94,6 @@ python3 bench/tenhou/audit.py
 
 复算使用汇总数据。公开文件不含牌谱、玩家索引、权重或可回放的私有轨迹。完整实验见[性能与复现指南](docs/performance.md)，原生构建、测试及性能报告规范见[贡献指南](CONTRIBUTING.md)。
 
-[引用信息](CITATION.cff) · [源码预览与依赖说明](THIRD_PARTY.md)
+## 许可证
+
+RiichiForge 的原创软件和配套文档采用 [MIT 许可证](LICENSE)。分发副本或实质性部分时，请保留版权和许可声明。pybind11 声明见 [NOTICE](NOTICE)。项目许可不授予外部牌谱或第三方模型的使用权。[引用信息](CITATION.cff)

@@ -1,6 +1,6 @@
 # Original RiichiForge vs MahJax benchmark
 
-[Current v0.6.0 results](performance.md) · [Release report](figures/riichiforge-v0.6.0.pdf)
+[v0.6.0 measurements](performance.md) · [Release report](figures/riichiforge-v0.6.0.pdf)
 
 [Overview](../README.md) · [中文](../README.zh-CN.md) · [Bilingual PDF](figures/riichiforge-benchmarks.pdf) · [Measurements](../bench/results/2026-12-12) · [Scripts](../bench/rules)
 

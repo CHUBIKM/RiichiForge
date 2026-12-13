@@ -16,6 +16,10 @@ python bench/figures/build.py --check
 
 Rebuild the extension after changing native sources. The [CPU workflow](.github/workflows/ci.yml) tests the files listed in [the public manifest](release/public-files.txt). Add new source and test paths there in sorted order. Keep local datasets, credentials, checkpoints and generated binaries out of changes.
 
+### Licensing and data
+
+Submit work you can contribute under the [MIT license](LICENSE). Identify any third-party material, its source, license and changes. Preserve required notices and update [THIRD_PARTY.md](THIRD_PARTY.md) and [NOTICE](NOTICE) where applicable. Use synthetic fixtures in tests. Keep game records, indices, player identifiers, weights and private trajectories out of commits, issues and CI logs. See [Tenhou data use](docs/data-usage.md).
+
 ### Rule changes
 
 Specify the profile and provide a minimal hand or deterministic seed. Include the acting seat, legal actions, chosen action and expected outcome. Add a regression test for the affected profile and check the default profile. If CPU and CUDA diverge, report the first mismatching field and step.

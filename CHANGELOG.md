@@ -1,8 +1,16 @@
 # Changelog
 
+## [0.6.1](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.6.1) · 2026-12-14
+
+- License RiichiForge's original software and documentation under [MIT](LICENSE). Include the license, [pybind11 notice](NOTICE), [third-party references](THIRD_PARTY.md) and [Tenhou data statement](docs/data-usage.md) in the source archive and Python package.
+- Distinguish game-log regression, behavioral cloning, held-out inference and online self-play. No game records, indices, replayable buffers or trained weights are included.
+- Verify license metadata and packaged notices in CI. The engine, CUDA and Python implementations, benchmark records and the v0.6.0 reports are unchanged.
+
+[Compare v0.6.0 and v0.6.1](https://github.com/CHUBIKM/RiichiForge/compare/v0.6.0...v0.6.1)
+
 ## [0.6.0](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.6.0) · 2026-12-14
 
-Source preview. The project license is pending. This release adds no new license grant.
+This historical source preview was published before the project adopted MIT in v0.6.1.
 
 ### Environment and rules
 

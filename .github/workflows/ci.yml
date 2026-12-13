@@ -33,6 +33,7 @@ jobs:
         working-directory: dist/RiichiForge
         run: |
           python -m pip install .
+          python tools/check_licenses.py
           python examples/first_match.py
           python examples/first_match.py --rules mahjax_red_4p
           python examples/vector_env.py

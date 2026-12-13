@@ -4,14 +4,14 @@
 
 [简体中文](README.zh-CN.md) · [Vector API v1](docs/vector-env.md) · [Performance](docs/performance.md) · [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md)
 
-**v0.6.0 · Source preview.** The project license is pending. See [release status and third-party material](THIRD_PARTY.md).
+**v0.6.1** · [MIT license](LICENSE) · [Third-party software](THIRD_PARTY.md) · [Tenhou data use](docs/data-usage.md)
 
 ## Start on CPU
 
 Use Python 3.10+, a C++20 compiler and CMake 3.20+. The CPU example only needs the native extension and NumPy. The commands below use a Unix shell.
 
 ```bash
-git clone --branch v0.6.0 https://github.com/CHUBIKM/RiichiForge.git
+git clone --branch v0.6.1 https://github.com/CHUBIKM/RiichiForge.git
 cd RiichiForge
 python3 -m venv .venv
 source .venv/bin/activate
@@ -75,9 +75,11 @@ Each pair ran on one RTX PRO 6000 Blackwell against [MahJax 0.3.4](https://githu
 | ResNet | 84.46% | 719,535 | 360,350 | 2.00× |
 | Transformer | 84.04% | 760,973 | 350,980 | 2.17× |
 
+The initial policies were fitted on 80,000 Tenhou games. Online PPO used new simulated games. [Data sources and scope](docs/data-usage.md)
+
 Each rate is the median of five timed updates from the same initial policy. A win means a hand ended by ron or tsumo. One ResNet table took different actions at a near tie, with identical final points. The results cover these models and this GPU. They do not establish playing strength or long-run training equivalence.
 
-[Six-page bilingual report](docs/figures/riichiforge-v0.6.0.pdf) · [Methods and limits](docs/performance.md) · [Raw timings](bench/results) · [XeLaTeX sources](bench/figures)
+[v0.6.0 bilingual report](docs/figures/riichiforge-v0.6.0.pdf) · [Methods and limits](docs/performance.md) · [Raw timings](bench/results) · [XeLaTeX sources](bench/figures)
 
 ## Rule checks and reproduction
 
@@ -92,4 +94,6 @@ python3 bench/tenhou/audit.py
 
 These checks use aggregates. Game logs, player indices, weights and private rollout buffers are excluded. See [benchmark setup](docs/performance.md) for full runs and [contributing](CONTRIBUTING.md) for native builds, tests and performance reports.
 
-[Citation](CITATION.cff) · [Source preview and dependencies](THIRD_PARTY.md)
+## License
+
+RiichiForge's original software and documentation are available under the [MIT License](LICENSE). Preserve the copyright and permission notice when sharing copies or substantial portions. See [NOTICE](NOTICE) for pybind11. The license grants no rights to external game records or third-party models. [Citation](CITATION.cff)

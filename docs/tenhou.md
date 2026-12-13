@@ -1,6 +1,6 @@
 # 天凤凤凰桌十万场规则回放
 
-2026-12-13 · [十万场回放性能](tenhou-speed.md) · [汇总数据](../bench/results/tenhou-2026-12-13) · [回放程序](../bench/tenhou) · [原有模拟对照](benchmarks.md)
+2026-12-13 · [天凤牌谱使用说明](data-usage.md) · [十万场回放性能](tenhou-speed.md) · [汇总数据](../bench/results/tenhou-2026-12-13) · [回放程序](../bench/tenhou) · [原有模拟对照](benchmarks.md)
 
 RiichiForge CPU、CUDA 和 MahJax 0.3.4 在同一批 **100,000 场**四人赤牌半庄上完成回放。按下文的牌谱解释规则，三条路径的逐局点数、终局时机均符合记录。行动者、实际选择及完整的 87 位合法动作掩码在 **65,867,380 次决策**上逐项相等。没有跳过解析失败或规则分歧的场次。
 

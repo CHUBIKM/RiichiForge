@@ -1,10 +1,12 @@
 [build-system]
-requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+requires = ["scikit-build-core>=0.11", "pybind11>=2.13"]
 build-backend = "scikit_build_core.build"
 
 [project]
 name = "riichiforge"
-version = "0.6.0"
+version = "0.6.1"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md", "docs/data-usage.md"]
 description = "Riichi mahjong with shared C++20 and CUDA rules, batched self-play and PyTorch PPO"
 readme = "README.md"
 requires-python = ">=3.10"

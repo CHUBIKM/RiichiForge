@@ -10,6 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "release/public-files.txt"
 PREFIX = "RiichiForge/"
+NOTICES = {"LICENSE", "NOTICE", "THIRD_PARTY.md", "docs/data-usage.md"}
 SUFFIXES = {
     ".py",
     ".cpp",
@@ -42,6 +43,9 @@ def read_files(root):
     names = (root / MANIFEST).read_text(encoding="utf-8").splitlines()
     if not names or names != sorted(set(names)) or MANIFEST not in names:
         raise ValueError("manifest must be sorted, duplicate-free and include itself")
+    missing = NOTICES.difference(names)
+    if missing:
+        raise ValueError(f"missing license or notices in manifest: {sorted(missing)}")
     files = {}
     for name in names:
         rel = PurePosixPath(name)
