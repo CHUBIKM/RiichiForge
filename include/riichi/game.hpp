@@ -167,9 +167,7 @@ public:
   resolve_reactions(std::span<const Reaction> reactions) noexcept;
 
 private:
-#if defined(__CUDACC_RTC__) || defined(RIICHI_BENCHMARK_REPLAY)
   friend struct WallReplay;
-#endif
   struct PendingEvent {
     PendingKind kind = PendingKind::None;
     std::uint8_t source = kNoPlayer;

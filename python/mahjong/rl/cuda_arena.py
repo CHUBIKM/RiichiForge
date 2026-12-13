@@ -16,7 +16,7 @@ _HEADERS = (*_SOURCES, "fixed_vector", "policy_frame", "discard_tables")
 
 
 @lru_cache(maxsize=4)
-def _rules_image(arch, rules="mahjong_soul"):
+def _rules_image(arch, rules="mahjong_soul", extra_source=b""):
     root = _DEVICE if (_DEVICE / "src").is_dir() else Path(__file__).resolve().parents[3]
     contents = {f"src/{s}.cpp": (root / "src" / (s + ".cpp")).read_bytes() for s in _SOURCES}
     contents.update(
@@ -40,7 +40,7 @@ def _rules_image(arch, rules="mahjong_soul"):
         args.append(b"-DRIICHI_MAHJAX=1")
     elif rules != "mahjong_soul":
         raise ValueError("unknown rules")
-    src = (_DEVICE / "arena.cu").read_bytes()
+    src = (_DEVICE / "arena.cu").read_bytes() + extra_source
     cache = os.environ.get("RIICHI_CUDA_CACHE")
     if cache:
         major, minor = ct.c_int(), ct.c_int()
@@ -88,6 +88,9 @@ def _rules_image(arch, rules="mahjong_soul"):
 class CudaArena:
     """One stream and fixed batch. Only the public [N,96] frames feed the policy."""
 
+    # Benchmarks can compile private diagnostics without adding kernels to production images.
+    _extra_source = b""
+
     def __init__(self, n, device="cuda", threads=64, *, rules="mahjong_soul"):
         if rules not in ("mahjong_soul", "mahjax_red_4p"):
             raise ValueError("unknown rules")
@@ -109,7 +112,8 @@ class CudaArena:
             self.functions = {}
             major, minor = torch.cuda.get_device_capability()
             _checked(
-                self.driver.cuModuleLoadData, ct.byref(self.module), _rules_image(major * 10 + minor, rules)
+                self.driver.cuModuleLoadData, ct.byref(self.module),
+                _rules_image(major * 10 + minor, rules, self._extra_source)
             )
             self.release = weakref.finalize(self, self.driver.cuModuleUnload, self.module)
             size = torch.zeros((), dtype=torch.int32, device=self.device)
@@ -247,6 +251,7 @@ class CudaSelfPlay:
 
         if (
             policy.closed
+            or policy.rules != arena.rules
             or policy.frames is None
             or policy.width < 32
             or policy.n != arena.n

@@ -9,6 +9,7 @@
 #include "riichi/discard_tables.hpp"
 #include "riichi/match.hpp"
 #include "cuda_tables.hpp"
+#include "vector.hpp"
 
 namespace py = pybind11;
 using namespace riichi;
@@ -73,6 +74,7 @@ py::dict public_info(const Game& game, std::uint8_t seat) {
 } // namespace
 
 PYBIND11_MODULE(mahjong_core, m) {
+    riichi_py::bind_vector(m);
     m.doc() = "Seat-isolated C++20 riichi engine and in-place float32 observations";
     m.def("collect_cuda_tables", &cuda_tables::collect);
     m.def("collect_packed_tables",&cuda_tables::collect_packed,py::arg("jobs"),py::arg("workers"),

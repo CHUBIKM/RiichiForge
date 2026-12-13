@@ -321,8 +321,11 @@ RIICHI_DEVICE_CALL ReactionList Game::legal_reactions(std::uint8_t player) const
 
   const auto &state = players_[player];
   const auto tile = pending_.tile.type;
+  // Only a split four-kan draw closes calls. The owner of four kans
+  // need not be the player discarding on later turns.
   if (profile_.mahjax && total_kans_ == 4 &&
-      kans_by_player_[pending_.source] != 4) {
+      std::none_of(kans_by_player_.begin(), kans_by_player_.end(),
+                   [](std::uint8_t count) { return count == 4; })) {
     return actions;
   }
   // In red_4p both ways of making a meld may be legal. Only a five in
@@ -910,7 +913,9 @@ void Game::begin_closed_kan(std::uint8_t player, TileType type) noexcept {
 void Game::begin_added_kan(std::uint8_t player, Tile tile,
                            std::uint8_t meld_index) noexcept {
   static_cast<void>(remove_exact_tile(players_[player], tile));
-  clear_all_ippatsu();
+  // In red_4p the kan must survive chankan before it interrupts ippatsu.
+  // A winner robbing this tile can still score both yaku.
+  if (!profile_.mahjax) clear_all_ippatsu();
   any_call_made_ = true;
   pending_ = PendingEvent{
       .kind = PendingKind::AddedKan,
@@ -965,6 +970,7 @@ void Game::finalize_closed_kan() noexcept {
 }
 
 void Game::finalize_added_kan() noexcept {
+  if (profile_.mahjax) clear_all_ippatsu();
   if (profile_.mahjax && reveal_dora_after_discard_) {
     static_cast<void>(wall_.reveal_next_dora());
     reveal_dora_after_discard_ = false;
@@ -1249,10 +1255,14 @@ RIICHI_DEVICE_CALL void Game::finish_exhaustive_draw() noexcept {
 }
 
 void Game::finish_abortive(EndReason reason) noexcept {
+  // The triple-ron confirmation still shows the pending declaration.
+  // It never becomes an accepted riichi, and the next deal clears it.
+  const bool declaring = reason == EndReason::TripleRon && pending_.declaring;
   result_.reason = reason;
   result_.dealer_continues = true;
   phase_ = Phase::Finished;
   pending_ = PendingEvent{};
+  pending_.declaring = declaring;
 }
 
 void Game::finish_nagashi_mangan(

@@ -80,6 +80,12 @@ inline void compare_match(MahjaxLane &l, const signed char *walls, int capacity,
     }
 }
 
+inline void replay_match(MahjaxLane &l, const signed char *walls, int capacity,
+                         const int *actions, int width) {
+    while (!l.error && !l.match.finished() && l.decisions < width)
+        l.choose(l.index(actions[l.decisions]), false, walls, capacity);
+}
+
 inline void timed_match(MahjaxLane &l, const signed char *walls, int capacity) {
     while (!l.error && !l.match.finished() && l.decisions < 4096)
         l.choose(pick(l, l.seed, l.job), false, walls, capacity);

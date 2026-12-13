@@ -94,9 +94,13 @@ RIICHI_TEST(mahjax_three_ron_is_abortive_without_riichi_charge) {
   RIICHI_REQUIRE(g.apply_turn_action(0, {TurnActionKind::RiichiDiscard, {33}}));
   RIICHI_REQUIRE(g.resolve_reactions(ron));
   RIICHI_REQUIRE(g.result().reason == EndReason::TripleRon);
+  RIICHI_REQUIRE(g.declaring_riichi());
+  RIICHI_REQUIRE(!g.player(0).riichi);
   RIICHI_REQUIRE_EQ(g.riichi_sticks(), 0);
   for (std::uint8_t p = 0; p < 4; ++p)
     RIICHI_REQUIRE_EQ(g.player(p).points, 25000);
+  RIICHI_REQUIRE(g.start_next_hand(3));
+  RIICHI_REQUIRE(!g.declaring_riichi());
 }
 
 RIICHI_TEST(mahjax_closed_kan_does_not_set_missed_ron_furiten) {
@@ -113,6 +117,58 @@ RIICHI_TEST(mahjax_closed_kan_does_not_set_missed_ron_furiten) {
   const Reaction ron{3, ReactionKind::Ron};
   RIICHI_REQUIRE(g.resolve_reactions({&ron, 1}));
   RIICHI_REQUIRE(g.result().reason == EndReason::Ron);
+}
+
+RIICHI_TEST(mahjax_added_kan_ippatsu_ends_only_after_robbery_window) {
+  int without = 0;
+  for (int mode = 0; mode < 3; ++mode) {
+    Game g(RuleProfile::mahjax_red_4p());
+    g.reset_match(36);
+    auto &source = hand(g, 0, {3, 6, 7, 9, 10, 11, 18, 19, 20, 27, 30});
+    RIICHI_REQUIRE(source.melds.push_back({MeldKind::Triplet, 3, true}));
+    auto &waiting = hand(g, 1, {1, 2, 10, 11, 12, 23, 24, 25, 32, 32, 28, 28, 28});
+    waiting.riichi = true;
+    waiting.ippatsu_active = mode != 0;
+    RIICHI_REQUIRE(g.apply_turn_action(0, {TurnActionKind::AddedKan, {3}}));
+    if (mode == 2) {
+      RIICHI_REQUIRE(g.resolve_reactions({}));
+      RIICHI_REQUIRE(!waiting.ippatsu_active);
+      RIICHI_REQUIRE(g.draw_source() == DrawSource::Rinshan);
+    } else {
+      const Reaction ron{1, ReactionKind::Ron};
+      RIICHI_REQUIRE(g.resolve_reactions({&ron, 1}));
+      RIICHI_REQUIRE(g.result().reason == EndReason::Ron);
+      if (mode == 0)
+        without = g.result().win_han[1];
+      else
+        RIICHI_REQUIRE_EQ(g.result().win_han[1], without + 1);
+    }
+  }
+}
+
+RIICHI_TEST(mahjax_four_kans_by_one_seat_still_allow_calls_on_other_seats) {
+  Game g(RuleProfile::mahjax_red_4p());
+  g.reset_match(36);
+  // A single owner has all four kans. After their discard, another seat
+  // discards a tile on which the next player can pon but cannot kan.
+  for (TileType t : {TileType(0), TileType(9), TileType(18), TileType(27)}) {
+    if (t == 0) hand(g, 0, {0, 0, 0, 0, 9, 9, 9, 18, 18, 18, 27, 27, 27, 30});
+    if (t == 9) hand(g, 0, {9, 9, 9, 9, 18, 18, 18, 27, 27, 27, 30});
+    if (t == 18) hand(g, 0, {18, 18, 18, 18, 27, 27, 27, 30});
+    if (t == 27) hand(g, 0, {27, 27, 27, 27, 30});
+    RIICHI_REQUIRE(g.apply_turn_action(0, {TurnActionKind::ClosedKan, {t}}));
+    RIICHI_REQUIRE(g.resolve_reactions({}));
+  }
+  RIICHI_REQUIRE(g.apply_turn_action(0, {TurnActionKind::Discard, {30}}));
+  RIICHI_REQUIRE(g.resolve_reactions({}));
+  hand(g, 1, {1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 31});
+  hand(g, 2, {1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 31, 31, 31});
+  RIICHI_REQUIRE(g.apply_turn_action(1, {TurnActionKind::Discard, {31}}));
+  const auto choices = g.legal_reactions(2);
+  RIICHI_REQUIRE(std::any_of(choices.begin(), choices.end(),
+                            [](auto a) { return a.kind == ReactionKind::Pon; }));
+  RIICHI_REQUIRE(std::none_of(choices.begin(), choices.end(),
+                             [](auto a) { return a.kind == ReactionKind::OpenKan; }));
 }
 
 RIICHI_TEST(mahjax_last_discard_after_rinshan_allows_houtei) {

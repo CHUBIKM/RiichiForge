@@ -26,3 +26,13 @@ __pycache__/
 *.whl
 .env
 .env.*
+
+# Local replays, trained weights, traces and device diagnostics
+*.mjlog
+*.parquet
+*.npy
+*.npz
+*.safetensors
+*.ckpt
+*.nsys-rep
+*.ncu-rep

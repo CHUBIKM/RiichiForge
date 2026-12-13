@@ -56,7 +56,7 @@ RIICHI_DEVICE_CALL bool Match::advance(std::uint64_t seed) noexcept {
   if (!profile_.is_valid() || finished_ || game_.phase() != Phase::Finished) {
     return false;
   }
-  if (should_finish_after_hand()) {
+  if (profile_.match.length == MatchLength::SingleHand || should_finish_after_hand()) {
     finalize();
     return true;
   }
@@ -127,8 +127,9 @@ bool Match::should_finish_after_hand() const noexcept {
   if (profile_.mahjax) {
     if (game_.result().reason >= EndReason::NineTerminals) return false;
     const int round = round_index_ * 4 + hand_index_;
-    return (round >= 11 && !dealer_keeps) ||
-           (round >= 7 && target_reached && (!dealer_keeps || leader == game_.dealer()));
+    const int last = scheduled_rounds * 4 - 1;
+    return (round >= last + 4 && !dealer_keeps) ||
+           (round >= last && target_reached && (!dealer_keeps || leader == game_.dealer()));
   }
   const bool double_ron_dealer_priority =
       profile_.match.dealer_renchan_priority_on_double_ron && dealer_keeps &&

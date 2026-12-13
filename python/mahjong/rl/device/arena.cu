@@ -98,6 +98,11 @@ extern "C" __global__ void check_matches(riichi::MahjaxLane *states, int n, cons
         riichi::compare_match(states[i], walls + i*136*capacity, capacity, lengths[i],
                               trace + i*width*24, final + i*4, out + i*26, expert);
 }
+extern "C" __global__ void replay_matches(riichi::MahjaxLane *states, int n, const signed char *walls,
+                                           int capacity, const int *actions, int width) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n) riichi::replay_match(states[i], walls+i*136*capacity, capacity, actions+i*width, width);
+}
 extern "C" __global__ void timed_matches(riichi::MahjaxLane *states, int n, const signed char *walls,
                                          int capacity) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
@@ -128,3 +133,30 @@ extern "C" __global__ void check_shapes(const unsigned char *counts, unsigned lo
     r[1] = HandAnalyzer::is_agari(x, {}, rules);
     r[2] = HandAnalyzer::winning_tiles(x, {}, rules).bits;
 }
+
+#ifdef RIICHI_MAHJAX
+#include "device/vector.cuh"
+// A null mask resets all lanes. The caller keeps the outgoing transition
+// statistics when auto-reset runs on the device.
+extern "C" __global__ void vector_reset(riichi::MahjaxLane *lanes,unsigned *frames,int *stats,int n,
+        riichi::U64 seed,int advance,int soul,int length,const bool *mask,
+        const signed char *deck,const int *dealer) {
+    int i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i>=n || (mask && !mask[i])) return;
+    riichi::start_lane(lanes[i],i,n,seed,advance,soul,length,deck,dealer);
+    riichi::public_row(lanes[i],frames+96*i,stats+32*i);
+}
+
+extern "C" __global__ void vector_step(riichi::MahjaxLane *lanes,unsigned *frames,int *stats,int n,
+                                         const long long *actions,int limit) {
+    int i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i>=n) return;
+    riichi::step_lane(lanes[i],actions[i],limit);
+    riichi::public_row(lanes[i],frames+96*i,stats+32*i);
+}
+
+extern "C" __global__ void vector_privileged(const riichi::MahjaxLane *lanes,int *out,int n) {
+    int i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<n) riichi::privileged_row(lanes[i],out+182*i);
+}
+#endif

@@ -6,7 +6,7 @@ namespace riichi {
 // 0..36 hand discard, 37..70 self-kan, 71..85 special actions.
 // 86 (dummy) is reserved by MahJax for manual round transitions.
 struct MahjaxLane : Lane {
-    MahjaxLane() : Lane(RuleProfile::mahjax_red_4p()) {}
+    explicit MahjaxLane(RuleProfile profile = RuleProfile::mahjax_red_4p()) : Lane(profile) {}
     enum : int {
         Drawn = 71,
         Declare = 72,

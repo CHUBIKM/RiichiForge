@@ -33,9 +33,7 @@ public:
     [[nodiscard]] TileCounts training_live_counts() const noexcept;
 
 private:
-#if defined(__CUDACC_RTC__) || defined(RIICHI_BENCHMARK_REPLAY)
   friend struct WallReplay;
-#endif
     [[nodiscard]] static std::uint64_t next_random(std::uint64_t& state) noexcept;
     void shuffle(std::uint64_t seed) noexcept;
     void move_live_tail_into_dead_wall() noexcept;

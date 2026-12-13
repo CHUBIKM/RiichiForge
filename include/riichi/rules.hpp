@@ -21,6 +21,7 @@ enum class TsumoPayment : std::uint8_t {
 enum class MatchLength : std::uint8_t {
   EastOnly,
   EastSouth,
+  SingleHand,
 };
 
 struct MatchRules {

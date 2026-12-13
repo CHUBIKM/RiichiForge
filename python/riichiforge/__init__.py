@@ -13,7 +13,12 @@ from mahjong_core import (
     TurnActionKind,
 )
 
+from .env import API_VERSION, VectorEnv, make
+
 __all__ = [
+    "API_VERSION",
+    "VectorEnv",
+    "make",
     "OBSERVATION_SHAPE",
     "OBSERVATION_VERSION",
     "EndReason",
