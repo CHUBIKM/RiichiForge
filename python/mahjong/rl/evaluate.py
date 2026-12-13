@@ -15,10 +15,101 @@ from .public_policy import load_public_policy
 from .style_rerank import DEFAULT_PROFILE, STYLES
 
 
+@torch.inference_mode()
+def _evaluate_staged(trainer, seeds):
+    """Reproduce the red_4p decision windows used for public device policies."""
+    import riichiforge as rf
+
+    cfg = trainer.config
+    if cfg.three_player or not cfg.lookahead:
+        raise ValueError("staged policies require four players and lookahead")
+    model = trainer.public_model
+    device = next(model.parameters()).device
+    style = torch.tensor([cfg.style], dtype=torch.float32, device=device)
+    rows = []
+    previous = model.training
+    model.eval()
+    try:
+        with rf.make("mahjax_red_4p") as env:
+            for i, seed in enumerate(seeds):
+                seat, dealer = i % 4, (i // 4) % 4
+                rng = np.random.default_rng(seed)
+                obs, info = env.reset(seed=int(seed), dealer=np.array([dealer], np.int32))
+                decisions = 0
+                while True:
+                    legal = np.flatnonzero(info["legal_action_mask"][0])
+                    if not len(legal):
+                        raise RuntimeError("empty active mask")
+                    if len(legal) == 1 or 73 in legal or 74 in legal:
+                        action = 73 if 73 in legal else 74 if 74 in legal else legal[0]
+                    elif obs["current_player"][0] != seat:
+                        action = rng.choice(legal)
+                    else:
+                        features = env.policy_inputs()
+
+                        def get(key):
+                            return torch.from_numpy(features[key]).to(device)
+
+                        output = model(
+                            get("observation"),
+                            style,
+                            get("candidates"),
+                            get("mask"),
+                            get("context"),
+                            compute_aux=False,
+                        )
+                        slot = int(output["candidate_logits"][0].argmax().item())
+                        action = features["action_ids"][0, slot]
+                        decisions += 1
+                    obs, _, done, truncated, info = env.step(np.array([action], np.int64))
+                    if truncated[0]:
+                        raise RuntimeError(f"invalid staged match ({info['error'][0]})")
+                    if done[0]:
+                        break
+                points = info["scores"][0].tolist()
+                ranks = info["ranks"][0].tolist()
+                scores = [(x - 25000) // 100 for x in points]
+                rows.append(
+                    dict(
+                        seed=int(seed),
+                        initial_dealer=dealer,
+                        learner_seat=seat,
+                        hands=int(info["hands"][0]),
+                        learner_decisions=decisions,
+                        learner_rank=ranks[seat] + 1,
+                        learner_score_tenths=scores[seat],
+                        settlement=dict(
+                            raw_points=points, placements=ranks, score_tenths=scores, oka=0
+                        ),
+                    )
+                )
+    finally:
+        model.train(previous)
+    return dict(
+        rules="mahjax_red_4p",
+        actions="staged-87",
+        matches=len(rows),
+        evaluation_seeds=seeds,
+        learner="greedy checkpoint policy",
+        opponents="seeded uniform legal actions, forced legal wins",
+        mean_rank=float(np.mean([x["learner_rank"] for x in rows])),
+        mean_score_tenths=float(np.mean([x["learner_score_tenths"] for x in rows])),
+        playing_strength_established=False,
+        results=rows,
+    )
+
+
 def evaluate(trainer, seeds, *, inference=None):
     seeds = list(seeds)
     if not seeds:
-        raise ValueError('at least one evaluation seed is required')
+        raise ValueError("at least one evaluation seed is required")
+    rules = getattr(trainer, "rules", "mahjong_soul")
+    if rules == "mahjax_red_4p":
+        if inference is not None:
+            raise ValueError("reranking is not supported for staged actions")
+        return _evaluate_staged(trainer, seeds)
+    if rules != "mahjong_soul":
+        raise ValueError("unknown policy rules")
     cfg = trainer.config
     count = 3 if cfg.three_player else 4
     observation_version = getattr(trainer.public_model, 'observation_version', 1)
@@ -77,7 +168,7 @@ def evaluate(trainer, seeds, *, inference=None):
             results.append(summary)
     finally:
         trainer.public_model.train(mode)
-    result = {'opponents': 'seeded uniform legal actions, forced legal wins',
+    result = {'rules':rules,'actions':'native-candidates','opponents': 'seeded uniform legal actions, forced legal wins',
             'learner': 'greedy checkpoint policy', 'evaluation_seeds': seeds,
             'matches': len(results), 'mean_rank': float(np.mean([r['learner_rank'] for r in results])),
             'mean_score_tenths': float(np.mean([r['learner_score_tenths'] for r in results])),
@@ -133,6 +224,7 @@ def main():
                 parser.error(str(error))
             model = inference.actor.model
         trainer = SimpleNamespace(public_model=model,config=SimpleNamespace(**artifact['config']),
+                                  rules=artifact['environment']['rules'],
                                   updates=artifact['training_updates'])
     else:
         trainer = PPOTrainer.load_checkpoint(args.checkpoint)

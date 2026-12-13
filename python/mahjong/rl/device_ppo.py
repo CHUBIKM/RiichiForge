@@ -212,6 +212,7 @@ class ArenaPPO:
         self.trainer = trainer or PPOTrainer(cfg)
         self.config = cfg
         self.arena = CudaArena(cfg.matches_per_update, self.trainer.device, rules=rules)
+        self.trainer.rules = self.arena.rules
         self.plan = self.trainer._tensor_core
         self.device = self.arena.device
         self.limit, self.chunk = limit, chunk
@@ -373,7 +374,7 @@ class ArenaPPO:
             raise RuntimeError("public weights are only valid before the first rollout")
         from .public_policy import load_public_policy
 
-        actor, data = load_public_policy(path)
+        actor, data = load_public_policy(path, expected_rules=self.arena.rules)
         source = data["config"]
         if (
             source["three_player"]

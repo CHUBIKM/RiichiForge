@@ -77,6 +77,7 @@ class CudaPolicy:
         self.play_decisions = self.play_batches = self.play_rows = 0
         self.n, self.width = batch_size, width
         actor, data = load_public_policy(path)
+        self.rules = data["environment"]["rules"]
         self.config = data["config"]
         self.encoder = None
         self.frames = None
@@ -337,6 +338,8 @@ class CudaPolicy:
         """Run complete matches. Overlap GPU work with independent groups of CPU tables."""
         import mahjong_core as core
 
+        if self.rules != "mahjong_soul":
+            raise ValueError("CPU table collection requires mahjong_soul rules")
         self.prepare_play(pipeline, buckets)
         self.play_decisions = self.play_batches = self.play_rows = 0
 

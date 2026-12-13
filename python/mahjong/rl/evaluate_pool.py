@@ -25,7 +25,7 @@ def main():
     manifest = json.loads((args.pool/'manifest.json').read_text())
     policies = []
     for entry in manifest['members']:
-        model,artifact = load_public_policy(args.pool/entry['file'])
+        model,artifact = load_public_policy(args.pool/entry['file'],expected_rules='mahjong_soul')
         cfg = artifact['config']
         policies.append(FrozenPolicy(entry['name'],model,tuple(cfg['style']),cfg['three_player'],
                                      cfg['lookahead'],cfg['max_hands']))

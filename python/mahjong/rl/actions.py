@@ -17,7 +17,7 @@ def candidate_features(actions, pending_tile=None) -> np.ndarray:
             kind = 7 + int(action.kind)
             tile = (action.chi_start if action.kind == core.ReactionKind.CHI
                     else pending_tile.type if pending_tile is not None else 255)
-            red = pending_tile.red if pending_tile is not None else False
+            red = action.use_red or (pending_tile is not None and pending_tile.red)
         else:
             raise TypeError("actions must be native TurnAction or Reaction objects")
         features[row, kind] = 1

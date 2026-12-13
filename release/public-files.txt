@@ -119,6 +119,9 @@ python/mahjong/rl/inference.py
 python/mahjong/rl/linear.py
 python/mahjong/rl/linear_actor.py
 python/mahjong/rl/mjai_linear.py
+python/mahjong/rl/mlp_kernels.py
+python/mahjong/rl/mlp_ppo.cu
+python/mahjong/rl/mlp_ppo.py
 python/mahjong/rl/models/__init__.py
 python/mahjong/rl/models/conv_backward.py
 python/mahjong/rl/models/fast_conv.py
@@ -128,7 +131,10 @@ python/mahjong/rl/models/global_critic.py
 python/mahjong/rl/models/grp.py
 python/mahjong/rl/models/heads.py
 python/mahjong/rl/models/oracle.py
+python/mahjong/rl/models/paired.py
 python/mahjong/rl/models/persistent.cu
+python/mahjong/rl/models/short_ops.cu
+python/mahjong/rl/models/short_ops.py
 python/mahjong/rl/models/small_batch.py
 python/mahjong/rl/models/tile_features.py
 python/mahjong/rl/models/train_head.py

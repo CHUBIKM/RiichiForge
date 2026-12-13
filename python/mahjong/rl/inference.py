@@ -11,7 +11,7 @@ from .style_rerank import DEFAULT_PROFILE, EVALUATION_PROFILES, route_action
 
 
 def load_style_actor(path, name, style=None):
-    model, artifact = load_public_policy(path)
+    model, artifact = load_public_policy(path, expected_rules="mahjong_soul")
     cfg = artifact["config"]
     if cfg["three_player"] or not cfg["lookahead"] or artifact.get("observation_version") != 2:
         raise ValueError("style reranking requires a four-player NextGen artifact with lookahead")
