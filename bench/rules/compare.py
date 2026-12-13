@@ -64,13 +64,16 @@ def compare(path, args):
         assert (np.sort(actual, axis=1) == target).all()
     assert (d[:, 0].any(axis=1)).all()
     seed, expert = int(data["seed"]), int(info["expert"])
+    replay = info.get("workload") == "replay"
+    teacher = int(expert or info.get("policy") == "uniform")
+    tape = np.ascontiguousarray(t[:, :, 4])
     out = np.zeros((n, 26), np.int32)
     stats = np.zeros((n, 32), np.int32)
     print(path, n, "expert", expert, flush=True)
     if args.lib:
         run = ct.CDLL(str(args.lib.resolve())).run
         run.restype = ct.c_double
-        run.argtypes = [ct.c_int] * 6 + [ct.c_void_p] * 6 + [ct.c_int]
+        run.argtypes = [ct.c_int] * 6 + [ct.c_void_p] * 6 + [ct.c_int, ct.c_void_p]
 
         def execute(timed):
             return run(
@@ -79,9 +82,10 @@ def compare(path, args):
                 width,
                 cap,
                 seed,
-                expert,
+                teacher,
                 *(a.ctypes.data for a in (d, t, lengths_host, f, out, stats)),
                 timed,
+                tape.ctypes.data if replay else None,
             )
     else:
         import torch
@@ -93,6 +97,7 @@ def compare(path, args):
             return torch.from_numpy(a).to(arena.device)
 
         walls, trace, lengths, final, report = map(gpu, (d, t, lengths_host, f, out))
+        actions = gpu(tape)
         first = walls[:, 0].contiguous()
         dealer = trace[:, 0, 5].contiguous()
 
@@ -100,7 +105,9 @@ def compare(path, args):
             arena.reset(seed, policy=False, deck=first, dealer=dealer)
             torch.cuda.synchronize()
             start = time.perf_counter()
-            if timed:
+            if timed and replay:
+                arena._launch("replay_matches", arena.state, n, walls, cap, actions, width)
+            elif timed:
                 arena._launch("timed_matches", arena.state, n, walls, cap)
             else:
                 arena._launch(
@@ -114,7 +121,7 @@ def compare(path, args):
                     lengths,
                     final,
                     report,
-                    expert,
+                    teacher,
                 )
             torch.cuda.synchronize()
             elapsed = time.perf_counter() - start
@@ -130,6 +137,9 @@ def compare(path, args):
         n=n,
         steps=int(lengths_host.sum()),
         expert=bool(expert),
+        seed=seed,
+        workload=info.get("workload", "online"),
+        policy=info.get("policy", "rule" if expert else "mixed"),
         mismatches=bad,
         workers=args.workers if args.lib else None,
         backend="cpu" if args.lib else "cuda",
@@ -147,7 +157,7 @@ def compare(path, args):
         np.testing.assert_array_equal(stats[:, 10:14], ranks)
         np.testing.assert_array_equal(stats[:, 14:18], f - 250)
         record["ranks_checked"] = True
-    if not expert and not bad and args.repeat:
+    if (replay or not teacher) and not bad and args.repeat:
         samples = []
         for _ in range(args.repeat + 1):
             samples.append(execute(1))
@@ -158,7 +168,7 @@ def compare(path, args):
         record.update(times=samples[1:], actions_per_s=rate, ratio=rate / info["actions_per_s"])
     if not args.lib:
         arena.close()
-    print(record, flush=True)
+    print({k: v for k, v in record.items() if k != "actions"}, flush=True)
     if args.out:
         args.out.mkdir(exist_ok=True, parents=True)
         (args.out / (path.stem + ".json")).write_text(json.dumps(record, indent=2))

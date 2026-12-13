@@ -13,6 +13,7 @@ PREFIX = "RiichiForge/"
 SUFFIXES = {
     ".py",
     ".cpp",
+    ".cff",
     ".hpp",
     ".cu",
     ".cuh",
@@ -26,9 +27,14 @@ SUFFIXES = {
     ".toml",
     ".txt",
 }
-# Only the bilingual report is distributed as a compiled binary.
-REPORT = "docs/figures/riichiforge-benchmarks.pdf"
-LOCAL = re.compile(r"/(?:Users|home)/[\w.-]+/|[A-Z]:\\Users\\|-----BEGIN [A-Z ]*PRIVATE KEY-----")
+# Keep only the two reviewed, typeset benchmark reports.
+REPORTS = {
+    "docs/figures/riichiforge-benchmarks.pdf",
+    "docs/figures/riichiforge-v0.6.0.pdf",
+}
+LOCAL = re.compile(
+    r"/(?:Users|home)/[\w.-]+/|[A-Z]:\\Users\\|-----BEGIN [A-Z ]*PRIVATE KEY-----"
+)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 
 
@@ -52,19 +58,26 @@ def read_files(root):
         path = root / name
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"missing file or symlink in {name}")
-        if rel.suffix not in SUFFIXES and name not in (".gitignore", "LICENSE", "NOTICE", REPORT):
+        if rel.suffix not in SUFFIXES and name not in {
+            ".gitignore",
+            "LICENSE",
+            "NOTICE",
+            *REPORTS,
+        }:
             raise ValueError(f"unexpected file type in {name}")
         data = path.read_bytes()
         if len(data) > 1_000_000:
             raise ValueError(f"review file size in {name}")
-        if name == REPORT:
+        if name in REPORTS:
             if not data.startswith(b"%PDF-") or not data.rstrip().endswith(b"%%EOF"):
                 raise ValueError("invalid benchmark report")
             text = data.decode("latin-1")
         else:
             text = data.decode("utf-8")
-        if (name != REPORT and b"\x00" in data) or LOCAL.search(text):
-            raise ValueError(f"inspect file size, content or machine-specific paths in {name}")
+        if (name not in REPORTS and b"\x00" in data) or LOCAL.search(text):
+            raise ValueError(
+                f"inspect file size, content or machine-specific paths in {name}"
+            )
         files[name] = data
 
     for name, data in files.items():
@@ -79,7 +92,10 @@ def read_files(root):
             if (
                 url.scheme
                 or url.netloc
-                or (ref not in files and not any(key.startswith(ref + "/") for key in files))
+                or (
+                    ref not in files
+                    and not any(key.startswith(ref + "/") for key in files)
+                )
             ):
                 raise ValueError(f"{name} links outside the public tree: {target}")
     return files
@@ -87,7 +103,9 @@ def read_files(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--zip", type=Path, help="create a new archive, never overwrite one")
+    parser.add_argument(
+        "--zip", type=Path, help="create a new archive, never overwrite one"
+    )
     args = parser.parse_args()
     files = read_files(ROOT)
     print(f"{len(files)} files, {sum(map(len, files.values())):,} bytes")
@@ -97,7 +115,9 @@ def main():
             for name, data in files.items():
                 info = ZipInfo(PREFIX + name)
                 info.create_system = 3
-                info.external_attr = (0o100755 if name.endswith(".sh") else 0o100644) << 16
+                info.external_attr = (
+                    0o100755 if name.endswith(".sh") else 0o100644
+                ) << 16
                 out.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
         print(hashlib.sha256(args.zip.read_bytes()).hexdigest(), args.zip)
 

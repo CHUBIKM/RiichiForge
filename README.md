@@ -1,116 +1,95 @@
 # RiichiForge
 
-**A C++20 riichi mahjong engine for CPU simulation and GPU self-play.** Run one hanchan from Python, or keep thousands of four-player tables, policy inference and PPO updates on an NVIDIA GPU. The CPU and CUDA paths share the rule and scoring sources.
+**Run riichi mahjong on CPU or keep thousands of self-play tables and PPO updates on an NVIDIA GPU.** The CPU and CUDA engines share C++20 rules and scoring. Python exposes the same four-player decision loop on both devices.
 
-[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Benchmarks and reproduction](docs/benchmarks.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.zh-CN.md) · [Vector API v1](docs/vector-env.md) · [Performance](docs/performance.md) · [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md)
 
-On a single RTX PRO 6000 Blackwell at 4,096 tables, RiichiForge delivered **2.75× the end-to-end PPO throughput** of [MahJax 0.3.4](https://github.com/nissymori/mahjax/tree/18fe6c787d5b29934683bdd7a48b627e1ed02e2f) with the same PyTorch learner. Trajectories and updated weights matched in all five rounds.
+**v0.6.0 · Source preview.** The project license is pending. See [release status and third-party material](THIRD_PARTY.md).
 
-![At 4,096 tables RiichiForge achieved 12.35× MahJax environment throughput, 4.39× rollout throughput and 2.75× end-to-end PPO throughput.](docs/figures/mahjax-throughput.svg)
+## Start on CPU
 
-The environment benchmark uses a mixed legal policy. Rollout and PPO use the same FP32 network on both engines. [Bilingual report (PDF)](docs/figures/riichiforge-benchmarks.pdf) · [LaTeX sources](bench/rules/latex) · [Timings and methods](docs/benchmarks.md)
-
-## Run your first match
-
-Start in the directory containing `pyproject.toml` and `examples/first_match.py`. Use Python 3.10+, a C++20 compiler and CMake 3.20+. The commands below use a Unix shell. Install from this source tree in a fresh environment. The first example needs only the native extension and NumPy.
+Use Python 3.10+, a C++20 compiler and CMake 3.20+. The CPU example only needs the native extension and NumPy. The commands below use a Unix shell.
 
 ```bash
+git clone --branch v0.6.0 https://github.com/CHUBIKM/RiichiForge.git
+cd RiichiForge
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 python examples/first_match.py --seed 42
 ```
 
+Expected result for this seed, with points and one-based ranks in seat order
+
 ```text
 hands=13 points=[24000, 24000, 24000, 28000] ranks=[2, 3, 4, 1]
 ```
 
-The [example](examples/first_match.py) takes available wins and otherwise samples legal moves. It collects all responses to a discard before resolving any claim. The output lists final points and one-based ranks in seat order.
-
-## Choose a ruleset
-
-| Profile | CPU | CUDA | Interface |
-|---|---|---|---|
-| `mahjong_soul` (default) | Four or three players | Four players | Native turn and reaction candidates |
-| `mahjax_red_4p` | Four players | Four players | Red fives, half game, automatic round transitions. CUDA also exposes MahJax action IDs |
+## Step 32 tables
 
 ```python
-import riichiforge as mj
+import riichiforge as rf
 
-match = mj.MatchEngine(seed=42, rules="mahjax_red_4p")
-game = match.game
-print(game.current_player, len(game.legal_turn_actions()))
+with rf.make("red_4p", device="cpu", num_envs=32,
+             round_mode="half", auto_reset=True, reward="rank") as env:
+    obs, info = env.reset(seed=42)
+    for _ in range(128):
+        mask = info["legal_action_mask"]
+        actions = mask.argmax(axis=1)
+        obs, rewards, terminated, truncated, info = env.step(actions)
 ```
 
-For three players use `mj.MatchEngine(seed=42, three_player=True)`. For all individual MahJax prompts use `CudaArena(..., rules="mahjax_red_4p")` with `reset(policy=False)`. The [API guide](docs/architecture.md) explains the difference between a candidate index and a global action ID.
+The example picks the first legal action at each table. The mask has shape `[32, 87]`. For CUDA, set `device="cuda"` and use `mask.long().argmax(dim=1)`. Try the [runnable example](examples/vector_env.py) for random legal actions and snapshot/restore.
 
-The distribution and rules API are named `riichiforge`. Training commands retain the `mahjong.rl` namespace. Use separate environments for other packages that provide `mahjong`.
+| Task | Entry point |
+|---|---|
+| Four-player red fives, automatic hand transitions | `rf.make("red_4p")` |
+| Four-player Mahjong Soul profile | `rf.make("mahjong_soul")` |
+| Three-player games on CPU | `rf.MatchEngine(three_player=True)` |
+| Explicit initial walls, per-table resets, rewards and private training features | [Vector API contract](docs/vector-env.md) |
 
-## Train a policy
+The vector API uses global action IDs. The lower-level match engine uses turn and reaction candidates. The two numbering schemes differ. With auto-reset enabled, terminal results describe the outgoing game while the returned observation belongs to the new game.
 
-Install PyTorch and the test dependencies in the same environment. A small CPU run exercises one complete PPO update.
+## Train on GPU
+
+Use Linux, CUDA-enabled PyTorch, Triton and NVRTC. Follow the [tested setup](docs/benchmarks.md) for the GPU stack. Run the following from the checkout with a fresh output directory.
 
 ```bash
-python -m pip install '.[rl,test]'
-python -m mahjong.rl.train_ppo --device cpu --updates 1 --matches-per-update 2 --output artifacts/cpu-demo
-```
-
-For GPU training use Linux with a compatible NVIDIA driver, CUDA-enabled PyTorch, Triton and NVRTC. See the [tested environment and setup](docs/benchmarks.md). JAX is only needed to run the upstream comparison.
-
-```bash
+python -m pip install '.[rl]'
+python examples/vector_env.py --device cuda
 python -m mahjong.rl.train_device --rules mahjax_red_4p --matches 256 --minibatch 1024 --updates 1 --output artifacts/gpu-demo
 python -m mahjong.rl.train_device --resume artifacts/gpu-demo/latest.pt --updates 1 --output artifacts/gpu-demo
 ```
 
-Use a fresh output directory for a new run. Resume restores the saved rules and optimizer. The device trainer also writes `public_policy.pt` for inference and `metrics.jsonl` for analysis. Only load checkpoints you trust.
+This command trains the existing residual policy and writes checkpoints, an inference policy and metrics. The compact [MLP](docs/learner.md), [ResNet](docs/deep-policy.md) and [eight-token Transformer](docs/transformer-learner.md) benchmarks use their own policy interfaces. The Transformer path is opt-in with `actor.fuse_transformer()` before CUDA Graph capture. Only load trusted checkpoints. Use a separate environment for other packages that install the `mahjong` namespace.
 
-## What runs on the GPU?
+## Performance at 8,192 tables
 
-```mermaid
-flowchart LR
-    Rules["C++20 rules and scoring"] --> CPU["Native CPU tables"]
-    Rules -->|NVRTC| GPU["CUDA tables"]
-    GPU --> Frames["Seat observations and legal moves"]
-    Frames --> Policy["Batched policy"]
-    Policy -->|Actions| GPU
-    Policy --> Rollout["Complete hanchans"]
-    Rollout --> GAE["Per-seat GAE"]
-    GAE --> PPO["PPO and Adam"]
-    PPO -->|Updated weights| Policy
-```
+![PPO learner speedups of 1.17×, 1.70× and 1.66×, and end-to-end speedups of 3.26×, 2.00× and 2.17×, for MLP, ResNet and Transformer.](docs/figures/ppo-comparison.svg)
 
-## RiichiForge vs MahJax
+Each pair ran on one RTX PRO 6000 Blackwell against [MahJax 0.3.4](https://github.com/nissymori/mahjax/tree/18fe6c787d5b29934683bdd7a48b627e1ed02e2f) with a native JAX/Optax learner. The left panel times learning on identical rollout buffers. The right panel includes online self-play and one PPO update. Dots show median paired ratios and whiskers span the observed range.
 
-Both engines play complete four-player red-fives hanchans on identical walls. These 4,096-table results count active decisions, including passes and forced moves. Each ratio uses the unrounded measurements in its own row.
+| Policy | Hands won | RiichiForge decisions/s | Native JAX decisions/s | End-to-end ratio |
+|---|---:|---:|---:|---:|
+| MLP | 86.13% | 2,436,273 | 748,226 | 3.26× |
+| ResNet | 84.46% | 719,535 | 360,350 | 2.00× |
+| Transformer | 84.04% | 760,973 | 350,980 | 2.17× |
 
-| Workload | MahJax 0.3.4 | RiichiForge CUDA | Speedup |
-|---|---:|---:|---:|
-| Environment with a mixed legal policy | 1.07 M/s | 13.27 M/s | **12.35×** |
-| Rollout with a shared PyTorch MLP | 0.82 M/s | 3.62 M/s | **4.39×** |
-| Rollout through PPO and Adam with that MLP | 0.68 M/s | 1.86 M/s | **2.75×** |
+Each rate is the median of five timed updates from the same initial policy. A win means a hand ended by ron or tsumo. One ResNet table took different actions at a near tie, with identical final points. The results cover these models and this GPU. They do not establish playing strength or long-run training equivalence.
 
-Each point divides the total decision count by elapsed time across four updates after warm-up. Whiskers show the observed range of individual update rates. Across four batch sizes, end-to-end speedups ranged from **2.63× to 2.85×**. At 8,192 tables, RiichiForge reached **2.47 million decisions/s** and MahJax reached **0.87 million/s**. [Raw five-update run](bench/results/2026-12-12/pair-1030.json).
+[Six-page bilingual report](docs/figures/riichiforge-v0.6.0.pdf) · [Methods and limits](docs/performance.md) · [Raw timings](bench/results) · [XeLaTeX sources](bench/figures)
 
-![At 1,024, 2,048, 4,096 and 8,192 tables the paired PPO speedups were 2.64×, 2.63×, 2.75× and 2.85×.](docs/figures/mahjax-ppo.svg)
+## Rule checks and reproduction
 
-**Where the time went.** At 4,096 tables, collecting 16,985,788 decisions took 20.62 s with MahJax and 4.69 s with RiichiForge. Learning took about 4.4 s in both runs. Together the four measured updates went from **25.03 s to 9.12 s**. The MahJax path includes JAX–PyTorch interchange via DLPack. Playing strength was outside this comparison.
+We replayed **100,000 Tenhou hanchans** across RiichiForge CPU, CUDA and MahJax. Direct replay passed 99,873 games. The remaining 127 required documented inferences for omitted events. After two rule fixes, all three implementations agreed on the acting seat, action and 87 legal bits at **65,867,380 prompts**. The corpus was used for debugging. [Read the regression protocol](docs/tenhou.md).
 
-[Environment scaling](docs/figures/mahjax-environment.svg) · [PPO time breakdown](docs/figures/mahjax-time.svg) · [Full tables and methodology](docs/benchmarks.md)
-
-The project's larger 64-channel, 16-block policy reached **411,812 non-forced decisions/s** through PPO in a separate run. Its network and counting convention differ from the paired benchmark.
-
-Across 23,296 reference hanchans, CPU and CUDA each matched all **23,250,981** checked decisions, final points and ranks. The suite covers all 86 actions used by automatic round transitions. Rare scoring combinations and individual yaku still need further tests. [Inspect the data](bench/results/2026-12-12) or [recompute the comparisons](docs/benchmarks.md) without a GPU.
-
-## Build and test
-
-The native engine also builds without Python.
+Check the published figures and replay counts on CPU using the Python standard library.
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel 4
-ctest --test-dir build --output-on-failure
+python3 bench/figures/build.py --check
+python3 bench/tenhou/audit.py
 ```
 
-After installing the Python extras above, run `python -m pytest -q`. Hardware-specific tests skip when their prerequisites are missing.
+These checks use aggregates. Game logs, player indices, weights and private rollout buffers are excluded. See [benchmark setup](docs/performance.md) for full runs and [contributing](CONTRIBUTING.md) for native builds, tests and performance reports.
 
-[Native rules](include/riichi) · [Bindings](bindings) · [CUDA environment](python/mahjong/rl/device) · [PPO](python/mahjong/rl/device_ppo.py) · [Differential tests](bench/rules) · [Third-party software](THIRD_PARTY.md)
+[Citation](CITATION.cff) · [Source preview and dependencies](THIRD_PARTY.md)

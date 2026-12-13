@@ -1,0 +1,69 @@
+{
+  "batch": 512,
+  "scale": 2,
+  "job": "1188",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "mahjax": "0.3.4",
+  "jax": "0.7.2",
+  "adam_max": 1.1920928955078125e-07,
+  "nonfinite_skipped": true,
+  "stale_rejected": true,
+  "cases": [
+    {
+      "n": 1,
+      "loss_abs": 0.0,
+      "gradient_max": 0.0,
+      "gradient_relative": 0.0,
+      "before_clip": 21.569164276123047,
+      "weight_max": 5.820766091346741e-11,
+      "scale": 0.023181241005659103
+    },
+    {
+      "n": 17,
+      "loss_abs": 0.0,
+      "gradient_max": 1.430511474609375e-06,
+      "gradient_relative": 1.1027665181018165e-07,
+      "before_clip": 67.2044677734375,
+      "weight_max": 1.1920928955078125e-07,
+      "scale": 0.007439981680363417
+    },
+    {
+      "n": 255,
+      "loss_abs": 0.0,
+      "gradient_max": 9.5367431640625e-07,
+      "gradient_relative": 1.0298097663508088e-07,
+      "before_clip": 40.4181022644043,
+      "weight_max": 2.384185791015625e-07,
+      "scale": 0.012370694428682327
+    },
+    {
+      "n": 256,
+      "loss_abs": 0.0,
+      "gradient_max": 2.384185791015625e-07,
+      "gradient_relative": 2.01200123228773e-08,
+      "before_clip": 62.4402961730957,
+      "weight_max": 1.1920928955078125e-07,
+      "scale": 0.008007650263607502
+    },
+    {
+      "n": 8191,
+      "loss_abs": 0.0,
+      "gradient_max": 4.76837158203125e-07,
+      "gradient_relative": 7.387079392628948e-08,
+      "before_clip": 31.434246063232422,
+      "weight_max": 3.2782554626464844e-07,
+      "scale": 0.01590621843934059
+    },
+    {
+      "n": 8192,
+      "loss_abs": 0.0,
+      "gradient_max": 7.152557373046875e-07,
+      "gradient_relative": 1.0356438195913142e-07,
+      "before_clip": 22.951770782470703,
+      "weight_max": 1.1920928955078125e-07,
+      "scale": 0.021784810349345207
+    }
+  ]
+}

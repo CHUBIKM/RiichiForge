@@ -1,0 +1,81 @@
+% RiichiForge 0.6.0. Build with bench/figures/build.py.
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=18mm,top=21mm,bottom=20mm,headheight=14pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{graphicx,booktabs,fancyhdr}
+\input{style.tex}
+\input{rows.tex}
+\special{pdf:docinfo << /Title (RiichiForge 0.6.0 - PPO and replay measurements) /Author (CHUBIKM) >>}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\typesize{9}\textbf{RiichiForge}\quad v0.6.0\qquad\bi{Source preview}{源码预览}}
+\fancyhead[R]{\typesize{9}RTX PRO 6000 Blackwell\qquad 2026-12-14}
+\fancyfoot[L]{\typesize{8.8}\color{muted}github.com/CHUBIKM/RiichiForge}
+\fancyfoot[R]{\typesize{9}\thepage\,/\,6}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\heading}[1]{{\typesize{17}\bfseries #1\par}\vspace{3mm}}
+\newcommand{\subhead}[1]{{\typesize{11}\bfseries #1\par}\vspace{1.5mm}}
+\newcommand{\bodytext}[1]{{\fontsize{10.5}{14.2}\selectfont #1\par}}
+\newcommand{\note}[1]{{\color{muted}\fontsize{9.2}{12.4}\selectfont #1\par}}
+\newcommand{\chart}[2]{\par\nointerlineskip\includegraphics[width=\linewidth,page=#2]{#1.pdf}\par}
+\newcommand{\capline}[2]{\vspace{1mm}\note{\textbf{\bi{Figure}{图} #1}\quad #2}}
+\newcommand{\tabledata}{%
+{\typesize{9.6}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{\bi{PPO learner}{PPO 学习阶段}}} & \multicolumn{3}{c}{\textbf{\bi{End-to-end PPO}{端到端 PPO}}}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+\bi{Policy}{网络} & \bi{Win rate}{和牌率} & JAX & CUDA & \bi{Ratio}{倍率} & JAX & CUDA & \bi{Ratio}{倍率} \\
+\midrule
+\releaseRows
+\bottomrule
+\end{tabular*}\par}}
+\newcommand{\releasepages}[1]{%
+\heading{\bi{PPO throughput on high-win self-play}{高和牌率自博弈的 PPO 吞吐量}}
+\bodytext{\bi{At 8,192 concurrent tables, RiichiForge completed a full PPO update in less time than the native JAX baseline for all three policies. The advantage varied by architecture and by the share of time spent on simulation.}{在 8,192 桌四人赤牌半庄中，三种策略的 RiichiForge 完整 PPO 更新耗时均低于原生 JAX 对照。加速幅度随网络架构和环境采集耗时占比而变。}}
+\vfill
+\chart{ppo-comparison}{#1}
+\capline{1}{\bi{Median of paired throughput ratios. Whiskers show the observed range, which can be narrower than the markers. The two panels measure different work.}{点为逐轮配对吞吐倍率的中位数，线段为实测范围。短于点直径时线段被遮挡。两图计时范围不同。}}
+\vfill
+\subhead{\bi{Table 1. Millions of valid decisions per second}{表 1　有效决策吞吐量，单位为百万决策/秒}}
+\tabledata
+\vspace{2mm}
+\note{\bi{Win rate counts hands ending in ron or tsumo. One decision counts once even when training reuses it. Ratios use unrounded paired trials and can differ from ratios of the displayed medians.}{和牌率为荣和或自摸结束的小局占比。两个训练轮次复用同一决策时只计一次。倍率按未舍入的逐轮结果计算，可能与表中中位数之比略有差别。}}
+\vfill
+\subhead{\bi{What the comparison controls}{对照方法}}
+\bodytext{\bi{Each pair shares the model, initial weights, wall sequence and minibatch order. The learner comparison uses the same dense rollout on both backends. The full update includes network inference, sampling, game transitions, advantage estimation and Adam. Initial setup, compilation and post-run checks are outside timing.}{同组两端共用网络、初始参数、牌山序列与小批次顺序。单独测学习阶段时，两端读取同一份稠密轨迹。完整更新包含网络前向、采样、规则推进、优势估计和 Adam。初始准备、编译和事后核验不计时。}}
+\vspace{2mm}
+\bodytext{\bi{The comparison uses one GPU per pair, MahJax 0.3.4 with JAX 0.7.2 and Optax, and RiichiForge with PyTorch 2.8 and CUDA 12.8. The fixed MLP learner uses seven timed repetitions. The other comparisons use five. Each resets the optimizer after warm-up.}{每组在同一张 GPU 上测试。对照为 MahJax 0.3.4、JAX 0.7.2 和 Optax，RiichiForge 使用 PyTorch 2.8 与 CUDA 12.8。固定 MLP 学习实验计时七轮，其余比较计时五轮。预热后每轮重置优化器。}}
+\vfill
+\note{\bi{The eight-position ResNet and Transformer are compact controls. One ResNet table took different actions at a near tie, with identical final scores. These measurements do not establish playing strength or long-run convergence.}{ResNet 和 Transformer 均为八位置紧凑网络。ResNet 有一桌在分数接近时选择了不同动作，终局支付一致。实验不评估牌力或长期收敛性。}}
+\clearpage
+\heading{\bi{Checking recorded games and measuring replay}{真实牌谱验证与回放性能}}
+\bodytext{\bi{The Tenhou Houou sample contains \Games{} four-player hanchans, \Hands{} hands and \Prompts{} prompts. The test checks observed actions and payments against the logs. It compares the full 87-bit legal-action mask between implementations.}{天凤凤凰桌样本包含 \Games{} 场四人赤牌半庄，共 \Hands{} 小局和 \Prompts{} 次决策。用牌谱验证已记录动作及支付，完整的 87 位合法动作掩码由引擎之间相互核对。}}
+\vfill
+\chart{tenhou-speed}{#1}
+\capline{2}{\bi{The left panel times every game with a 16,384-table cap. The right panel measures one CUDA batch at each size. Both use preloaded actions, without policy inference.}{左图为每批上限 16,384 桌时的全量回放时间，右图为各桌数下的 CUDA 单批吞吐量。两者均使用预加载动作，不含网络前向。}}
+\vfill
+\subhead{\bi{What sorting changes}{按长度分组的影响}}
+\bodytext{\bi{Shuffled games took \RandomJax{} s in MahJax and \RandomCuda{} s in CUDA. Sorting the same games by decision count reduced the JAX time to \SortedJax{} s. CUDA took \SortedCuda{} s. Sorting reduces work on finished rows in a dense loop. Online self-play cannot know game lengths in advance.}{随机混排时，MahJax 耗时 \RandomJax{} 秒，CUDA 耗时 \RandomCuda{} 秒。按决策数排序后，两端分别用时 \SortedJax{} 秒与 \SortedCuda{} 秒。排序能减少稠密循环对已结束桌的计算。在线自博弈无法预知整场长度。}}
+\vfill
+\subhead{\bi{Regression evidence}{回归证据}}
+\bodytext{\bi{The logs led to two fixes involving ippatsu during a robbed kan and the call window after four kans by one player. A direct replay passed 99,873 games. The remaining 127 passed with documented interpretations of omitted riichi payments and triple-ron draws. Reversing the fill order of unseen tiles did not change the CPU summaries.}{本批牌谱揭示了抢杠时的一发和一人四杠后响应窗口两处问题。修复后直接通过 99,873 场。另有 127 场按文档推断省略的立直付款与三家荣和流局后通过。将不可见牌的填充顺序反转，CPU 逐场摘要保持一致。}}
+\vfill
+\note{\bi{This cohort was used for debugging. Source logs do not reveal every alternative move, scoring detail or hidden wall tile. The release includes aggregate records, with no game index or trained policy. See docs/tenhou.md and docs/tenhou-speed.md.}{该样本参与了调试。原始牌谱不能提供所有备选动作、计分细节和隐藏牌山的真值。发布包仅收录汇总记录，不含牌谱索引和已训练策略。详见 docs/tenhou.md 和 docs/tenhou-speed.md。}}
+\clearpage
+\heading{\bi{Learning from consecutive online rollouts}{连续自博弈中的学习阶段}}
+\bodytext{\bi{The live tests retain the CUDA policy and its Adam state across five timed updates. Each JAX learner receives the same trajectory, parameters and optimizer moments. Only the CUDA update determines the next rollout.}{在线实验保留 CUDA 模型及其 Adam 状态，连续计时五次更新。每轮 JAX 学习器读取相同轨迹、权重与优化器动量。下一次自博弈由 CUDA 更新后的策略采集。}}
+\vfill
+\chart{tenhou-learner}{#1}
+\capline{3}{\bi{MLP. The left panel isolates graph capture and fused learning operations. The right panel pairs the two learners at each new policy state.}{MLP。左图比较计算图和融合学习操作的影响，右图在每一个新的策略状态下配对比较两个学习器。}}
+\vfill
+\chart{tenhou-transformer}{#1}
+\capline{4}{\bi{Transformer. The CUDA rows add the attention forward path, feed-forward network optimizations and fused normalization cumulatively. The native JAX row is a separate control.}{Transformer。CUDA 各行依次加入注意力前向、前馈网络优化和归一化融合，原生 JAX 为单独的对照。}}
+\vfill
+\note{\bi{The Transformer has three layers and four heads. Activations and weights are FP32. Its specialized attention kernel performs three TF32 tensor-core products with FP32 accumulation to follow PyTorch SDPA arithmetic on the tested card. See docs/learner.md and docs/transformer-learner.md.}{Transformer 使用三层四头结构，激活和权重为 FP32。专用注意力内核使用三次 TF32 张量核乘法和 FP32 累加，以匹配测试显卡上 PyTorch SDPA 的运算顺序。详见 docs/learner.md 和 docs/transformer-learner.md。}}
+}
+\begin{document}
+\zhfalse\releasepages{1}
+\clearpage
+\zhtrue\releasepages{2}
+\end{document}

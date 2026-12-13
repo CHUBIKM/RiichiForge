@@ -1,0 +1,19 @@
+{
+  "job": 1229,
+  "accepted": false,
+  "reason": "ReLU branch differences and Adam update error above 1e-4",
+  "compare": {
+    "n": 8192,
+    "out": 7.62939453125e-06,
+    "relative_grad": 0.0004301653243601322,
+    "relu_changes": 3,
+    "preact_max": 4.887580871582031e-06,
+    "matched_gate_gradient": 4.892122547062172e-07
+  },
+  "autograd": {
+    "n": 8192,
+    "loss_error": 0.0,
+    "relative_grad": 7.120188092812896e-05,
+    "max_weight_error": 0.0004444494843482971
+  }
+}

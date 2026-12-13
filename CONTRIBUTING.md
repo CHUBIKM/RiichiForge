@@ -1,6 +1,6 @@
 # Contributing
 
-[Architecture](docs/architecture.md) · [Benchmarks](docs/benchmarks.md)
+[Architecture](docs/architecture.md) · [Performance guide](docs/performance.md)
 
 Build from a source checkout with Python 3.10+, CMake 3.20+ and a C++20 compiler.
 
@@ -11,6 +11,7 @@ cmake --build build --parallel 4
 ctest --test-dir build --output-on-failure
 python -m pytest -q
 python tools/export_public.py
+python bench/figures/build.py --check
 ```
 
 Rebuild the extension after changing native sources. The [CPU workflow](.github/workflows/ci.yml) tests the files listed in [the public manifest](release/public-files.txt). Add new source and test paths there in sorted order. Keep local datasets, credentials, checkpoints and generated binaries out of changes.

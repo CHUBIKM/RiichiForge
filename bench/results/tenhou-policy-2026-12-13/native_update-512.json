@@ -1,0 +1,172 @@
+{
+  "batch": 512,
+  "scale": 2,
+  "job": "1109",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "mahjax": "0.3.4",
+  "jax": "0.7.2",
+  "initial": "8bcf283d7822ffe18707da17d8b9d4f1c0bc351f7c57b03d509b63ad4b7c7d14",
+  "steps": 331223,
+  "ticks": 1344,
+  "seed": 79231,
+  "reasons": [
+    0,
+    1160,
+    3225,
+    694,
+    0,
+    77,
+    4,
+    12,
+    0,
+    1
+  ],
+  "measurements": [
+    {
+      "cuda": {
+        "collect_s": 1.30926153389737,
+        "learn_s": 0.17358890804462135,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "d7330dcfcbc74ebf38f668550886303b80320b48aef1a9b87bdbc20d31633171",
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      },
+      "mahjax": {
+        "collect_s": 27.77406778279692,
+        "learn_s": 1.9336437911260873,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "825a700681b6a8ed066f42dba6b06ae21f9b95c5dce70b1a1aad0f57071896ac",
+        "weight_max_error": 0.0037844479084014893,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      }
+    },
+    {
+      "mahjax": {
+        "collect_s": 2.0364907879848033,
+        "learn_s": 0.04361453698948026,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "825a700681b6a8ed066f42dba6b06ae21f9b95c5dce70b1a1aad0f57071896ac",
+        "weight_max_error": 0.0037844479084014893,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      },
+      "cuda": {
+        "collect_s": 1.307604330824688,
+        "learn_s": 0.0901436791755259,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "d7330dcfcbc74ebf38f668550886303b80320b48aef1a9b87bdbc20d31633171",
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      }
+    },
+    {
+      "cuda": {
+        "collect_s": 1.3076985019724816,
+        "learn_s": 0.08997593098320067,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "d7330dcfcbc74ebf38f668550886303b80320b48aef1a9b87bdbc20d31633171",
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      },
+      "mahjax": {
+        "collect_s": 2.1848459120374173,
+        "learn_s": 0.04354071500711143,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "825a700681b6a8ed066f42dba6b06ae21f9b95c5dce70b1a1aad0f57071896ac",
+        "weight_max_error": 0.0037844479084014893,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      }
+    },
+    {
+      "mahjax": {
+        "collect_s": 2.029460243182257,
+        "learn_s": 0.043422837974503636,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "825a700681b6a8ed066f42dba6b06ae21f9b95c5dce70b1a1aad0f57071896ac",
+        "weight_max_error": 0.0037844479084014893,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      },
+      "cuda": {
+        "collect_s": 1.3075630459934473,
+        "learn_s": 0.09017430408857763,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "d7330dcfcbc74ebf38f668550886303b80320b48aef1a9b87bdbc20d31633171",
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      }
+    },
+    {
+      "cuda": {
+        "collect_s": 1.3070232230238616,
+        "learn_s": 0.09003857895731926,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "d7330dcfcbc74ebf38f668550886303b80320b48aef1a9b87bdbc20d31633171",
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      },
+      "mahjax": {
+        "collect_s": 2.1619490899611264,
+        "learn_s": 0.0436535831540823,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "825a700681b6a8ed066f42dba6b06ae21f9b95c5dce70b1a1aad0f57071896ac",
+        "weight_max_error": 0.0037844479084014893,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      }
+    },
+    {
+      "mahjax": {
+        "collect_s": 2.031195079907775,
+        "learn_s": 0.043560014106333256,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "825a700681b6a8ed066f42dba6b06ae21f9b95c5dce70b1a1aad0f57071896ac",
+        "weight_max_error": 0.0037844479084014893,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      },
+      "cuda": {
+        "collect_s": 1.3077117800712585,
+        "learn_s": 0.08980727079324424,
+        "trace": "400aabce589ab6129f061ad91ff061eea5681a84358b5ee54cc4a12bcf85991b",
+        "pay": "4c77e40694551847d4663936ec76b77f72eb96033cbe153bd46c23edf070c2dd",
+        "post": "d7330dcfcbc74ebf38f668550886303b80320b48aef1a9b87bdbc20d31633171",
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "optimizer_steps": 82,
+        "logp_error": 0.0
+      }
+    }
+  ]
+}

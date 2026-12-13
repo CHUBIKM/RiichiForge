@@ -144,7 +144,7 @@ def play(env, x, net, u):
     return b, lane, x[:, 126:], ok, t + 1
 
 
-def learn(net, opt, b, lane, pay, arena, dealer, seed):
+def learn(net, opt, b, lane, pay, arena, dealer, seed, *, permutations=None, mark=None):
     # Rank ties in starting seat order, then use the same per-seat GAE on both paths.
     seat = (torch.arange(4, device="cuda") - dealer[:, None]) % 4
     ranks = (-(pay * 4 - seat)).argsort(1).argsort(1)
@@ -155,13 +155,19 @@ def learn(net, opt, b, lane, pay, arena, dealer, seed):
     frames[:, 89] = b[:, 124]
     adv, target, _, _ = seat_targets(arena, frames, b[:, 127].contiguous(), stats, 0, 1.0, 0.95)
     adv = (adv - adv.mean()) / adv.std(correction=0).clamp_min(1e-8)
+    if mark is not None:
+        mark()
     rng = torch.Generator(device="cuda").manual_seed(seed)
     with torch.no_grad():
         lp, _ = predict(net, b[:, :124])
         drift = (lp.gather(1, b[:, 125:126].long()).flatten() - b[:, 126]).abs().max()
+    if mark is not None:
+        mark()
     losses = []
-    for _ in range(2):
-        for ids in torch.randperm(len(b), device="cuda", generator=rng).split(8192):
+    for epoch in range(2):
+        order = (torch.randperm(len(b), device="cuda", generator=rng)
+                 if permutations is None else permutations[epoch])
+        for ids in order.split(8192):
             m = b.index_select(0, ids)
             lp, v = predict(net, m[:, :124])
             ratio = (lp.gather(1, m[:, 125:126].long()).flatten() - m[:, 126]).exp()

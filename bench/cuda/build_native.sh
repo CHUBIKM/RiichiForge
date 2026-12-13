@@ -6,7 +6,7 @@ dir=${BUILD_DIR:-build-cuda}
 mkdir -p "$dir"
 header=$("$PYTHON" -c 'import torch, pathlib; print(pathlib.Path(torch.__file__).parent/"include")')
 pyinclude=$("$PYTHON" -c 'import sysconfig; print(sysconfig.get_path("include"))')
-flags=(-std=c++20 -fopenmp -O3 -DNDEBUG -fPIC -fvisibility=hidden -pthread -Iinclude -I"$pyinclude" -I"$header")
+flags=(-std=c++20 -fopenmp -O3 -DNDEBUG -fPIC -fvisibility=hidden -pthread -Iinclude -Ipython/mahjong/rl -I"$pyinclude" -I"$header")
 compile() {
     local file=$1
     "${CXX:-g++}" "${flags[@]}" -c "$file" -o "$dir/$(basename "$file" .cpp).o"

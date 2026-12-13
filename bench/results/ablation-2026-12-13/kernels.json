@@ -1,0 +1,779 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128",
+  "triton": "3.4.0",
+  "loops": 80,
+  "repeat": 9,
+  "seed": 92013,
+  "measurements": [
+    {
+      "n": 1024,
+      "split": 256,
+      "width": 24,
+      "groups": {
+        "conv": {
+          "full": {
+            "us": [
+              8.237200230360031,
+              8.210799843072891,
+              8.209999650716782,
+              8.209600299596786,
+              8.209999650716782,
+              8.210799843072891,
+              8.210799843072891,
+              8.211199939250946,
+              8.210399746894836
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 2228224
+          },
+          "split_relu": {
+            "us": [
+              10.25879979133606,
+              10.25879979133606,
+              10.2572001516819,
+              10.258399695158005,
+              10.258399695158005,
+              10.25879979133606,
+              10.258399695158005,
+              10.258399695158005,
+              10.25879979133606
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 2228224
+          },
+          "split_epilogue": {
+            "us": [
+              12.306399643421173,
+              12.306000292301178,
+              12.306399643421173,
+              12.306799739599228,
+              12.306399643421173,
+              12.306000292301178,
+              12.305600196123123,
+              12.306000292301178,
+              12.306399643421173
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 2228224
+          },
+          "cudnn": {
+            "us": [
+              22.52800017595291,
+              22.52800017595291,
+              22.52800017595291,
+              22.55360037088394,
+              22.52800017595291,
+              22.52800017595291,
+              22.52800017595291,
+              22.52800017595291,
+              22.52800017595291
+            ],
+            "max_abs": 0.0009765625,
+            "rel_l2": 0.00026316315052099526,
+            "unequal": 458887,
+            "elements": 2228224
+          }
+        },
+        "dx": {
+          "full": {
+            "us": [
+              16.409599781036377,
+              16.409200429916382,
+              16.409599781036377,
+              16.435199975967407,
+              16.435199975967407,
+              16.486400365829468,
+              16.435199975967407,
+              16.409200429916382,
+              16.434800624847412
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 2228288
+          },
+          "split_backward": {
+            "us": [
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 2228288
+          }
+        },
+        "dw": {
+          "full": {
+            "us": [
+              12.31359988451004,
+              12.31359988451004,
+              12.31359988451004,
+              12.31359988451004,
+              12.31359988451004,
+              12.31359988451004,
+              12.31359988451004,
+              12.31359988451004,
+              12.31359988451004
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 12288
+          },
+          "cudnn": {
+            "us": [
+              24.286000430583954,
+              24.157600104808807,
+              24.209199845790863,
+              24.156799912452698,
+              24.260400235652924,
+              24.158400297164917,
+              24.184000492095947,
+              24.132399260997772,
+              23.978400230407715
+            ],
+            "max_abs": 7.62939453125e-06,
+            "rel_l2": 4.993756374460645e-05,
+            "unequal": 23,
+            "elements": 12288
+          },
+          "split_512": {
+            "us": [
+              14.361600577831268,
+              14.336000382900238,
+              14.329999685287476,
+              14.336000382900238,
+              14.336000382900238,
+              14.336000382900238,
+              14.336000382900238,
+              14.336000382900238,
+              14.336000382900238
+            ],
+            "max_abs": 7.62939453125e-06,
+            "rel_l2": 4.712143345386721e-05,
+            "unequal": 8,
+            "elements": 12288
+          },
+          "split_1024": {
+            "us": [
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575,
+              18.432000279426575
+            ],
+            "max_abs": 7.62939453125e-06,
+            "rel_l2": 4.894539961242117e-05,
+            "unequal": 14,
+            "elements": 12288
+          },
+          "split_2048": {
+            "us": [
+              30.70720136165619,
+              30.70720136165619,
+              30.70720136165619,
+              30.720001459121704,
+              30.70720136165619,
+              30.70720136165619,
+              30.70720136165619,
+              30.70720136165619,
+              30.70720136165619
+            ],
+            "max_abs": 7.62939453125e-06,
+            "rel_l2": 5.004659033147618e-05,
+            "unequal": 26,
+            "elements": 12288
+          }
+        },
+        "score": {
+          "full": {
+            "us": [
+              22.521600127220154,
+              22.52800017595291,
+              22.52800017595291,
+              22.521600127220154,
+              22.52800017595291,
+              22.52800017595291,
+              22.52800017595291,
+              22.52800017595291,
+              22.52800017595291
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 24576
+          },
+          "split_score": {
+            "us": [
+              26.208001375198364,
+              26.022401452064514,
+              25.459200143814087,
+              25.280800461769104,
+              25.036799907684326,
+              24.908800423145294,
+              24.780799448490143,
+              24.67840015888214,
+              24.60159957408905
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 24576
+          },
+          "torch": {
+            "us": [
+              36.96640133857727,
+              36.928001046180725,
+              36.902400851249695,
+              36.902400851249695,
+              36.902400851249695,
+              36.902400851249695,
+              36.902400851249695,
+              36.902400851249695,
+              36.902400851249695
+            ],
+            "max_abs": 8.940696716308594e-08,
+            "rel_l2": 1.6333642349763977e-07,
+            "unequal": 19309,
+            "elements": 24576
+          }
+        },
+        "decode": {
+          "full": {
+            "us": [
+              8.217599987983704,
+              8.217599987983704,
+              8.209200203418732,
+              8.217599987983704,
+              8.217599987983704,
+              8.217599987983704,
+              8.217599987983704,
+              8.217599987983704,
+              8.217599987983704
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 3426304
+          },
+          "no_cache": {
+            "us": [
+              24.55040067434311,
+              24.568399786949158,
+              24.466000497341156,
+              24.517199397087097,
+              24.414800107479095,
+              24.46639984846115,
+              24.540799856185913,
+              24.439600110054016,
+              24.542799592018127
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 3426304
+          }
+        },
+        "cache_build": {
+          "full": {
+            "us": [
+              18.611200153827667,
+              18.52719932794571,
+              18.474799394607544,
+              18.47520023584366,
+              18.55279952287674,
+              18.577200174331665,
+              18.476399779319763,
+              18.500399589538574,
+              18.476000428199768
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 34816
+          }
+        }
+      },
+      "kernels": {
+        "conv/full": [
+          "_conv"
+        ],
+        "conv/split_relu": [
+          "_raw_conv",
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorItera"
+        ],
+        "conv/split_epilogue": [
+          "_raw_conv",
+          "_epilogue"
+        ],
+        "conv/cudnn": [
+          "sm80_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_ex",
+          "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half> >(",
+          "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul> >(int, ",
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorItera"
+        ],
+        "dx/full": [
+          "_input_grad",
+          "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_fun"
+        ],
+        "dx/split_backward": [
+          "_input_grad",
+          "_relu_bias",
+          "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_fun"
+        ],
+        "dw/full": [
+          "_weight_grad",
+          "_reduce_grad"
+        ],
+        "dw/cudnn": [
+          "Memset (Device)",
+          "Memset (Device)",
+          "sm80_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x"
+        ],
+        "dw/split_512": [
+          "_weight_grad",
+          "_reduce_grad"
+        ],
+        "dw/split_1024": [
+          "_weight_grad",
+          "_reduce_grad"
+        ],
+        "dw/split_2048": [
+          "_weight_grad",
+          "_reduce_grad"
+        ],
+        "score/full": [
+          "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x256_8x4_tn_align1>(cutlass_80_simt_sgemm_128x256_8x4_tn_align1::Params)",
+          "_score"
+        ],
+        "score/split_score": [
+          "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x256_8x4_tn_align1>(cutlass_80_simt_sgemm_128x256_8x4_tn_align1::Params)",
+          "_joint",
+          "_dot"
+        ],
+        "score/torch": [
+          "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x256_8x4_tn_align1>(cutlass_80_simt_sgemm_128x256_8x4_tn_align1::Params)",
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::",
+          "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::o",
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::T",
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, float, float, float, float, false, true, true, fa"
+        ],
+        "decode/full": [
+          "unpack_frames"
+        ],
+        "decode/no_cache": [
+          "unpack_frames",
+          "discard"
+        ],
+        "cache_build/full": [
+          "cache_lookahead"
+        ]
+      }
+    },
+    {
+      "n": 7168,
+      "split": 1024,
+      "width": 24,
+      "groups": {
+        "conv": {
+          "full": {
+            "us": [
+              36.907199025154114,
+              36.88159883022308,
+              36.88080012798309,
+              36.88159883022308,
+              36.8939995765686,
+              36.8943989276886,
+              36.88159883022308,
+              36.8800014257431,
+              36.8943989276886
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 15597568
+          },
+          "split_relu": {
+            "us": [
+              47.37679958343506,
+              47.146400809288025,
+              47.12119996547699,
+              47.18480110168457,
+              47.185200452804565,
+              47.196799516677856,
+              47.14680016040802,
+              47.17240035533905,
+              47.20999896526337
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 15597568
+          },
+          "split_epilogue": {
+            "us": [
+              87.16760277748108,
+              86.83519959449768,
+              86.69440150260925,
+              86.68720126152039,
+              87.0527982711792,
+              86.86040043830872,
+              86.95039749145508,
+              86.8776023387909,
+              86.80959939956665
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 15597568
+          },
+          "cudnn": {
+            "us": [
+              131.74079656600952,
+              131.71199560165405,
+              131.46920204162598,
+              131.58440589904785,
+              131.53280019760132,
+              131.62239789962769,
+              131.62239789962769,
+              131.48640394210815,
+              131.51999711990356
+            ],
+            "max_abs": 0.0009765625,
+            "rel_l2": 0.0002635576529428363,
+            "unequal": 3221322,
+            "elements": 15597568
+          }
+        },
+        "dx": {
+          "full": {
+            "us": [
+              58.639198541641235,
+              58.66519808769226,
+              58.51519703865051,
+              58.56199860572815,
+              58.61480236053467,
+              58.70720148086548,
+              59.15120244026184,
+              58.924400806427,
+              58.86960029602051
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 15597632
+          },
+          "split_backward": {
+            "us": [
+              96.669602394104,
+              96.60559892654419,
+              96.82400226593018,
+              96.91399931907654,
+              96.77320122718811,
+              96.79800271987915,
+              96.92519903182983,
+              96.72039747238159,
+              97.01640009880066
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 15597632
+          }
+        },
+        "dw": {
+          "full": {
+            "us": [
+              36.876800656318665,
+              36.88960075378418,
+              36.85599863529205,
+              36.902400851249695,
+              36.851200461387634,
+              36.85519993305206,
+              36.88159883022308,
+              36.86400055885315,
+              36.88960075378418
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 12288
+          },
+          "cudnn": {
+            "us": [
+              225.69520473480225,
+              224.9527931213379,
+              225.23400783538818,
+              225.17120838165283,
+              225.37479400634766,
+              226.09241008758545,
+              226.05159282684326,
+              225.69599151611328,
+              226.0915994644165
+            ],
+            "max_abs": 7.62939453125e-06,
+            "rel_l2": 0.00025585154071450233,
+            "unequal": 845,
+            "elements": 12288
+          },
+          "split_256": {
+            "us": [
+              49.17759895324707,
+              49.17759895324707,
+              49.2031991481781,
+              49.17759895324707,
+              49.139198660850525,
+              49.15199875831604,
+              49.139198660850525,
+              49.155598878860474,
+              49.1320013999939
+            ],
+            "max_abs": 1.9073486328125e-06,
+            "rel_l2": 1.2530561434687115e-05,
+            "unequal": 5,
+            "elements": 12288
+          },
+          "split_512": {
+            "us": [
+              44.467198848724365,
+              44.03199851512909,
+              43.647998571395874,
+              43.74400079250336,
+              43.844398856163025,
+              43.51159930229187,
+              44.35200095176697,
+              43.724799156188965,
+              44.32640075683594
+            ],
+            "max_abs": 1.9073486328125e-06,
+            "rel_l2": 1.2152609087934252e-05,
+            "unequal": 3,
+            "elements": 12288
+          },
+          "split_2048": {
+            "us": [
+              38.93760144710541,
+              38.93760144710541,
+              38.89079988002777,
+              38.91200125217438,
+              38.93760144710541,
+              38.90399932861328,
+              38.90399932861328,
+              38.892000913619995,
+              38.91200125217438
+            ],
+            "max_abs": 2.384185791015625e-07,
+            "rel_l2": 2.335358885829919e-06,
+            "unequal": 5,
+            "elements": 12288
+          }
+        },
+        "score": {
+          "full": {
+            "us": [
+              112.70400285720825,
+              112.65480518341064,
+              112.89600133895874,
+              112.86360025405884,
+              112.98719644546509,
+              112.93439865112305,
+              112.76799440383911,
+              112.8335952758789,
+              112.92519569396973
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 172032
+          },
+          "split_score": {
+            "us": [
+              127.95000076293945,
+              128.0948042869568,
+              128.62919569015503,
+              128.57919931411743,
+              128.52959632873535,
+              128.74879837036133,
+              128.83280515670776,
+              128.39720249176025,
+              128.65840196609497
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 172032
+          },
+          "torch": {
+            "us": [
+              311.6352081298828,
+              311.19840145111084,
+              311.84000968933105,
+              311.6584062576294,
+              311.9040012359619,
+              311.35199069976807,
+              311.6352081298828,
+              311.8772029876709,
+              311.76319122314453
+            ],
+            "max_abs": 9.685754776000977e-08,
+            "rel_l2": 1.5900722871720063e-07,
+            "unequal": 135269,
+            "elements": 172032
+          }
+        },
+        "decode": {
+          "full": {
+            "us": [
+              38.891199231147766,
+              38.903599977493286,
+              38.90399932861328,
+              38.89079988002777,
+              38.903599977493286,
+              38.903599977493286,
+              38.891199231147766,
+              38.90399932861328,
+              38.891199231147766
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 23984128
+          },
+          "no_cache": {
+            "us": [
+              112.85920143127441,
+              112.76880502700806,
+              112.85920143127441,
+              112.94920444488525,
+              112.94879913330078,
+              112.7060055732727,
+              112.87280321121216,
+              112.39919662475586,
+              112.47520446777344
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 23984128
+          }
+        },
+        "cache_build": {
+          "full": {
+            "us": [
+              89.09119963645935,
+              88.45120072364807,
+              87.72159814834595,
+              87.91279792785645,
+              87.59239912033081,
+              88.36119771003723,
+              88.43799829483032,
+              88.42560052871704,
+              88.38719725608826
+            ],
+            "max_abs": 0.0,
+            "rel_l2": 0.0,
+            "unequal": 0,
+            "elements": 243712
+          }
+        }
+      },
+      "kernels": {
+        "conv/full": [
+          "_conv"
+        ],
+        "conv/split_relu": [
+          "_raw_conv",
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorItera"
+        ],
+        "conv/split_epilogue": [
+          "_raw_conv",
+          "_epilogue"
+        ],
+        "conv/cudnn": [
+          "sm80_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_ex",
+          "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half> >(",
+          "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul> >(int, ",
+          "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorItera"
+        ],
+        "dx/full": [
+          "_input_grad",
+          "Memset (Device)",
+          "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_fun"
+        ],
+        "dx/split_backward": [
+          "_input_grad",
+          "_relu_bias",
+          "Memset (Device)",
+          "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_fun"
+        ],
+        "dw/full": [
+          "_weight_grad",
+          "_reduce_grad"
+        ],
+        "dw/cudnn": [
+          "Memset (Device)",
+          "Memset (Device)",
+          "sm80_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_f32_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x"
+        ],
+        "dw/split_256": [
+          "_weight_grad",
+          "_reduce_grad"
+        ],
+        "dw/split_512": [
+          "_weight_grad",
+          "_reduce_grad"
+        ],
+        "dw/split_2048": [
+          "_weight_grad",
+          "_reduce_grad"
+        ],
+        "score/full": [
+          "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_tn_align1>(cutlass_80_simt_sgemm_128x64_8x5_tn_align1::Params)",
+          "_score"
+        ],
+        "score/split_score": [
+          "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_tn_align1>(cutlass_80_simt_sgemm_128x64_8x5_tn_align1::Params)",
+          "_joint",
+          "_dot"
+        ],
+        "score/torch": [
+          "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_tn_align1>(cutlass_80_simt_sgemm_128x64_8x5_tn_align1::Params)",
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::",
+          "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::o",
+          "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::T",
+          "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, float, float, float, float, false, true, true, fa"
+        ],
+        "decode/full": [
+          "unpack_frames"
+        ],
+        "decode/no_cache": [
+          "unpack_frames",
+          "discard"
+        ],
+        "cache_build/full": [
+          "cache_lookahead"
+        ]
+      }
+    }
+  ],
+  "complete": true
+}

@@ -4,7 +4,7 @@
 using namespace riichi;
 extern "C" double run(int n, int workers, int width, int capacity, unsigned seed, int expert,
                       const signed char *decks, const int *trace, const int *lengths, const int *final,
-                      int *out, int *stats, int timed) {
+                      int *out, int *stats, int timed, const int *actions) {
     std::vector<MahjaxLane> lanes(n);
 #pragma omp parallel for num_threads(workers) schedule(static)
     for (int i = 0; i < n; ++i) {
@@ -15,7 +15,9 @@ extern "C" double run(int n, int workers, int width, int capacity, unsigned seed
 #pragma omp parallel for num_threads(workers) schedule(dynamic, 4)
     for (int i = 0; i < n; ++i) {
         auto walls = decks + 136 * i * capacity;
-        if (timed)
+        if (timed && actions)
+            replay_match(lanes[i], walls, capacity, actions + i * width, width);
+        else if (timed)
             timed_match(lanes[i], walls, capacity);
         else
             compare_match(lanes[i], walls, capacity, lengths[i], trace + 24 * i * width, final + 4 * i,

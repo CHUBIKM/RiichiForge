@@ -1,0 +1,71 @@
+{
+  "batch": 8192,
+  "scale": 1.5,
+  "job": "1255",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "mahjax": "0.3.4",
+  "jax": "0.7.2",
+  "kind": "transformer",
+  "initial": "cfc28399862bf0560c98c28c86350cb7605baf41cb5c81d0a80ecabaee0fcbf5",
+  "params": 209688,
+  "observations": "663e87e48de899ab9e013b73194ad439f5d37f88939f05aed89cdeaa703d92d0",
+  "trials": [
+    {
+      "n": 1,
+      "attention_differences": [
+        0,
+        0,
+        0
+      ],
+      "output_differences": 0,
+      "max_abs": 0.0,
+      "relative_grad": 2.914737819992297e-07
+    },
+    {
+      "n": 17,
+      "attention_differences": [
+        0,
+        0,
+        0
+      ],
+      "output_differences": 0,
+      "max_abs": 0.0,
+      "relative_grad": 2.6017022491942043e-07
+    },
+    {
+      "n": 512,
+      "attention_differences": [
+        0,
+        0,
+        0
+      ],
+      "output_differences": 0,
+      "max_abs": 0.0,
+      "relative_grad": 3.2941059657787264e-07
+    },
+    {
+      "n": 4096,
+      "attention_differences": [
+        0,
+        0,
+        0
+      ],
+      "output_differences": 0,
+      "max_abs": 0.0,
+      "relative_grad": 3.8270445656962693e-07
+    },
+    {
+      "n": 8192,
+      "attention_differences": [
+        0,
+        0,
+        0
+      ],
+      "output_differences": 0,
+      "max_abs": 0.0,
+      "relative_grad": 4.372949717890151e-07
+    }
+  ]
+}

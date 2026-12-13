@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [中文](../README.zh-CN.md) · [Paired benchmarks](benchmarks.md)
 
+## Choose the public decision API
+
+Start with [VectorEnv v1](vector-env.md) for an explicit, batched decision loop on NumPy or CUDA. Both four-player profiles expose a staged ID protocol. The native interfaces below retain compound actions, and the optimized training collector skips forced choices. Their decision counts are different. Actor format 2 carries the profile and action semantics. The evaluation CLI routes staged actors through the vector environment.
+
 ## One hand, one match, many tables
 
 | Layer | Source | Owns |

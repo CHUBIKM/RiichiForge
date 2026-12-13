@@ -1,0 +1,30 @@
+% Median paired throughput ratios and the full observed range.
+\documentclass[tikz,border=0pt]{standalone}
+\input{style.tex}
+\newcommand{\effect}[6]{%
+  \draw[#6,line width=.75pt] (#1,#2)--(#3,#2);
+  \foreach \v in {#1,#3}{\draw[#6,line width=.47pt] (\v,#2-1.1)--++(0,2.2);}
+  \fill[#6] (#4,#2) circle (.86);
+  \node[anchor=west,font=\typesize{9.0}] at (#3+1.8,#2) {#5$\times$};}
+\newcommand{\panel}[2]{%
+  \node[font=\typesize{10.4}] at (#1+31,56.5) {#2};
+  \foreach \v in {0,1,2,3,4}{
+    \draw[rulegray,densely dotted,line width=.3pt] (#1+15.5*\v,16)--++(0,35);
+    \draw[ink,line width=.4pt] (#1+15.5*\v,16)--++(0,-.8);
+    \node[anchor=north,font=\typesize{9}] at (#1+15.5*\v,14.3) {\v};}
+  \draw[muted,line width=.42pt] (#1+15.5,16)--++(0,35);
+  \draw[ink,line width=.4pt] (#1,51)--(#1,16)--++(62,0);}
+\newcommand{\overview}{%
+\begin{tikzpicture}[x=1mm,y=1mm,text=ink,font=\typesize{10},every node/.style={inner sep=0pt}]
+  \path[use as bounding box,fill=white] (0,0) rectangle (176,62);
+  \panel{31}{\bi{(a) PPO learner}{(a) PPO 学习阶段}}
+  \panel{109}{\bi{(b) Rollout and PPO update}{(b) 自博弈采集与 PPO 更新}}
+  \foreach \y/\name in {45/MLP,33.5/ResNet,22/Transformer}{
+    \node[anchor=east] at (27.5,\y) {\name};}
+  \input{series.tex}
+  \node[font=\typesize{9.1}] at (99,4.5) {\bi{Throughput relative to native JAX at 8,192 tables}{8,192 桌时相对原生 JAX 的吞吐倍率} \qquad\bi{1 = parity}{1 表示等速}};
+\end{tikzpicture}}
+\begin{document}
+\zhfalse\overview
+\zhtrue\overview
+\end{document}

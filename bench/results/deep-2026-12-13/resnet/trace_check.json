@@ -1,0 +1,29 @@
+{
+  "batch": 8192,
+  "scale": 2.0,
+  "job": "1223",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "mahjax": "0.3.4",
+  "jax": "0.7.2",
+  "kind": "resnet",
+  "initial": "9312854df49736d1b8ed5c412049a261614681d7ce439aa57477ff631a8453a0",
+  "params": 207960,
+  "seed": 79231,
+  "cuda_trace": "588e4ef7ad183e216846bf1e666dc71d9b2054e5d2cd656a97e79493fd716272",
+  "jax_trace": "032ce445a39eba9311a42274ac6eaf698fbf7b64ed2903b2cb4b472ffa3e944a",
+  "different_observations": 1,
+  "different_actions": 2,
+  "different_payoffs": 0,
+  "first": [
+    {
+      "turn": 20,
+      "cuda_id": 33,
+      "jax_id": 32,
+      "logit_diff": 9.5367431640625e-07,
+      "cuda_margin": 2.384185791015625e-07,
+      "jax_margin": -2.384185791015625e-07
+    }
+  ]
+}

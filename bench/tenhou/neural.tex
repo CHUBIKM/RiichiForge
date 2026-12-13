@@ -1,0 +1,33 @@
+% Each estimate and range uses the same five pairs of workloads.
+\documentclass[tikz,border=0pt]{standalone}
+\input{style.tex}
+\newcommand{\panel}[4]{%
+  \node at (#1+21,60) {#2};
+  \node[font=\typesize{8.4},text=muted] at (#1+21,54.2) {#3};
+  \foreach \i in {1,...,#4}{
+    \draw[rulegray,densely dotted,line width=.34pt] ({#1+\i*42/#4},15)--++(0,34);
+    \draw[ink,line width=.4pt] ({#1+\i*42/#4},15)--++(0,-.7);
+    \node[anchor=north,font=\typesize{8.5}] at ({#1+\i*42/#4},13.5) {\i};}
+  \node[anchor=north,font=\typesize{8.5}] at (#1,13.5) {0};
+  \draw[muted,line width=.42pt] (#1,49)--(#1,15)--++(42,0);}
+\newcommand{\estimate}[5]{%
+  \draw[forge,line width=.66pt] (#2,#1)--(#4,#1);
+  \foreach \v in {#2,#4}{\draw[forge,line width=.46pt] (\v,#1-1)--++(0,2);}
+  \fill[forge] (#3,#1) circle (.80);
+  \node[anchor=west,font=\typesize{8.6}] at (#4+1.8,#1) {#5};}
+\newcommand{\neuralpage}{%
+\begin{tikzpicture}[x=1mm,y=1mm,text=ink,font=\typesize{9.4},every node/.style={inner sep=0pt}]
+\path[use as bounding box,fill=white] (0,0) rectangle (176,65);
+\panel{17}{\bi{(a) Logged action scoring}{(a) 真实牌谱逐步推理}}{\bi{vs. MahJax + native JAX}{对照为 MahJax 原生 JAX}}{\xmax}
+\panel{71}{\bi{(b) Continuous PPO}{(b) 连续 PPO 训练}}{\bi{vs. MahJax + PyTorch}{对照为 MahJax + PyTorch}}{\xmax}
+\panel{125}{\bi{(c) One PPO update}{(c) 单次 PPO 更新}}{\bi{vs. MahJax + native JAX}{对照为 MahJax 原生 JAX}}{\xmax}
+\node[anchor=east,font=\typesize{8.3}] at (14,54.2) {\bi{Tables}{桌数}};
+\foreach \y/\v in {43/512,32/{4,096},21/{8,192}}{
+  \node[anchor=east] at (14,\y) {\v};}
+\input{series.tex}
+\node at (92,4.2) {\bi{RiichiForge CUDA throughput relative to MahJax}{RiichiForge CUDA 相对 MahJax 的吞吐倍率} ($\times$)};
+\end{tikzpicture}}
+\begin{document}
+\zhfalse\neuralpage
+\zhtrue\neuralpage
+\end{document}

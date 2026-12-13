@@ -67,7 +67,10 @@ def main():
     p.add_argument("--seed", type=int, default=75039)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--repeat", type=int, default=5)
-    p.add_argument("--expert", action="store_true")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--expert", action="store_true")
+    group.add_argument("--uniform", action="store_true")
+    p.add_argument("--replay", action="store_true", help="time pre-recorded action IDs only")
     args = p.parse_args()
     assert jax.default_backend() == "gpu" and mahjax.__version__ == "0.3.4"
     env = mahjax.make("red_4p", round_mode="half", round_end="auto", observe_type="dict")
@@ -79,7 +82,11 @@ def main():
     def step(carry):
         st, k, t = carry
         ks = jax.vmap(jax.random.split)(k)
-        if args.expert:
+        if args.uniform:
+            a = jax.vmap(lambda key, mask: jax.random.categorical(key, j.where(mask, 0.0, -j.inf)))(
+                ks[:, 0], st.legal_action_mask
+            ).astype(j.int32)
+        elif args.expert:
             a = jax.vmap(mahjax.rule_based_player)(st, ks[:, 0])
         else:
             a = jax.vmap(pick, in_axes=(0, 0, None, None))(st, lanes, t, args.seed)
@@ -140,6 +147,8 @@ def main():
         jax=jax.__version__,
         version=mahjax.__version__,
         expert=args.expert,
+        policy="uniform" if args.uniform else "rule" if args.expert else "mixed",
+        workload="replay" if args.replay else "online",
         steps=int(lengths.sum()),
         ticks=int(lengths.max()),
         hands=int((number + 1).sum()),
@@ -153,12 +162,34 @@ def main():
         seed=args.seed,
     )
     if args.repeat:
-        res = jax.block_until_ready(run(first))
+        if args.replay:
+            # The policy and recording are out of scope. Advance the unmodified env
+            # with the same key sequence as the reference, including round changes.
+            @jax.jit
+            def replay(initial, tape):
+                def apply(carry, a):
+                    s, k = carry
+                    ks = jax.vmap(jax.random.split)(k)
+                    return (jax.vmap(env.step)(s, a, ks[:, 1]), ks[:, 0]), None
+
+                return jax.lax.scan(apply, initial, tape)[0]
+
+            tape = jax.block_until_ready(jax.device_put(np.ascontiguousarray(trace[:, :, 4].T)))
+
+            def execute():
+                return jax.block_until_ready(replay((states, keys), tape))
+        else:
+
+            def execute():
+                return jax.block_until_ready(run(first))
+
+        res = execute()
         samples = []
         for _ in range(args.repeat):
             start = time.perf_counter()
-            res = jax.block_until_ready(run(first))
+            res = execute()
             samples.append(time.perf_counter() - start)
+        assert np.all(np.asarray(res[0].terminated))
         np.testing.assert_array_equal(res[0].round_state.score, final)
         np.testing.assert_array_equal(res[0].step_count, lengths)
         info.update(times=samples, actions_per_s=int(lengths.sum()) / float(np.median(samples)))

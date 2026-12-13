@@ -1,116 +1,95 @@
 # RiichiForge
 
-**用同一套 C++20 立直麻将规则驱动 CPU 模拟和 GPU 自博弈。** 可以在 Python 中运行一场半庄，也可以让数千桌四人麻将的规则推进、策略推理和 PPO 更新都在一张 NVIDIA 显卡上完成。
+**在 CPU 上模拟立直麻将，也可以让数千桌自博弈和 PPO 训练常驻 NVIDIA GPU。** CPU 和 CUDA 共用一套 C++20 规则与计分源码，Python 提供统一的四人麻将环境接口。
 
-[English](README.md) · [架构与接口](docs/architecture.md) · [性能数据与复现](docs/benchmarks.md) · [参与开发](CONTRIBUTING.md)
+[English](README.md) · [向量环境 API v1](docs/vector-env.md) · [性能与复现](docs/performance.md) · [系统架构](docs/architecture.md) · [版本记录](CHANGELOG.md)
 
-在单张 RTX PRO 6000 Blackwell 上并行运行 4,096 桌时，RiichiForge 端到端 PPO 吞吐达到 [MahJax 0.3.4](https://github.com/nissymori/mahjax/tree/18fe6c787d5b29934683bdd7a48b627e1ed02e2f) 接入相同 PyTorch 学习器时的 **2.75 倍**。两边 5 轮的采样轨迹和更新后参数均逐字节一致。
+**v0.6.0 · 源码预览。** 项目许可证待定，详见[发布状态与第三方说明](THIRD_PARTY.md)。
 
-![4,096 桌时，RiichiForge 的规则推进、轨迹采集和端到端 PPO 吞吐分别为 MahJax 的 12.35 倍、4.39 倍和 2.75 倍。](docs/figures/mahjax-throughput.zh-CN.svg)
+## 在 CPU 上完成第一场半庄
 
-规则推进使用混合合法策略，采集和 PPO 使用相同的 FP32 网络。[中英双语报告（PDF）](docs/figures/riichiforge-benchmarks.pdf) · [LaTeX 源码](bench/rules/latex) · [原始计时和方法](docs/benchmarks.md)
-
-## 先跑一个半庄
-
-从包含 `pyproject.toml` 和 `examples/first_match.py` 的目录开始。需要 Python 3.10 及以上、C++20 编译器和 CMake 3.20 及以上。请从源码目录安装，以下命令适用于 Unix shell。首个示例只需要原生扩展和 NumPy。
+需要 Python 3.10 及以上版本、C++20 编译器和 CMake 3.20 及以上版本。CPU 示例只依赖原生扩展和 NumPy。以下命令适用于 Unix Shell。
 
 ```bash
+git clone --branch v0.6.0 https://github.com/CHUBIKM/RiichiForge.git
+cd RiichiForge
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 python examples/first_match.py --seed 42
 ```
 
+该种子的预期结果如下。点数和名次按座位排列，第一名记为 1。
+
 ```text
 hands=13 points=[24000, 24000, 24000, 28000] ranks=[2, 3, 4, 1]
 ```
 
-[示例策略](examples/first_match.py)有和牌就和，其余情况从合法动作中随机选择。每次弃牌后先收齐响应，再统一裁决。输出依次为局数、按座位列出的终局点数和从 1 开始的排名。
-
-## 选择规则
-
-| 配置 | CPU | CUDA | 接口 |
-|---|---|---|---|
-| `mahjong_soul`（默认） | 四麻、三麻 | 四麻 | 原生出牌和响应候选 |
-| `mahjax_red_4p` | 四麻 | 四麻 | 赤牌、半庄、自动换局，CUDA 可直接使用 MahJax 动作编号 |
+## 并行推进 32 桌
 
 ```python
-import riichiforge as mj
+import riichiforge as rf
 
-match = mj.MatchEngine(seed=42, rules="mahjax_red_4p")
-game = match.game
-print(game.current_player, len(game.legal_turn_actions()))
+with rf.make("red_4p", device="cpu", num_envs=32,
+             round_mode="half", auto_reset=True, reward="rank") as env:
+    obs, info = env.reset(seed=42)
+    for _ in range(128):
+        mask = info["legal_action_mask"]
+        actions = mask.argmax(axis=1)
+        obs, rewards, terminated, truncated, info = env.step(actions)
 ```
 
-三麻用 `mj.MatchEngine(seed=42, three_player=True)`。如需保留 MahJax 的每次询问，用 `CudaArena(..., rules="mahjax_red_4p")` 并调用 `reset(policy=False)`。[接口说明](docs/architecture.md)解释了候选下标和全局动作编号的区别。
+示例在每桌选择第一个合法动作。动作掩码形状为 `[32, 87]`。在 GPU 上使用 `device="cuda"` 和 `mask.long().argmax(dim=1)`。可运行[向量环境示例](examples/vector_env.py)，体验随机合法动作采样、状态快照与恢复。
 
-安装包与规则入口均为 `riichiforge`。训练命令保留 `mahjong.rl` 命名空间，请与其他提供 `mahjong` 模块的项目分开使用虚拟环境。
+| 任务 | 入口 |
+|---|---|
+| 四人赤牌，自动换局 | `rf.make("red_4p")` |
+| 雀魂四人规则 | `rf.make("mahjong_soul")` |
+| CPU 三人麻将 | `rf.MatchEngine(three_player=True)` |
+| 指定首局牌山、按桌重置、奖励和训练专用信息 | [向量环境接口说明](docs/vector-env.md) |
 
-## 训练策略
+向量环境使用全局动作编号，底层对局引擎使用回合动作和响应候选，两套编号不同。启用自动重置时，终局结果属于刚结束的对局，返回的观测属于新对局。
 
-在同一环境中安装 PyTorch 和测试依赖。以下 CPU 示例完成一次 PPO 更新。
+## 在 GPU 上训练
+
+使用 Linux、支持 CUDA 的 PyTorch、Triton 和 NVRTC。可参考[实测环境与安装步骤](docs/benchmarks.md)。在仓库根目录执行以下命令，新训练使用空输出目录。
 
 ```bash
-python -m pip install '.[rl,test]'
-python -m mahjong.rl.train_ppo --device cpu --updates 1 --matches-per-update 2 --output artifacts/cpu-demo
-```
-
-GPU 训练使用 Linux、兼容的 NVIDIA 驱动、CUDA 版 PyTorch、Triton 和 NVRTC。详见[实测环境与安装](docs/benchmarks.md)。只有运行上游对照时才需要 JAX。
-
-```bash
+python -m pip install '.[rl]'
+python examples/vector_env.py --device cuda
 python -m mahjong.rl.train_device --rules mahjax_red_4p --matches 256 --minibatch 1024 --updates 1 --output artifacts/gpu-demo
 python -m mahjong.rl.train_device --resume artifacts/gpu-demo/latest.pt --updates 1 --output artifacts/gpu-demo
 ```
 
-新实验请使用新目录。续训时沿用检查点中保存的规则与优化器状态。设备训练入口还会写出推理权重 `public_policy.pt` 和逐轮指标 `metrics.jsonl`。请只加载可信来源的检查点。
+该命令训练已有的残差策略，输出训练检查点、推理策略和指标。紧凑版 [MLP](docs/learner.md)、[ResNet](docs/deep-policy.md) 和[八位置 Transformer](docs/transformer-learner.md) 实验使用各自的策略接口。Transformer 专用路径可在捕获 CUDA Graph 前调用 `actor.fuse_transformer()` 启用。只加载可信来源的检查点。其他提供 `mahjong` 命名空间的软件包请使用单独的 Python 环境。
 
-## GPU 自博弈流水线
+## 8,192 桌性能对照
 
-```mermaid
-flowchart LR
-    Rules["C++20 规则和计分"] --> CPU["CPU 原生牌桌"]
-    Rules -->|NVRTC| GPU["CUDA 并行牌桌"]
-    GPU --> Frames["本家观测和合法动作"]
-    Frames --> Policy["批量推理"]
-    Policy -->|动作| GPU
-    Policy --> Rollout["完整半庄轨迹"]
-    Rollout --> GAE["分座位计算 GAE"]
-    GAE --> PPO["PPO 和 Adam"]
-    PPO -->|更新权重| Policy
-```
+![MLP、ResNet、Transformer 的学习器吞吐倍率为 1.17、1.70、1.66，端到端 PPO 吞吐倍率为 3.26、2.00、2.17。](docs/figures/ppo-comparison.zh-CN.svg)
 
-## RiichiForge 与 MahJax 性能对比
+每组在同一张 RTX PRO 6000 Blackwell 上与 [MahJax 0.3.4](https://github.com/nissymori/mahjax/tree/18fe6c787d5b29934683bdd7a48b627e1ed02e2f) 原生 JAX/Optax 实现配对。左图只测两个学习器处理相同轨迹的速度，右图包含在线自博弈采集和一次 PPO 更新。点为配对倍率中位数，线段表示实测范围。
 
-双方用相同牌山打完整四人赤牌半庄。以下是 4,096 桌的结果，计入过牌和强制动作，排除已经终局的填充步。倍率按每行的原始计时计算。
+| 策略 | 和牌率 | RiichiForge 决策/秒 | 原生 JAX 决策/秒 | 端到端倍率 |
+|---|---:|---:|---:|---:|
+| MLP | 86.13% | 2,436,273 | 748,226 | 3.26× |
+| ResNet | 84.46% | 719,535 | 360,350 | 2.00× |
+| Transformer | 84.04% | 760,973 | 350,980 | 2.17× |
 
-| 负载 | MahJax 0.3.4 | RiichiForge CUDA | 加速 |
-|---|---:|---:|---:|
-| 混合合法策略推进环境 | 107.44 万/s | 1,326.58 万/s | **12.35×** |
-| 共用 PyTorch MLP 采集轨迹 | 82.39 万/s | 362.05 万/s | **4.39×** |
-| 同一 MLP 采集到 PPO 和 Adam 更新 | 67.86 万/s | 186.31 万/s | **2.75×** |
+吞吐量取五次计时的中位数，每次从同一初始策略开始。和牌率为自摸或荣和结束的小局占比。ResNet 有一桌在动作分数非常接近时产生分歧，最终点数一致。实验结论限于这些网络和测试显卡，未验证牌力或长期训练等价性。
 
-各点表示预热后四轮的总决策数除以总耗时，须线表示单轮吞吐量的最小值和最大值。四档并行桌数下，端到端 PPO 吞吐为 MahJax 的 **2.63 至 2.85 倍**。在 [8,192 桌实测](bench/results/2026-12-12/pair-1030.json)中，RiichiForge 达到 **247.32 万决策/秒**，MahJax 为 **86.92 万决策/秒**。
+[六页双语报告](docs/figures/riichiforge-v0.6.0.pdf) · [实验方法与限制](docs/performance.md) · [逐轮计时](bench/results) · [XeLaTeX 源码](bench/figures)
 
-![1,024、2,048、4,096、8,192 桌的 PPO 吞吐倍率分别为 2.64、2.63、2.75、2.85。](docs/figures/mahjax-ppo.zh-CN.svg)
+## 规则验证与复算
 
-**时间主要省在轨迹采集。** 4,096 桌采集同样的 16,985,788 次决策，MahJax 用时 20.62 秒，RiichiForge 用时 4.69 秒。双方学习耗时都约为 4.4 秒，四轮更新总耗时从 **25.03 秒降至 9.12 秒**。MahJax 路径包含 JAX 与 PyTorch 的 DLPack 交接。本次对照未评估牌力。
+RiichiForge CPU、CUDA 与 MahJax 回放了 **100,000 场天凤半庄**。直接回放通过 99,873 场，另 127 场需要依据牌谱推断省略事件。修复两处规则问题后，三方在 **65,867,380 次决策**上的行动座位、动作编号及 87 位合法动作掩码全部一致。这批牌谱参与了开发调试。[查看验证细节](docs/tenhou.md)。
 
-[规则引擎吞吐图](docs/figures/mahjax-environment.zh-CN.svg) · [PPO 耗时分解图](docs/figures/mahjax-time.zh-CN.svg) · [完整数据和方法](docs/benchmarks.md)
-
-项目自己的 64 通道、16 残差块策略在独立实验中达到 **41.18 万非强制决策/秒**。该模型与配对基准的网络结构和计数方式不同。
-
-CPU 与 CUDA 各回放了 23,296 场参考半庄，所核对的 **23,250,981 次决策**、终局点数和名次均一致。样本覆盖自动换局模式下的全部 86 个可执行动作编号，仍需补充罕见局面和逐项役种验证。可直接[查看数据](bench/results/2026-12-12)或[在无 GPU 环境下复算](docs/benchmarks.md)。
-
-## 编译与测试
-
-原生规则引擎可以独立于 Python 编译。
+使用 Python 标准库即可在 CPU 上复核图表和牌谱统计。
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel 4
-ctest --test-dir build --output-on-failure
+python3 bench/figures/build.py --check
+python3 bench/tenhou/audit.py
 ```
 
-安装上述 Python 扩展依赖后可执行 `python -m pytest -q`，不满足硬件要求的测试会跳过。
+复算使用汇总数据。公开文件不含牌谱、玩家索引、权重或可回放的私有轨迹。完整实验见[性能与复现指南](docs/performance.md)，原生构建、测试及性能报告规范见[贡献指南](CONTRIBUTING.md)。
 
-[规则源码](include/riichi) · [绑定](bindings) · [CUDA 环境](python/mahjong/rl/device) · [PPO](python/mahjong/rl/device_ppo.py) · [差分验证](bench/rules) · [第三方软件](THIRD_PARTY.md)
+[引用信息](CITATION.cff) · [源码预览与依赖说明](THIRD_PARTY.md)

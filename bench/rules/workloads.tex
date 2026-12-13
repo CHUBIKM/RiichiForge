@@ -1,0 +1,32 @@
+% The points represent the median trial, the bars the observed extrema.
+\documentclass[tikz,border=0pt]{standalone}
+\input{style.tex}
+\newcommand{\point}[6]{%
+  \pgfmathsetmacro{\dx}{#1+#4*23}
+  \draw[#6,line width=.6pt] ({#1+#3*23},#2)--({#1+#5*23},#2);
+  \foreach \v in {#3,#5}{\draw[#6,line width=.4pt] ({#1+\v*23},#2-.85)--++(0,1.7);}
+  \fill[#6] (\dx,#2) circle (.72);
+  \node[anchor=west,font=\typesize{8.3}] at ({#1+#5*23+1.4},#2) {\pgfmathprintnumber[fixed,fixed zerofill,precision=3,assume math mode]{#4}};}
+\newcommand{\panel}[2]{%
+  \node at (#1+25,51) {#2};
+  \foreach \x in {0,0.5,1,1.5,2}{
+    \draw[rulegray,densely dotted,line width=.3pt] ({#1+\x*23},15)--++(0,32);
+    \draw[line width=.4pt] ({#1+\x*23},15)--++(0,-.7);
+    \node[anchor=north,font=\typesize{8.5}] at ({#1+\x*23},13.5) {\pgfmathprintnumber[assume math mode]{\x}};}
+  \draw[line width=.45pt] (#1,47)--(#1,15)--++(51,0);}
+\newcommand{\figurepage}{%
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt},font=\typesize{9.3},text=ink]
+  \path[use as bounding box,fill=white] (0,0) rectangle (176,56);
+  \panel{42}{\bi{512 tables}{512 桌}}
+  \panel{109}{\bi{4,096 tables}{4,096 桌}}
+  \node[anchor=east] at (39,43) {MahJax + PyTorch};
+  \node[anchor=east] at (39,35) {MahJax + JAX};
+  \node[anchor=east] at (39,27) {CPU + PyTorch};
+  \node[anchor=east] at (39,19) {CUDA + PyTorch};
+  \input{rates.tex}
+  \node at (100,3.8) {\bi{One PPO update including rollout}{含轨迹采集的单次 PPO 更新}\quad\units};
+\end{tikzpicture}}
+\begin{document}
+\zhfalse\figurepage
+\zhtrue\figurepage
+\end{document}

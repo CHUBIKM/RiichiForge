@@ -1,0 +1,219 @@
+{
+  "info": {
+    "jax": "0.7.2",
+    "mahjax": "0.3.4",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "backend": "mahjax",
+    "job": "1092",
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "seed": 20261213,
+    "width": 16384,
+    "repeat": 1,
+    "inputs": {
+      "decks": "e60f8d00010ec4dcf0662ea93eb4444d32f2d88c2760d09ac1db2a143d5216fa",
+      "actions": "0bddf46ad7eb5482d61900c54de0524a456233e8072aa61c67da89143aade716",
+      "index": "54059234dc4398943656a3363ad7296581f03b39a628adc819f1e4d79b9efcb7",
+      "expected": "553e04653d48011f05483230d040186c054a588862f8e12bc79a2e6e86950cee",
+      "cohort": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+      "prompts": "5105df1f700cff60442010a8d958400b3e866bd18aec6b8e5257589378467494"
+    },
+    "hardware": [
+      "NVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04"
+    ]
+  },
+  "batches": [
+    {
+      "trial": 0,
+      "order": "scale",
+      "offset": 0,
+      "n": 512,
+      "prompts": 333522,
+      "hands": 5430,
+      "longest": 1283,
+      "batch": "6ced654ab8fcac8df5000d5ef2c13092259fab789338d0491a950506df23b6de",
+      "result": "d5bdcd3ccdab90cdfedf5aec26df26464fda6bc45c16983a36f28227d61fd5a8",
+      "seconds": 1.7252813258673996
+    },
+    {
+      "trial": 0,
+      "order": "scale",
+      "offset": 0,
+      "n": 4096,
+      "prompts": 2697458,
+      "hands": 43938,
+      "longest": 1476,
+      "batch": "fafd562d04bd7e04d8f334925e4e1c741bfdd69546f6b0f3b4966d210ca65c9a",
+      "result": "6e14d12f5b8b2619ed7e74a78f21468336d82f245a7c9c17c07d56995ba49ab9",
+      "seconds": 3.412197138881311
+    },
+    {
+      "trial": 0,
+      "order": "random",
+      "offset": 0,
+      "n": 16384,
+      "prompts": 10816957,
+      "hands": 176034,
+      "longest": 1528,
+      "batch": "53d1bc2d17929dfe13b4600f1e220a05761224009a4cffa2834d09e5f4d38c16",
+      "result": "4eaf942383e833dec001c8599f97532de34e0104f6d537d80b805313ad816b9f",
+      "seconds": 8.546684033004567
+    },
+    {
+      "trial": 0,
+      "order": "random",
+      "offset": 16384,
+      "n": 16384,
+      "prompts": 10839138,
+      "hands": 176561,
+      "longest": 1528,
+      "batch": "5448d0b4195f9108bac87a71f01bb0e11522fea70cba2117b9244a2bf3366593",
+      "result": "e91a7feea67f68aacc9bc4ff91f5fb1d4fa88485efd1e29586206916e53f6b2e",
+      "seconds": 8.503784361993894
+    },
+    {
+      "trial": 0,
+      "order": "random",
+      "offset": 32768,
+      "n": 16384,
+      "prompts": 10781552,
+      "hands": 175695,
+      "longest": 1491,
+      "batch": "78a4ddd93aae8bdd089cb4f73ecb02b34d6286a05df6dfc021640ff921530071",
+      "result": "225ac827459d2a17e7604ff5d63736f71eb4a131a0547040bc15c130246c2e18",
+      "seconds": 8.18759168498218
+    },
+    {
+      "trial": 0,
+      "order": "random",
+      "offset": 49152,
+      "n": 16384,
+      "prompts": 10751525,
+      "hands": 175211,
+      "longest": 1432,
+      "batch": "5d6a1eaa9349283ca480176613a78f8f0c1cbf00e9477d6e72fbb4cda9919169",
+      "result": "c91e7ed11e0576ba257530eea503d5350831392fdb40c57976e75afbd42d4c8c",
+      "seconds": 7.66412180615589
+    },
+    {
+      "trial": 0,
+      "order": "random",
+      "offset": 65536,
+      "n": 16384,
+      "prompts": 10813884,
+      "hands": 176132,
+      "longest": 1528,
+      "batch": "c74311b4ff575705eeb0226d85ce81bc901eb2671b339eb039040144d6061583",
+      "result": "e4181198032a1c2438f859b48f9b85c83b8758a9080d63cf1a033e4a4d53a147",
+      "seconds": 8.176710580009967
+    },
+    {
+      "trial": 0,
+      "order": "random",
+      "offset": 81920,
+      "n": 16384,
+      "prompts": 10746436,
+      "hands": 175233,
+      "longest": 1592,
+      "batch": "48d5efd91c822653b993d63a87ec6f46fc7196283b39b46d07f4f369fd74a8cd",
+      "result": "b735dbaa55c779bcb84011164eff1287f9eddd3d9c6065319aa4a06189be6ef4",
+      "seconds": 8.517959129996598
+    },
+    {
+      "trial": 0,
+      "order": "random",
+      "offset": 98304,
+      "n": 1696,
+      "prompts": 1117888,
+      "hands": 18188,
+      "longest": 1449,
+      "batch": "c5576a9922673ec39a1f03bde3bd6477415cd358726e86a3c62356cd01ca6851",
+      "result": "50e948063fec4eb63c8405eb0e5556a11bea1514b596eaba7a4686be46ace32e",
+      "seconds": 2.489752152003348
+    },
+    {
+      "trial": 0,
+      "order": "sorted",
+      "offset": 0,
+      "n": 16384,
+      "prompts": 6566445,
+      "hands": 117468,
+      "longest": 502,
+      "batch": "0b2164b52de2df411e1be2ec589f01df717e875198fe275c19e40fe90a1e4014",
+      "result": "5ce658ac218f144569f948f27bcf4b5741f51434a6ee8d872acec4b908494ebf",
+      "seconds": 2.8054509139619768
+    },
+    {
+      "trial": 0,
+      "order": "sorted",
+      "offset": 16384,
+      "n": 16384,
+      "prompts": 8933358,
+      "hands": 153101,
+      "longest": 583,
+      "batch": "fc4dba94fe94b3cf81a862ff94168d11b8ef314b1f3f0a2076b5c5d700cd08af",
+      "result": "345f1f178e6426a5e77f2d3224a406c9df6f90dab4c32840cf25babcd4237753",
+      "seconds": 3.2533449111506343
+    },
+    {
+      "trial": 0,
+      "order": "sorted",
+      "offset": 32768,
+      "n": 16384,
+      "prompts": 10091822,
+      "hands": 167414,
+      "longest": 648,
+      "batch": "f45665d43e2e7a2a7ac86c2c4a3566609b73e5298c6f898622f9ed82c59887c4",
+      "result": "c247755b702201f5a5ce4a37b4d072edd51e52a20cdb613710c5d84b92986440",
+      "seconds": 3.4697014349512756
+    },
+    {
+      "trial": 0,
+      "order": "sorted",
+      "offset": 49152,
+      "n": 16384,
+      "prompts": 11169317,
+      "hands": 181304,
+      "longest": 717,
+      "batch": "e0952cb95796838f856bb20dee205782e6aae20e4ce0aa972294b280b600b6f1",
+      "result": "6e0b7609ea743cb85ac152095c1e936849933bf4e41fc3f3b890efdd9b85680b",
+      "seconds": 3.8380429400131106
+    },
+    {
+      "trial": 0,
+      "order": "sorted",
+      "offset": 65536,
+      "n": 16384,
+      "prompts": 12460866,
+      "hands": 197671,
+      "longest": 810,
+      "batch": "d13a7c48c1f7a3827d132e89925572cd93833e328a3e39a71de6ead0e64f9242",
+      "result": "adefebb8eddd521b3c2facc759f4dbd23ce395750359a988996eec8f61f1e54d",
+      "seconds": 4.336571365129203
+    },
+    {
+      "trial": 0,
+      "order": "sorted",
+      "offset": 81920,
+      "n": 16384,
+      "prompts": 14699349,
+      "hands": 227078,
+      "longest": 1061,
+      "batch": "917bdc24385183c798164d133cd921af47e2758eb76336c846e5df9820ce0bf7",
+      "result": "f6eb0adca8db446f5db87f998f208975abab2302a3027a28abdad59ddd35f428",
+      "seconds": 5.680942825041711
+    },
+    {
+      "trial": 0,
+      "order": "sorted",
+      "offset": 98304,
+      "n": 1696,
+      "prompts": 1946223,
+      "hands": 29018,
+      "longest": 1592,
+      "batch": "57a8bb7f06dc3a27968b1025fa8aeba7b0dfa4bed703af85d7df451d7e6f0dfa",
+      "result": "215e7f460aa1b0cdb620bc1f9b9adbde621a80439efbde3a23e9a146fd746361",
+      "seconds": 2.7278979010879993
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "batch": 512,
+  "seed": 68101,
+  "workers": 16,
+  "steps": 541804,
+  "ticks": 1344,
+  "reasons": [
+    0,
+    4,
+    32,
+    6101,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128",
+  "jax": "0.7.2",
+  "mahjax": "0.3.4",
+  "init_s": 2.6079548571724445,
+  "rollouts": {
+    "mahjax_torch": [
+      {
+        "collect_s": 18.346018503885716,
+        "learn_s": 0.22609017696231604,
+        "trace": "be2dd5c034459e37e9f77968c101d5d851a1d528e69446bbcb25a09d343b78e6",
+        "pay": "f50f46ae305e07169a921217abf984ddfff29f1d4a1aa2aea11e25d7d11e2eeb",
+        "optimizer_steps": 134,
+        "logp_error": 0.0,
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "post": "67c50c01956136882de903f3e65ab1bfe8c40e277986881291447620013a2942"
+      },
+      {
+        "collect_s": 2.4212860830593854,
+        "learn_s": 0.14361806795932353,
+        "trace": "be2dd5c034459e37e9f77968c101d5d851a1d528e69446bbcb25a09d343b78e6",
+        "pay": "f50f46ae305e07169a921217abf984ddfff29f1d4a1aa2aea11e25d7d11e2eeb",
+        "optimizer_steps": 134,
+        "logp_error": 0.0,
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "post": "67c50c01956136882de903f3e65ab1bfe8c40e277986881291447620013a2942"
+      }
+    ],
+    "mahjax_jax": [
+      {
+        "collect_s": 7.454623694997281,
+        "learn_s": 0.34361799503676593,
+        "trace": "be2dd5c034459e37e9f77968c101d5d851a1d528e69446bbcb25a09d343b78e6",
+        "pay": "f50f46ae305e07169a921217abf984ddfff29f1d4a1aa2aea11e25d7d11e2eeb",
+        "optimizer_steps": 134,
+        "logp_error": 0.0,
+        "weight_max_error": 0.004633225500583649,
+        "first_loss_error": 1.862645149230957e-09,
+        "post": "9485106feb5989ed0c21cf8c80d4fc16e55a87ba00c1f93328772e5af973a452"
+      },
+      {
+        "collect_s": 2.151634654030204,
+        "learn_s": 0.06285419687628746,
+        "trace": "be2dd5c034459e37e9f77968c101d5d851a1d528e69446bbcb25a09d343b78e6",
+        "pay": "f50f46ae305e07169a921217abf984ddfff29f1d4a1aa2aea11e25d7d11e2eeb",
+        "optimizer_steps": 134,
+        "logp_error": 0.0,
+        "weight_max_error": 0.004633225500583649,
+        "first_loss_error": 1.862645149230957e-09,
+        "post": "9485106feb5989ed0c21cf8c80d4fc16e55a87ba00c1f93328772e5af973a452"
+      }
+    ],
+    "cpu_torch": [
+      {
+        "collect_s": 0.3799984671641141,
+        "learn_s": 0.14848342491313815,
+        "trace": "be2dd5c034459e37e9f77968c101d5d851a1d528e69446bbcb25a09d343b78e6",
+        "pay": "f50f46ae305e07169a921217abf984ddfff29f1d4a1aa2aea11e25d7d11e2eeb",
+        "optimizer_steps": 134,
+        "logp_error": 0.0,
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "post": "67c50c01956136882de903f3e65ab1bfe8c40e277986881291447620013a2942"
+      },
+      {
+        "collect_s": 0.3803852938581258,
+        "learn_s": 0.14417069707997143,
+        "trace": "be2dd5c034459e37e9f77968c101d5d851a1d528e69446bbcb25a09d343b78e6",
+        "pay": "f50f46ae305e07169a921217abf984ddfff29f1d4a1aa2aea11e25d7d11e2eeb",
+        "optimizer_steps": 134,
+        "logp_error": 0.0,
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "post": "67c50c01956136882de903f3e65ab1bfe8c40e277986881291447620013a2942"
+      }
+    ],
+    "cuda_torch": [
+      {
+        "collect_s": 0.7555431940127164,
+        "learn_s": 0.14079287997446954,
+        "trace": "be2dd5c034459e37e9f77968c101d5d851a1d528e69446bbcb25a09d343b78e6",
+        "pay": "f50f46ae305e07169a921217abf984ddfff29f1d4a1aa2aea11e25d7d11e2eeb",
+        "optimizer_steps": 134,
+        "logp_error": 0.0,
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "post": "67c50c01956136882de903f3e65ab1bfe8c40e277986881291447620013a2942"
+      },
+      {
+        "collect_s": 0.7652896291110665,
+        "learn_s": 0.14388336590491235,
+        "trace": "be2dd5c034459e37e9f77968c101d5d851a1d528e69446bbcb25a09d343b78e6",
+        "pay": "f50f46ae305e07169a921217abf984ddfff29f1d4a1aa2aea11e25d7d11e2eeb",
+        "optimizer_steps": 134,
+        "logp_error": 0.0,
+        "weight_max_error": 0.0,
+        "first_loss_error": 0.0,
+        "post": "67c50c01956136882de903f3e65ab1bfe8c40e277986881291447620013a2942"
+      }
+    ]
+  },
+  "complete": true
+}

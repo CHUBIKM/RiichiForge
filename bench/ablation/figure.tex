@@ -1,0 +1,29 @@
+% Paired median total-time differences for the 4,096-table configuration.
+\documentclass[tikz,border=0pt]{standalone}
+\input{style.tex}
+\newcommand{\treatment}[6]{%
+  \node[anchor=east] at (45,#1) {\bi{#2}{#3}};
+  \draw[ink,line width=.65pt] ({58+4.4*#4},#1) -- ({58+4.4*#6},#1);
+  \foreach \v in {#4,#6}
+    \draw[ink,line width=.48pt] ({58+4.4*\v},#1-1.0) -- ++(0,2);
+  \fill[forge] ({58+4.4*#5},#1) circle (.82);
+  \node[anchor=east] at (174,#1) {\pgfmathprintnumber[fixed,fixed zerofill,precision=2,showpos,assume math mode]{#5}\%};
+}
+\newcommand{\pageplot}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,text=ink,font=\typesize{9.5},every node/.style={inner sep=0pt}]
+    \path[use as bounding box,fill=white] (0,0) rectangle (176,92);
+    \foreach \v in {-2,0,2,...,20}{
+      \draw[rulegray,densely dotted,line width=.3pt] ({58+4.4*\v},21)--++(0,69);
+      \draw[line width=.45pt] ({58+4.4*\v},21)--++(0,-.8);
+      \node[anchor=north] at ({58+4.4*\v},19.1) {$\v$};}
+    \draw[ink,line width=.45pt] (49.2,21)--(150.4,21);
+    \draw[muted,line width=.4pt] (58,21)--(58,90);
+    \input{effects.tex}
+    \node at (99,11.9) {\bi{Change in time per PPO update (\%)}{单轮 PPO 总耗时变化（\%）}};
+    \node at (88,4) {\bi{4,096 tables. Median and range across five seeds. *Separate paired run.}
+      {4,096 桌。点和须线表示五个种子的中位数与范围。* 单独配对复测。}};
+  \end{tikzpicture}}
+\begin{document}
+\zhfalse\pageplot
+\zhtrue\pageplot
+\end{document}

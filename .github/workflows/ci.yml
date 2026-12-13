@@ -35,6 +35,7 @@ jobs:
           python -m pip install .
           python examples/first_match.py
           python examples/first_match.py --rules mahjax_red_4p
+          python examples/vector_env.py
       - name: Run the CPU tests and recompute the recorded comparisons
         working-directory: dist/RiichiForge
         run: |
@@ -43,3 +44,12 @@ jobs:
           python -m pytest -q
           python bench/rules/audit.py bench/results/2026-12-12 --verify 1025 --pair 1024 --pair 1029 --pair 1028 --pair 1030 --train 1026 --out summary.json
           python bench/rules/charts.py --check
+          python bench/rules/audit_study.py bench/results/workloads-2026-12-12
+          python bench/ablation/audit.py
+          python bench/tenhou/audit.py
+          python bench/tenhou/audit_speed.py
+          python bench/tenhou/audit_neural.py
+          python bench/learner/audit.py
+          python bench/deep/audit.py
+          python bench/transformer/audit_tx.py
+          python bench/figures/build.py --check

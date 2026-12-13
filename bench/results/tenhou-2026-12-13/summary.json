@@ -1,0 +1,19 @@
+{
+  "revision": "f9a5a0dca2ce4a09d73749582694803c96b04b04",
+  "shards": {
+    "tenhou-00000.parquet": "fdaaac624da4f8d79d89a447b8c204757d7d04a903c22d16993bf27ba7c54cfe",
+    "tenhou-00001.parquet": "2a229413dd1af25b2f2b80f419d111e7da07ff59c82b3e182a92205a5f52962e"
+  },
+  "rows": 184000,
+  "eligible_ids": 184000,
+  "selection": "nanfeng, aka_flag, kyoku_first=0, smallest BLAKE2b-96 game_ids",
+  "selected": 100000,
+  "cohort_sha256": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+  "parsed": 100000,
+  "hands": 1073054,
+  "records": 55360580,
+  "events": 108386213,
+  "errors": {},
+  "unique_initial_deals": 100000,
+  "parts": 46
+}

@@ -1,0 +1,131 @@
+{
+  "mode": "split",
+  "microseconds": 2977.4632666666557,
+  "events": [
+    [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_tn_align1>(cutlass_80_simt_sgemm_128x64_8x5_tn_align1::Params)",
+      570.6203333333325,
+      13.0
+    ],
+    [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nn_align1>(cutlass_80_simt_sgemm_128x128_8x4_nn_align1::Params)",
+      470.77646666666766,
+      9.0
+    ],
+    [
+      "void at::native::(anonymous namespace)::layer_norm_grad_input_kernel_vectorized<float, float>(float const*, float const*, float const*, float const*, float const*, float*, int)",
+      320.05133333333356,
+      7.0
+    ],
+    [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_64x64_8x5_nt_align1>(cutlass_80_simt_sgemm_64x64_8x5_nt_align1::Params)",
+      290.8184666666659,
+      10.0
+    ],
+    [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_nt_align1>(cutlass_80_simt_sgemm_128x128_8x4_nt_align1::Params)",
+      221.78793333333326,
+      1.0
+    ],
+    [
+      "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+      189.88453333333484,
+      27.0
+    ],
+    [
+      "attend8_bwd",
+      182.82046666666568,
+      3.0
+    ],
+    [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x32_8x5_nt_align1>(cutlass_80_simt_sgemm_128x32_8x5_nt_align1::Params)",
+      123.5283333333309,
+      3.0
+    ],
+    [
+      "residual_norm",
+      99.9703999999999,
+      7.0
+    ],
+    [
+      "bias_tile",
+      95.11286666666368,
+      12.0
+    ],
+    [
+      "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>)",
+      94.22946666666724,
+      6.0
+    ],
+    [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_nn_align1>(cutlass_80_simt_sgemm_128x64_8x5_nn_align1::Params)",
+      74.08659999999827,
+      3.0
+    ],
+    [
+      "attend8_fwd",
+      55.03566666666608,
+      3.0
+    ],
+    [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x128_8x4_tn_align1>(cutlass_80_simt_sgemm_128x128_8x4_tn_align1::Params)",
+      44.59519999999891,
+      1.0
+    ],
+    [
+      "norm64_params",
+      43.1684000000001,
+      7.0
+    ],
+    [
+      "void cublasLt::splitKreduce_kernel<32, 16, int, float, float, float, float, false, float, float, float, true, false, false>(cublasLt::cublasSplitKParams<float>, float const*, float const*, float*, float*, float const*, float const*, float const*, float const*, float*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+      36.200266666664945,
+      7.0
+    ],
+    [
+      "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)",
+      21.034666666666087,
+      1.0
+    ],
+    [
+      "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorListMetadata<2>, at::native::(anonymous namespace)::UnaryOpFunctor<float, 2, 1, 1>, at::native::Copy<float, float> >(at::native::(anonymous namespace)::TensorListMetadata<2>, at::native::(anonymous namespace)::UnaryOpFunctor<float, 2, 1, 1>, at::native::Copy<float, float>)",
+      10.73066666666664,
+      1.0
+    ],
+    [
+      "coefficients",
+      6.982400000000871,
+      1.0
+    ],
+    [
+      "ppo_grad",
+      6.312533333333128,
+      1.0
+    ],
+    [
+      "clipped_adam",
+      6.244200000000364,
+      1.0
+    ],
+    [
+      "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)",
+      6.229266666666157,
+      1.0
+    ],
+    [
+      "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+      3.51573333333378,
+      1.0
+    ],
+    [
+      "Memset (Unknown)",
+      2.129199999998915,
+      4.0
+    ],
+    [
+      "squared_norm",
+      1.5978666666662926,
+      1.0
+    ]
+  ]
+}

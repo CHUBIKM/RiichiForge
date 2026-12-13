@@ -1,0 +1,59 @@
+# RiichiForge v0.6.0 performance guide
+
+[English README](../README.md) · [中文首页](../README.zh-CN.md) · [Bilingual PDF · 双语报告](figures/riichiforge-v0.6.0.pdf) · [Timings](../bench/results)
+
+## Choose a measurement
+
+| Question | Method and limitations | Evidence |
+|---|---|---|
+| Can both engines replay real games? | [Tenhou regression](tenhou.md) · 100,000 four-player hanchans. Includes inferred events and a reversed hidden-wall control. | [Aggregates](../bench/results/tenhou-2026-12-13) |
+| How fast is the rule engine on recorded actions? | [Replay](tenhou-speed.md) · timing includes deals and settlement, excludes model inference. | [Batch measurements](../bench/results/tenhou-speed-2026-12-13) |
+| What does inference cost? | [MLP](tenhou-policy.md) and [deep models](deep-policy.md) · raw network forward and per-decision scoring are separate tests. | [MLP](../bench/results/tenhou-policy-2026-12-13) · [Deep models](../bench/results/deep-2026-12-13) |
+| How much does a complete update cost? | [MLP](learner.md), [ResNet](deep-policy.md), [optimized Transformer](transformer-learner.md) · three measured workloads in the release figure. | [MLP](../bench/results/learner-2026-12-13) · [ResNet](../bench/results/deep-2026-12-13/resnet) · [Transformer](../bench/results/transformer-2026-12-14) |
+| Which kernel changes helped? | [Ablations](ablation.md) · [内核消融](ablation.zh-CN.md) · independently disable one optimization at a time. | [Paired controls](../bench/results/ablation-2026-12-13) |
+| How did the original comparison work? | [Original benchmark](benchmarks.md) and [additional workloads](workloads.md) · shared PyTorch, CPU hybrid, and native JAX paths. | [Original](../bench/results/2026-12-12) · [Workloads](../bench/results/workloads-2026-12-12) |
+
+## Read the release figure
+
+![Learner and end-to-end throughput ratios at 8,192 tables](figures/ppo-comparison.svg)
+
+Each point compares one model on the same GPU against the native JAX/Optax pipeline built around MahJax 0.3.4. Each arm starts from identical weights. Self-play uses new walls and model-sampled actions. One valid prompt counts once, including forced moves and passes. Padding contributes time but no decisions. Compilation, preparation of shared inputs and post-run validation are outside the timer.
+
+- **Learner.** The two learners process identical rollout buffers, including old probabilities, values and payoffs. Timing includes compaction, per-seat GAE, verification, two epochs and Adam. Seven repetitions for MLP and five for ResNet and Transformer.
+- **End to end.** Each environment collects its own complete games and performs one PPO update. The five pairs share noise, starting state and sample order. Optimizers reset after warm-up and before each timed run. A separate live experiment updates the CUDA policy continuously and copies optimizer state to JAX for each learner comparison.
+
+The plotted ratio is the median of the paired rates. The range shows observed extrema, not a confidence interval. Do not divide rounded table medians to recover ratios. Comparing different models directly would conflate computation, game lengths and policy behavior.
+
+The optimized Transformer uses three layers, four heads and eight positions. FP32 tensors use a specialized three-product tensor-core expansion inside attention. The [earlier deep-policy study](deep-policy.md) records the pre-optimization result. One ResNet table diverged at a near tie in a batch of 8,192. Final points agreed. There is no claim of numerical identity across all optimizer steps, playing strength or scaling to other devices.
+
+## Recompute and rebuild
+
+Use Python 3.10+ from the root of the release tree. The first command verifies source and output hashes and regenerates the comparison inputs. The remaining commands check individual records. These CPU checks do not run new GPU experiments.
+
+```bash
+python3 bench/figures/build.py --check
+python3 bench/tenhou/audit.py
+python3 bench/tenhou/audit_speed.py
+python3 bench/tenhou/audit_neural.py
+python3 bench/learner/audit.py
+python3 bench/deep/audit.py
+python3 bench/transformer/audit_tx.py
+python3 bench/ablation/audit.py
+```
+
+For the full figure set, install XeLaTeX with TikZ, PGFPlots 1.18, standalone, xeCJK, Fandol, TeX Gyre, Latin Modern and Poppler's `pdftocairo`. Build with shell escape disabled by the driver.
+
+```bash
+python3 bench/figures/build.py
+python3 bench/figures/build.py --check
+```
+
+[Overview](../bench/figures/overview.tex), [report](../bench/figures/release.tex) and specialist plots share a [type and color style](../bench/rules/latex/style.tex). The release contains 24 SVGs, the six-page v0.6.0 report and the original four-page baseline. PDF and SVG encodings can vary across toolchains. Inspect changes before updating the manifests.
+
+For new measurements, start with the [GPU setup](benchmarks.md) and check [data and software terms](../THIRD_PARTY.md). The original private model checkpoints and Tenhou logs are excluded. A new training run can produce different weights and traces.
+
+## 中文阅读指南
+
+新版图表按测量范围分组。学习器对照共用同一缓冲区，端到端对照各自运行采集和一次更新。二者均在同一张显卡上配对，倍率取逐轮比值的中位数，横线表示实测最小值到最大值。连续训练另行记录，每轮 CUDA 生成新轨迹，再把相同参数和 Adam 动量交给 JAX 对照。
+
+先读[双语报告第 4 至 6 页](figures/riichiforge-v0.6.0.pdf)，再按上表查找实验脚本与汇总数据。旧版图表保留了优化过程中的负结果。最新版 Transformer 应以[专项对照](transformer-learner.md)为准。上方命令可在 CPU 上复算记录或用 XeLaTeX 重绘图表，重跑 GPU 训练另需对应环境和私有输入。

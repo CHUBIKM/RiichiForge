@@ -1,0 +1,21 @@
+{
+  "n": 4096,
+  "seed": 48112,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "jax": "0.7.2",
+  "version": "0.3.4",
+  "expert": true,
+  "policy": "rule",
+  "workload": "replay",
+  "steps": 2659902,
+  "ticks": 1272,
+  "hands": 40817,
+  "times": [
+    3.6977617368102074,
+    3.6927821319550276,
+    3.675764939049259,
+    3.664443103130907,
+    3.641750907059759
+  ],
+  "actions_per_s": 723632.2354954468
+}

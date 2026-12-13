@@ -1,0 +1,564 @@
+{
+  "info": {
+    "batch": 8192,
+    "scale": 2,
+    "job": "1181",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "mahjax": "0.3.4",
+    "jax": "0.7.2",
+    "work": {
+      "batch": 8192,
+      "scale": 2,
+      "job": "1164",
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch": "2.8.0+cu128",
+      "cuda": "12.8",
+      "mahjax": "0.3.4",
+      "jax": "0.7.2",
+      "steps": 5331960,
+      "seed": 79231,
+      "ticks": 1408,
+      "initial": "8bcf283d7822ffe18707da17d8b9d4f1c0bc351f7c57b03d509b63ad4b7c7d14",
+      "reasons": [
+        0,
+        18810,
+        53402,
+        10479,
+        3,
+        985,
+        16,
+        141,
+        0,
+        8
+      ],
+      "trace": "76be61e52c1fb98fa6ae7ec9e21a6c572648f0bfa196eca39540d9716a75d03b",
+      "pay": "8a7a2aad1229a23cd54c533f8e7d52c09e5c5e86c4d4a2be2cebacc2cb9b7959"
+    },
+    "perm": "1813f578ec8dcf2eb50e3757f717b3aff339c3964ead42446e59a62704202011",
+    "seed": 79231
+  },
+  "runs": [
+    {
+      "eager": {
+        "seconds": 1.4317462479230016,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.008113663673400879,
+          "gae": 0.022675424575805663,
+          "verify": 0.05654560089111328,
+          "train": 1.3444359130859376
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "graph": {
+        "seconds": 1.1954749228898436,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.012998111724853515,
+          "gae": 0.005481535911560058,
+          "verify": 0.05153664016723633,
+          "train": 1.1254758300781251
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "fused": {
+        "seconds": 0.37378026684746146,
+        "post": "5b691f2fe36f0285b8381eeff34928ecee6342f63b89049adf1757153cae44c2",
+        "loss": "96187d134eb248858032d05ae9adf90a97baee632596c7d1dc33cddd0e8026e9",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.00794812822341919,
+          "gae": 0.0054048957824707035,
+          "verify": 0.037831806182861326,
+          "train": 0.322541015625
+        },
+        "first_loss_error": 9.313225746154785e-10,
+        "loss_max_error": 0.0009154696017503738,
+        "weight_max_error": 0.03052842617034912,
+        "weight_rmse": 0.0015435214154422283
+      },
+      "jax": {
+        "seconds": 0.7920170619618148,
+        "post": "99bdfa9195aa69046bd547db508d9e5f9d15f94ec8cb0085a6e0c217256e570f",
+        "loss": "e726d29913fcd6f873e996584bc9f798c6e375de56fcd23dfd659e1138186697",
+        "drift": 9.5367431640625e-07,
+        "updates": 1302,
+        "phases": {},
+        "first_loss_error": 3.725290298461914e-09,
+        "loss_max_error": 0.0009771944023668766,
+        "weight_max_error": 0.022079329937696457,
+        "weight_rmse": 0.0016574104083701968
+      }
+    },
+    {
+      "graph": {
+        "seconds": 1.1909861380700022,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.008090144157409667,
+          "gae": 0.005505248069763184,
+          "verify": 0.05159088134765625,
+          "train": 1.1258026123046876
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "fused": {
+        "seconds": 0.3739754899870604,
+        "post": "5b691f2fe36f0285b8381eeff34928ecee6342f63b89049adf1757153cae44c2",
+        "loss": "96187d134eb248858032d05ae9adf90a97baee632596c7d1dc33cddd0e8026e9",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007988480091094971,
+          "gae": 0.005444640159606933,
+          "verify": 0.03786620712280273,
+          "train": 0.32263516235351564
+        },
+        "first_loss_error": 9.313225746154785e-10,
+        "loss_max_error": 0.0009154696017503738,
+        "weight_max_error": 0.03052842617034912,
+        "weight_rmse": 0.0015435214154422283
+      },
+      "jax": {
+        "seconds": 0.4372059490997344,
+        "post": "99bdfa9195aa69046bd547db508d9e5f9d15f94ec8cb0085a6e0c217256e570f",
+        "loss": "e726d29913fcd6f873e996584bc9f798c6e375de56fcd23dfd659e1138186697",
+        "drift": 9.5367431640625e-07,
+        "updates": 1302,
+        "phases": {},
+        "first_loss_error": 3.725290298461914e-09,
+        "loss_max_error": 0.0009771944023668766,
+        "weight_max_error": 0.022079329937696457,
+        "weight_rmse": 0.0016574104083701968
+      },
+      "eager": {
+        "seconds": 1.3882086121011525,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007350815773010254,
+          "gae": 0.005319680213928223,
+          "verify": 0.051604576110839843,
+          "train": 1.3239453125
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      }
+    },
+    {
+      "fused": {
+        "seconds": 0.37288239202462137,
+        "post": "5b691f2fe36f0285b8381eeff34928ecee6342f63b89049adf1757153cae44c2",
+        "loss": "96187d134eb248858032d05ae9adf90a97baee632596c7d1dc33cddd0e8026e9",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007941215991973878,
+          "gae": 0.005428095817565918,
+          "verify": 0.0378317756652832,
+          "train": 0.32164910888671877
+        },
+        "first_loss_error": 9.313225746154785e-10,
+        "loss_max_error": 0.0009154696017503738,
+        "weight_max_error": 0.03052842617034912,
+        "weight_rmse": 0.0015435214154422283
+      },
+      "jax": {
+        "seconds": 0.43701234902255237,
+        "post": "99bdfa9195aa69046bd547db508d9e5f9d15f94ec8cb0085a6e0c217256e570f",
+        "loss": "e726d29913fcd6f873e996584bc9f798c6e375de56fcd23dfd659e1138186697",
+        "drift": 9.5367431640625e-07,
+        "updates": 1302,
+        "phases": {},
+        "first_loss_error": 3.725290298461914e-09,
+        "loss_max_error": 0.0009771944023668766,
+        "weight_max_error": 0.022079329937696457,
+        "weight_rmse": 0.0016574104083701968
+      },
+      "eager": {
+        "seconds": 1.3907881369814277,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007285183906555176,
+          "gae": 0.005320352077484131,
+          "verify": 0.051526592254638674,
+          "train": 1.326677490234375
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "graph": {
+        "seconds": 1.1916458180639893,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.00794268798828125,
+          "gae": 0.005418752193450928,
+          "verify": 0.05151078414916992,
+          "train": 1.1267940673828125
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      }
+    },
+    {
+      "jax": {
+        "seconds": 0.43736733798868954,
+        "post": "99bdfa9195aa69046bd547db508d9e5f9d15f94ec8cb0085a6e0c217256e570f",
+        "loss": "e726d29913fcd6f873e996584bc9f798c6e375de56fcd23dfd659e1138186697",
+        "drift": 9.5367431640625e-07,
+        "updates": 1302,
+        "phases": {},
+        "first_loss_error": 3.725290298461914e-09,
+        "loss_max_error": 0.0009771944023668766,
+        "weight_max_error": 0.022079329937696457,
+        "weight_rmse": 0.0016574104083701968
+      },
+      "eager": {
+        "seconds": 1.3852654381189495,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007288991928100586,
+          "gae": 0.005318272113800049,
+          "verify": 0.05133513641357422,
+          "train": 1.3213433837890625
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "graph": {
+        "seconds": 1.1917138670105487,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.00794332790374756,
+          "gae": 0.0054159040451049805,
+          "verify": 0.05153030395507813,
+          "train": 1.126838134765625
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "fused": {
+        "seconds": 0.3737645549699664,
+        "post": "5b691f2fe36f0285b8381eeff34928ecee6342f63b89049adf1757153cae44c2",
+        "loss": "96187d134eb248858032d05ae9adf90a97baee632596c7d1dc33cddd0e8026e9",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007967967987060547,
+          "gae": 0.005453760147094726,
+          "verify": 0.037937889099121096,
+          "train": 0.3223493347167969
+        },
+        "first_loss_error": 9.313225746154785e-10,
+        "loss_max_error": 0.0009154696017503738,
+        "weight_max_error": 0.03052842617034912,
+        "weight_rmse": 0.0015435214154422283
+      }
+    },
+    {
+      "eager": {
+        "seconds": 1.3854355809744447,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007302815914154053,
+          "gae": 0.005309567928314209,
+          "verify": 0.051335105895996096,
+          "train": 1.3215081787109375
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "graph": {
+        "seconds": 1.1909451140090823,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007934912204742432,
+          "gae": 0.005418335914611817,
+          "verify": 0.05153286361694336,
+          "train": 1.12607568359375
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "fused": {
+        "seconds": 0.37328184000216424,
+        "post": "5b691f2fe36f0285b8381eeff34928ecee6342f63b89049adf1757153cae44c2",
+        "loss": "96187d134eb248858032d05ae9adf90a97baee632596c7d1dc33cddd0e8026e9",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007941408157348633,
+          "gae": 0.005428544044494629,
+          "verify": 0.037920288085937504,
+          "train": 0.321952880859375
+        },
+        "first_loss_error": 9.313225746154785e-10,
+        "loss_max_error": 0.0009154696017503738,
+        "weight_max_error": 0.03052842617034912,
+        "weight_rmse": 0.0015435214154422283
+      },
+      "jax": {
+        "seconds": 0.4371305590029806,
+        "post": "99bdfa9195aa69046bd547db508d9e5f9d15f94ec8cb0085a6e0c217256e570f",
+        "loss": "e726d29913fcd6f873e996584bc9f798c6e375de56fcd23dfd659e1138186697",
+        "drift": 9.5367431640625e-07,
+        "updates": 1302,
+        "phases": {},
+        "first_loss_error": 3.725290298461914e-09,
+        "loss_max_error": 0.0009771944023668766,
+        "weight_max_error": 0.022079329937696457,
+        "weight_rmse": 0.0016574104083701968
+      }
+    },
+    {
+      "graph": {
+        "seconds": 1.1919089630246162,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.008065664291381835,
+          "gae": 0.005504447937011719,
+          "verify": 0.051499168395996095,
+          "train": 1.126840576171875
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "fused": {
+        "seconds": 0.3739982519764453,
+        "post": "5b691f2fe36f0285b8381eeff34928ecee6342f63b89049adf1757153cae44c2",
+        "loss": "96187d134eb248858032d05ae9adf90a97baee632596c7d1dc33cddd0e8026e9",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007955008029937745,
+          "gae": 0.0054421439170837405,
+          "verify": 0.037957439422607424,
+          "train": 0.32260256958007816
+        },
+        "first_loss_error": 9.313225746154785e-10,
+        "loss_max_error": 0.0009154696017503738,
+        "weight_max_error": 0.03052842617034912,
+        "weight_rmse": 0.0015435214154422283
+      },
+      "jax": {
+        "seconds": 0.43709651310928166,
+        "post": "99bdfa9195aa69046bd547db508d9e5f9d15f94ec8cb0085a6e0c217256e570f",
+        "loss": "e726d29913fcd6f873e996584bc9f798c6e375de56fcd23dfd659e1138186697",
+        "drift": 9.5367431640625e-07,
+        "updates": 1302,
+        "phases": {},
+        "first_loss_error": 3.725290298461914e-09,
+        "loss_max_error": 0.0009771944023668766,
+        "weight_max_error": 0.022079329937696457,
+        "weight_rmse": 0.0016574104083701968
+      },
+      "eager": {
+        "seconds": 1.384827421978116,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007364223957061768,
+          "gae": 0.005307424068450928,
+          "verify": 0.05134534454345703,
+          "train": 1.3208211669921874
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      }
+    },
+    {
+      "fused": {
+        "seconds": 0.3737546429038048,
+        "post": "5b691f2fe36f0285b8381eeff34928ecee6342f63b89049adf1757153cae44c2",
+        "loss": "96187d134eb248858032d05ae9adf90a97baee632596c7d1dc33cddd0e8026e9",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007955872058868408,
+          "gae": 0.0054373440742492675,
+          "verify": 0.037884449005126955,
+          "train": 0.3224327392578125
+        },
+        "first_loss_error": 9.313225746154785e-10,
+        "loss_max_error": 0.0009154696017503738,
+        "weight_max_error": 0.03052842617034912,
+        "weight_rmse": 0.0015435214154422283
+      },
+      "jax": {
+        "seconds": 0.43659477797336876,
+        "post": "99bdfa9195aa69046bd547db508d9e5f9d15f94ec8cb0085a6e0c217256e570f",
+        "loss": "e726d29913fcd6f873e996584bc9f798c6e375de56fcd23dfd659e1138186697",
+        "drift": 9.5367431640625e-07,
+        "updates": 1302,
+        "phases": {},
+        "first_loss_error": 3.725290298461914e-09,
+        "loss_max_error": 0.0009771944023668766,
+        "weight_max_error": 0.022079329937696457,
+        "weight_rmse": 0.0016574104083701968
+      },
+      "eager": {
+        "seconds": 1.489457826828584,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007354496002197266,
+          "gae": 0.005311520099639893,
+          "verify": 0.051308574676513674,
+          "train": 1.4254669189453126
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "graph": {
+        "seconds": 1.1908357860520482,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007949440002441407,
+          "gae": 0.005446656227111817,
+          "verify": 0.051515457153320315,
+          "train": 1.1259405517578125
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      }
+    },
+    {
+      "jax": {
+        "seconds": 0.43660421296954155,
+        "post": "99bdfa9195aa69046bd547db508d9e5f9d15f94ec8cb0085a6e0c217256e570f",
+        "loss": "e726d29913fcd6f873e996584bc9f798c6e375de56fcd23dfd659e1138186697",
+        "drift": 9.5367431640625e-07,
+        "updates": 1302,
+        "phases": {},
+        "first_loss_error": 3.725290298461914e-09,
+        "loss_max_error": 0.0009771944023668766,
+        "weight_max_error": 0.022079329937696457,
+        "weight_rmse": 0.0016574104083701968
+      },
+      "eager": {
+        "seconds": 1.5334054818376899,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007357024192810059,
+          "gae": 0.0053095040321350095,
+          "verify": 0.05136579132080078,
+          "train": 1.4693509521484376
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "graph": {
+        "seconds": 1.1909229659941047,
+        "post": "0f76ca01188a298ccc6552aaf893376d51631f3b41d68d0b13ae27ffd37d4b10",
+        "loss": "e80da9e383545b45924ff8fec3445d2b37b6ab0ec935e65ce86574084cb3e6f5",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007930016040802002,
+          "gae": 0.005430335998535156,
+          "verify": 0.05148735809326172,
+          "train": 1.1260915527343751
+        },
+        "first_loss_error": 0.0,
+        "loss_max_error": 0.0,
+        "weight_max_error": 0.0,
+        "weight_rmse": 0.0
+      },
+      "fused": {
+        "seconds": 0.3737805869895965,
+        "post": "5b691f2fe36f0285b8381eeff34928ecee6342f63b89049adf1757153cae44c2",
+        "loss": "96187d134eb248858032d05ae9adf90a97baee632596c7d1dc33cddd0e8026e9",
+        "drift": 0.0,
+        "updates": 1302,
+        "phases": {
+          "compact": 0.007949344158172608,
+          "gae": 0.005410943984985352,
+          "verify": 0.03794387054443359,
+          "train": 0.3224363403320313
+        },
+        "first_loss_error": 9.313225746154785e-10,
+        "loss_max_error": 0.0009154696017503738,
+        "weight_max_error": 0.03052842617034912,
+        "weight_rmse": 0.0015435214154422283
+      }
+    }
+  ]
+}

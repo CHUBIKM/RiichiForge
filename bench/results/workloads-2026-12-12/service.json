@@ -1,0 +1,290 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128",
+  "warmup": 64,
+  "policy": "fa69668b6961c269bb8e8b07822418a1c23f3e9f8a9439a96990fc34be01276b",
+  "workers": 16,
+  "updates": 2,
+  "config": {
+    "channels": 64,
+    "blocks": 16,
+    "three_player": false,
+    "lookahead": true,
+    "max_hands": 256,
+    "style": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "tile_head": true
+  },
+  "contract": {
+    "rules": "mahjax_red_4p",
+    "players": 4,
+    "round_mode": "half",
+    "actions": "staged-87",
+    "features": 2,
+    "auto_win": true,
+    "skip_sole": true,
+    "base_reward": "terminal_rank"
+  },
+  "rows": [
+    {
+      "backend": "cpu",
+      "batch": 1,
+      "init_s": 0.0005467308219522238,
+      "seed": 891211,
+      "ticks": 1024,
+      "complete_games": 1,
+      "actions": "e9e0e9c7c024d2ac00f087d0e00b72a9094842c130571af1b3c687fee548312f",
+      "actor": {
+        "samples": 1024,
+        "mean_us": 1109.2175390624998,
+        "p50_us": 1103.0765000000001,
+        "p95_us": 1116.728,
+        "p99_us": 1127.1134
+      },
+      "step": {
+        "samples": 1024,
+        "mean_us": 1382.4902128906251,
+        "p50_us": 1378.571,
+        "p95_us": 1392.7115,
+        "p99_us": 1408.03142
+      },
+      "sustained_s": 1.3985564189497381,
+      "decisions_per_s": 732.1835473530517,
+      "telemetry": {
+        "samples": 7,
+        "mean_gpu_busy_pct": 55.285714285714285,
+        "peak_device_mib": 725.0,
+        "mean_board_w": 109.0742857142857
+      },
+      "peak_torch_mib": 27.83203125
+    },
+    {
+      "backend": "cuda",
+      "batch": 1,
+      "init_s": 0.08499331399798393,
+      "seed": 891211,
+      "ticks": 1024,
+      "complete_games": 1,
+      "actions": "e9e0e9c7c024d2ac00f087d0e00b72a9094842c130571af1b3c687fee548312f",
+      "actor": {
+        "samples": 1024,
+        "mean_us": 1100.3933466796875,
+        "p50_us": 1099.241,
+        "p95_us": 1109.09,
+        "p99_us": 1122.29017
+      },
+      "step": {
+        "samples": 1024,
+        "mean_us": 1580.9189189453125,
+        "p50_us": 1573.2065,
+        "p95_us": 1598.1513499999999,
+        "p99_us": 1671.6245
+      },
+      "sustained_s": 1.591570652090013,
+      "decisions_per_s": 643.3895967202633,
+      "telemetry": {
+        "samples": 8,
+        "mean_gpu_busy_pct": 61.625,
+        "peak_device_mib": 2469.0,
+        "mean_board_w": 110.20124999999999
+      },
+      "peak_torch_mib": 43.83837890625
+    },
+    {
+      "backend": "cuda",
+      "batch": 32,
+      "init_s": 0.045359778916463256,
+      "seed": 891211,
+      "ticks": 1024,
+      "complete_games": 21,
+      "actions": "6ba1055dae4a8f78ade198fbcfec495e996ec7f642bfb08d0efd8a9d607da26b",
+      "actor": {
+        "samples": 1024,
+        "mean_us": 1172.8653349609376,
+        "p50_us": 1171.85,
+        "p95_us": 1181.68085,
+        "p99_us": 1196.5712
+      },
+      "step": {
+        "samples": 1024,
+        "mean_us": 1981.85233203125,
+        "p50_us": 1921.6855,
+        "p95_us": 2402.00485,
+        "p99_us": 2661.59757
+      },
+      "sustained_s": 1.7828879731241614,
+      "decisions_per_s": 18379.169355537528,
+      "telemetry": {
+        "samples": 9,
+        "mean_gpu_busy_pct": 83.11111111111111,
+        "peak_device_mib": 2471.0,
+        "mean_board_w": 131.25222222222223
+      },
+      "peak_torch_mib": 45.07373046875
+    },
+    {
+      "backend": "cpu",
+      "batch": 32,
+      "init_s": 0.0012947388458997011,
+      "seed": 891211,
+      "ticks": 1024,
+      "complete_games": 21,
+      "actions": "6ba1055dae4a8f78ade198fbcfec495e996ec7f642bfb08d0efd8a9d607da26b",
+      "actor": {
+        "samples": 1024,
+        "mean_us": 1174.1884228515626,
+        "p50_us": 1173.9830000000002,
+        "p95_us": 1182.93485,
+        "p99_us": 1199.12907
+      },
+      "step": {
+        "samples": 1024,
+        "mean_us": 1602.2664248046876,
+        "p50_us": 1598.4015,
+        "p95_us": 1628.41085,
+        "p99_us": 1647.3908399999998
+      },
+      "sustained_s": 1.5907658350188285,
+      "decisions_per_s": 20598.883430012913,
+      "telemetry": {
+        "samples": 8,
+        "mean_gpu_busy_pct": 56.625,
+        "peak_device_mib": 2439.0,
+        "mean_board_w": 130.84375
+      },
+      "peak_torch_mib": 28.99365234375
+    },
+    {
+      "backend": "cpu",
+      "batch": 512,
+      "init_s": 0.002779965987429023,
+      "seed": 891211,
+      "ticks": 1024,
+      "complete_games": 325,
+      "actions": "b361563462c4e3b2fb854d057c4449c952090b0149211e9e0032c0f9ffb1f7ec",
+      "actor": {
+        "samples": 1024,
+        "mean_us": 2127.1376318359376,
+        "p50_us": 2126.8630000000003,
+        "p95_us": 2136.84115,
+        "p99_us": 2151.79005
+      },
+      "step": {
+        "samples": 1024,
+        "mean_us": 3905.9846152343753,
+        "p50_us": 3904.832,
+        "p95_us": 3955.29385,
+        "p99_us": 3975.40297
+      },
+      "sustained_s": 3.9666477849241346,
+      "decisions_per_s": 132174.07454038106,
+      "telemetry": {
+        "samples": 20,
+        "mean_gpu_busy_pct": 50.3,
+        "peak_device_mib": 2477.0,
+        "mean_board_w": 220.43199999999996
+      },
+      "peak_torch_mib": 63.20751953125
+    },
+    {
+      "backend": "cuda",
+      "batch": 512,
+      "init_s": 0.044626020826399326,
+      "seed": 891211,
+      "ticks": 1024,
+      "complete_games": 325,
+      "actions": "b361563462c4e3b2fb854d057c4449c952090b0149211e9e0032c0f9ffb1f7ec",
+      "actor": {
+        "samples": 1024,
+        "mean_us": 2119.134783203125,
+        "p50_us": 2121.7650000000003,
+        "p95_us": 2138.572,
+        "p99_us": 2184.67134
+      },
+      "step": {
+        "samples": 1024,
+        "mean_us": 3449.9134453125,
+        "p50_us": 3445.3085,
+        "p95_us": 3802.4943999999996,
+        "p99_us": 3970.5072199999995
+      },
+      "sustained_s": 3.3673854740336537,
+      "decisions_per_s": 155695.86673187633,
+      "telemetry": {
+        "samples": 17,
+        "mean_gpu_busy_pct": 88.6470588235294,
+        "peak_device_mib": 2511.0,
+        "mean_board_w": 251.6270588235294
+      },
+      "peak_torch_mib": 80.43505859375
+    },
+    {
+      "backend": "cuda",
+      "batch": 4096,
+      "init_s": 0.04764522216282785,
+      "seed": 891211,
+      "ticks": 1024,
+      "complete_games": 2578,
+      "actions": "ca12b8e1cf3dfe0960443e332910df706abf7c32d3914f0c486aa57cfdd11b0c",
+      "actor": {
+        "samples": 1024,
+        "mean_us": 6831.888490234375,
+        "p50_us": 6831.579,
+        "p95_us": 6847.90315,
+        "p99_us": 6854.20103
+      },
+      "step": {
+        "samples": 1024,
+        "mean_us": 8541.135173828125,
+        "p50_us": 8559.964499999998,
+        "p95_us": 8841.762,
+        "p99_us": 8987.93065
+      },
+      "sustained_s": 8.674300499958917,
+      "decisions_per_s": 483532.24562832067,
+      "telemetry": {
+        "samples": 44,
+        "mean_gpu_busy_pct": 96.93181818181819,
+        "peak_device_mib": 2879.0,
+        "mean_board_w": 437.6099999999999
+      },
+      "peak_torch_mib": 334.93310546875
+    },
+    {
+      "backend": "cpu",
+      "batch": 4096,
+      "init_s": 0.020894449204206467,
+      "seed": 891211,
+      "ticks": 1024,
+      "complete_games": 2578,
+      "actions": "ca12b8e1cf3dfe0960443e332910df706abf7c32d3914f0c486aa57cfdd11b0c",
+      "actor": {
+        "samples": 1024,
+        "mean_us": 6860.154756835938,
+        "p50_us": 6859.371999999999,
+        "p95_us": 6872.6565,
+        "p99_us": 6877.98917
+      },
+      "step": {
+        "samples": 1024,
+        "mean_us": 29107.859296875,
+        "p50_us": 29012.250500000002,
+        "p95_us": 29665.975749999998,
+        "p99_us": 31246.90588
+      },
+      "sustained_s": 28.224724505096674,
+      "decisions_per_s": 148603.8951148173,
+      "telemetry": {
+        "samples": 141,
+        "mean_gpu_busy_pct": 29.099290780141843,
+        "peak_device_mib": 2827.0,
+        "mean_board_w": 219.67801418439717
+      },
+      "peak_torch_mib": 309.11962890625
+    }
+  ],
+  "complete": true
+}

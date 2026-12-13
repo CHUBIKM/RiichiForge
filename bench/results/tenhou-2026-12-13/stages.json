@@ -1,0 +1,170 @@
+{
+  "initial": {
+    "cpu": {
+      "backend": "cpu",
+      "job": "1058",
+      "n": 100000,
+      "cohort_sha256": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+      "passed": 99870,
+      "hands": 1071968,
+      "passed_game_hands": 1071457,
+      "prompts": 65808758,
+      "passes": 10490909,
+      "confirmations": 810,
+      "report_sha256": "77361fc95be77da453e3298b5968709a56c972d79a17a26521a2d14615903c15",
+      "outcomes": {
+        "pass": 99870,
+        "payment": 97,
+        "turn": 33
+      }
+    },
+    "cuda": {
+      "backend": "cuda",
+      "job": "1058",
+      "n": 100000,
+      "cohort_sha256": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+      "passed": 99870,
+      "hands": 1071968,
+      "passed_game_hands": 1071457,
+      "prompts": 65808758,
+      "passes": 10490909,
+      "confirmations": 810,
+      "report_sha256": "77361fc95be77da453e3298b5968709a56c972d79a17a26521a2d14615903c15",
+      "outcomes": {
+        "pass": 99870,
+        "payment": 97,
+        "turn": 33
+      }
+    }
+  },
+  "normalized": {
+    "cpu": {
+      "normalization": {
+        "implied_sticks": 94,
+        "inferred_triple_ron": 34,
+        "affected_games": 127
+      },
+      "backend": "cpu",
+      "job": "1059",
+      "n": 100000,
+      "cohort_sha256": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+      "passed": 99997,
+      "hands": 1073044,
+      "passed_game_hands": 1073023,
+      "prompts": 65866912,
+      "passes": 10499816,
+      "confirmations": 844,
+      "report_sha256": "6c92586c5bfbe8dd2efdedb9e8679a3428e4f2b37c41cc93f041029344ad6bf9",
+      "outcomes": {
+        "pass": 99997,
+        "payment": 3
+      }
+    },
+    "cuda": {
+      "normalization": {
+        "implied_sticks": 94,
+        "inferred_triple_ron": 34,
+        "affected_games": 127
+      },
+      "backend": "cuda",
+      "job": "1059",
+      "n": 100000,
+      "cohort_sha256": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+      "passed": 99997,
+      "hands": 1073044,
+      "passed_game_hands": 1073023,
+      "prompts": 65866912,
+      "passes": 10499816,
+      "confirmations": 844,
+      "report_sha256": "6c92586c5bfbe8dd2efdedb9e8679a3428e4f2b37c41cc93f041029344ad6bf9",
+      "outcomes": {
+        "pass": 99997,
+        "payment": 3
+      }
+    }
+  },
+  "ippatsu_fixed": {
+    "cpu": {
+      "normalization": {
+        "implied_sticks": 94,
+        "inferred_triple_ron": 34,
+        "affected_games": 127
+      },
+      "backend": "cpu",
+      "job": "1061",
+      "n": 100000,
+      "cohort_sha256": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+      "passed": 100000,
+      "hands": 1073054,
+      "passed_game_hands": 1073054,
+      "prompts": 65867379,
+      "passes": 10499887,
+      "confirmations": 844,
+      "report_sha256": "77ab624d4325b6b4f5947232d54f5db7af7266bd42c0980a45599bad4d08e072",
+      "outcomes": {
+        "pass": 100000
+      }
+    },
+    "cuda": {
+      "normalization": {
+        "implied_sticks": 94,
+        "inferred_triple_ron": 34,
+        "affected_games": 127
+      },
+      "backend": "cuda",
+      "job": "1061",
+      "n": 100000,
+      "cohort_sha256": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+      "passed": 100000,
+      "hands": 1073054,
+      "passed_game_hands": 1073054,
+      "prompts": 65867379,
+      "passes": 10499887,
+      "confirmations": 844,
+      "report_sha256": "77ab624d4325b6b4f5947232d54f5db7af7266bd42c0980a45599bad4d08e072",
+      "outcomes": {
+        "pass": 100000
+      }
+    }
+  },
+  "standalone_mahjax": {
+    "normalization": {
+      "implied_sticks": 94,
+      "inferred_triple_ron": 34,
+      "affected_games": 127
+    },
+    "backend": "mahjax",
+    "job": "1060",
+    "n": 100000,
+    "cohort_sha256": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+    "passed": 100000,
+    "hands": 1073054,
+    "passed_game_hands": 1073054,
+    "prompts": 65867380,
+    "passes": 10499888,
+    "confirmations": 844,
+    "report_sha256": "566fa55c0201d3d611ccddd0865beff32a596f47c8640e9f777e8b38a532cbd3",
+    "outcomes": {
+      "pass": 100000
+    }
+  },
+  "final_cpu_without_normalization": {
+    "normalization": {},
+    "backend": "cpu",
+    "job": null,
+    "n": 100000,
+    "cohort_sha256": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+    "passed": 99873,
+    "hands": 1071978,
+    "passed_game_hands": 1071488,
+    "prompts": 65809226,
+    "passes": 10490981,
+    "confirmations": 810,
+    "report_sha256": "714fe268ca6d27c1e7e1ca228d38d5355c349490d13299f8181fc7cf1280c9f0",
+    "outcomes": {
+      "pass": 99873,
+      "payment": 94,
+      "turn": 33
+    }
+  }
+}

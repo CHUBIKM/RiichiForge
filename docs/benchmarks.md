@@ -1,10 +1,14 @@
-# RiichiForge vs MahJax
+# Original RiichiForge vs MahJax benchmark
+
+[Current v0.6.0 results](performance.md) · [Release report](figures/riichiforge-v0.6.0.pdf)
 
 [Overview](../README.md) · [中文](../README.zh-CN.md) · [Bilingual PDF](figures/riichiforge-benchmarks.pdf) · [Measurements](../bench/results/2026-12-12) · [Scripts](../bench/rules)
 
 **RiichiForge delivered 2.63× to 2.85× the end-to-end PPO throughput of MahJax across four batch sizes** on a single RTX PRO 6000 Blackwell. At 4,096 tables, four updates with a shared PyTorch learner took 25.03 s with MahJax and 9.12 s with RiichiForge. Rollout accounted for almost all of the difference.
 
 ![The same four PPO updates took 25.03 seconds for MahJax and 9.12 seconds for RiichiForge.](figures/mahjax-time.svg)
+
+The [additional workload study](workloads.md) adds native JAX and CPU hybrid baselines, high-win replays and a full-step latency breakdown. Its single-update protocol differs from this continuous training experiment.
 
 ## Check recorded results on any CPU
 

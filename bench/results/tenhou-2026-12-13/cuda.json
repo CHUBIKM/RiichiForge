@@ -1,0 +1,22 @@
+{
+  "normalization": {
+    "implied_sticks": 94,
+    "inferred_triple_ron": 34,
+    "affected_games": 127
+  },
+  "backend": "cuda",
+  "job": "1062",
+  "n": 100000,
+  "cohort_sha256": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+  "passed": 100000,
+  "hands": 1073054,
+  "passed_game_hands": 1073054,
+  "prompts": 65867380,
+  "passes": 10499888,
+  "confirmations": 844,
+  "report_sha256": "566fa55c0201d3d611ccddd0865beff32a596f47c8640e9f777e8b38a532cbd3",
+  "outcomes": {
+    "pass": 100000
+  },
+  "prompt_sha256": "5105df1f700cff60442010a8d958400b3e866bd18aec6b8e5257589378467494"
+}

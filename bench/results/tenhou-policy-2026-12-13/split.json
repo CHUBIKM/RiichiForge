@@ -1,0 +1,21 @@
+{
+  "seed": 72613,
+  "source": {
+    "decks": "e60f8d00010ec4dcf0662ea93eb4444d32f2d88c2760d09ac1db2a143d5216fa",
+    "actions": "0bddf46ad7eb5482d61900c54de0524a456233e8072aa61c67da89143aade716",
+    "index": "54059234dc4398943656a3363ad7296581f03b39a628adc819f1e4d79b9efcb7",
+    "expected": "553e04653d48011f05483230d040186c054a588862f8e12bc79a2e6e86950cee",
+    "cohort": "cb50ef7b6a0bee3a04d2755abc15a4e53be1e02dd6217eb1d894e16e74b509d8",
+    "prompts": "5105df1f700cff60442010a8d958400b3e866bd18aec6b8e5257589378467494"
+  },
+  "train_games": 80000,
+  "train_rows": 52712919,
+  "test_games": 20000,
+  "test_rows": 13154461,
+  "test_hands": 214252,
+  "test_wins": 179805,
+  "heldout_obs": "3a06ac560009a44f7f77723f326d5a3ed9654ccd9557e639af40b206b9b5d08c",
+  "train_obs": "1d673703d1eb92469fa39daf219c38687a8836baeb88888225ae431b622cdea8",
+  "test_actions": "f5475581bdfe384fed439f4ed70ff8cdc268814d13bbd45ead694374021cc6d3",
+  "test_start": 858802
+}
