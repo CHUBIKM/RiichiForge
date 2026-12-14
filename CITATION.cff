@@ -2,14 +2,14 @@ cff-version: 1.2.0
 message: "Please cite this version of RiichiForge if you use the engine or its benchmarks."
 type: software
 title: RiichiForge
-version: "0.6.1"
+version: "0.7.0"
 license: MIT
-date-released: "2026-12-14"
+date-released: "2026-12-15"
 authors:
   - name: CHUBIKM
     website: "https://github.com/CHUBIKM"
 repository-code: "https://github.com/CHUBIKM/RiichiForge"
-url: "https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.6.1"
+url: "https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.7.0"
 abstract: "A CPU and CUDA riichi mahjong environment with batched self-play, PPO learners and paired benchmark records."
 keywords:
   - riichi mahjong

@@ -4,14 +4,14 @@
 
 [English](README.md) · [向量环境 API v1](docs/vector-env.md) · [性能与复现](docs/performance.md) · [系统架构](docs/architecture.md) · [版本记录](CHANGELOG.md)
 
-[最新发布版 v0.6.1](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.6.1) · [MIT 许可证](LICENSE) · [第三方软件](THIRD_PARTY.md) · [天凤牌谱使用说明](docs/data-usage.md)
+[最新发布版 v0.7.0](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.7.0) · [MIT 许可证](LICENSE) · [第三方软件](THIRD_PARTY.md) · [天凤牌谱使用说明](docs/data-usage.md)
 
 ## 在 CPU 上完成第一场半庄
 
 需要 Python 3.10 及以上版本、C++20 编译器和 CMake 3.20 及以上版本。CPU 示例只依赖原生扩展和 NumPy。以下命令适用于 Unix Shell。
 
 ```bash
-git clone https://github.com/CHUBIKM/RiichiForge.git
+git clone --branch v0.7.0 https://github.com/CHUBIKM/RiichiForge.git
 cd RiichiForge
 python3 -m venv .venv
 source .venv/bin/activate
@@ -65,7 +65,7 @@ python -m mahjong.rl.train_device --resume artifacts/gpu-demo/latest.pt --update
 
 ## 单卡合成自博弈
 
-开发分支新增紧凑型 MLP 和 ResNet 的 [FP32 推理快照](bench/fast_infer/README.md)。固定批量时，先用 `policy.capture(batch_size)` 捕获计算图，每次更新权重后通过 `policy.refresh_(model)` 刷新。Transformer 沿用[短序列融合内核](docs/transformer-learner.md)。
+RiichiForge v0.7.0 新增紧凑型 MLP 和 ResNet 的 [FP32 推理快照](bench/fast_infer/README.md)。固定批量时，先用 `policy.capture(batch_size)` 捕获计算图，每次更新权重后通过 `policy.refresh_(model)` 刷新。Transformer 沿用[短序列融合内核](docs/transformer-learner.md)。
 
 [启发式教师](bench/open_bc/teacher.cpp)从零生成 **24,576 场半庄**。其中 20,480 场用于行为克隆，另 4,096 场整场留出用于推理。计时期间，网络自主决定出牌、副露和和牌。复现该负载无需人类牌谱或预训练权重。
 
@@ -86,6 +86,8 @@ python -m mahjong.rl.train_device --resume artifacts/gpu-demo/latest.pt --update
 8,192 桌 Transformer 有一桌动作与终局点数不同。512 桌 ResNet 优化前后的动作与得分一致，更新后参数的相对 L2 差为 0.436%。这些数据仅衡量所测配置下的吞吐，未验证牌力和长期训练等价性。
 
 [实验方法与限制](docs/fast-inference.md) · [逐轮计时](bench/results/fast-infer-2026-12-14) · [复现命令](bench/fast_infer/README.md) · [早期天凤实验](docs/figures/riichiforge-v0.6.0.pdf)
+
+[双语图表 PDF](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-chart.pdf) · [中文技术报告 PDF](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-report.zh-CN.pdf) · [性能数据 CSV](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-rates.csv)
 
 ## 规则验证与复算
 

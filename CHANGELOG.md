@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased
+## [0.7.0](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.7.0) · 2026-12-15
 
 - Add [packed MLP and ResNet inference](bench/fast_infer/README.md) with stable CUDA Graph buffers, in-place policy refresh and fused residual, ReLU and window writes.
 - Generate [synthetic demonstrations](bench/heuristic/README.md) from scratch and train [policies that choose when to call](bench/open_bc/README.md). Human game logs and pre-existing weights are optional for the project and unnecessary for these studies.
 - Compare three models at 512, 4,096 and 8,192 tables against MahJax with a native JAX/Optax learner. The [paired study](docs/fast-inference.md) includes per-trial data, kernel ablations and a numerical check of the 512-table ResNet update.
 - Verify the synthetic studies, packaged kernels and graph refresh records alongside the existing CPU and figure checks.
+
+[Compare v0.6.1 and v0.7.0](https://github.com/CHUBIKM/RiichiForge/compare/v0.6.1...v0.7.0)
 
 ## [0.6.1](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.6.1) · 2026-12-14
 

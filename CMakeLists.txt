@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(RiichiForge VERSION 0.6.1 LANGUAGES CXX)
+project(RiichiForge VERSION 0.7.0 LANGUAGES CXX)
 
 option(RIICHI_ENABLE_SANITIZERS "Instrument the engine and consumers with address and undefined behavior sanitizers" OFF)
 option(RIICHI_BUILD_PYTHON "Build optional pybind11 NumPy bindings" OFF)

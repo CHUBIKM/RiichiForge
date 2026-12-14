@@ -4,14 +4,14 @@
 
 [简体中文](README.zh-CN.md) · [Vector API v1](docs/vector-env.md) · [Performance](docs/performance.md) · [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md)
 
-[Latest release v0.6.1](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.6.1) · [MIT license](LICENSE) · [Third-party software](THIRD_PARTY.md) · [Tenhou data use](docs/data-usage.md)
+[Latest release v0.7.0](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.7.0) · [MIT license](LICENSE) · [Third-party software](THIRD_PARTY.md) · [Tenhou data use](docs/data-usage.md)
 
 ## Start on CPU
 
 Use Python 3.10+, a C++20 compiler and CMake 3.20+. The CPU example only needs the native extension and NumPy. The commands below use a Unix shell.
 
 ```bash
-git clone https://github.com/CHUBIKM/RiichiForge.git
+git clone --branch v0.7.0 https://github.com/CHUBIKM/RiichiForge.git
 cd RiichiForge
 python3 -m venv .venv
 source .venv/bin/activate
@@ -65,7 +65,7 @@ The example trains the residual policy and writes checkpoints and metrics. Load 
 
 ## Synthetic self-play on one GPU
 
-The development branch adds [packed FP32 inference](bench/fast_infer/README.md) for compact MLP and ResNet policies. Call `policy.capture(batch_size)` once and `policy.refresh_(model)` after each weight update. The Transformer uses the existing [short-sequence kernels](docs/transformer-learner.md).
+RiichiForge v0.7.0 adds [packed FP32 inference](bench/fast_infer/README.md) for compact MLP and ResNet policies. Call `policy.capture(batch_size)` once and `policy.refresh_(model)` after each weight update. The Transformer uses the existing [short-sequence kernels](docs/transformer-learner.md).
 
 A [rule-based teacher](bench/open_bc/teacher.cpp) played **24,576 synthetic hanchans**. We trained the policies on 20,480 games and reserved 4,096 for inference. During timed self-play the networks choose their own discards, calls and wins. Reproducing this workload requires no human game logs or pretrained weights.
 
@@ -86,6 +86,8 @@ Inference uses 256 batches of held-out observations. Learner timing uses the sam
 One Transformer table out of 8,192 differed in actions and final points. At 512 tables, ResNet produced identical actions and scores before and after packing, with a 0.436% relative L2 difference in updated weights. These timings cover the tested configurations. Playing strength and long-run training equivalence remain unmeasured.
 
 [Methods and limits](docs/performance.md) · [All timings](bench/results/fast-infer-2026-12-14) · [Reproduce](bench/fast_infer/README.md) · [Earlier Tenhou study](docs/figures/riichiforge-v0.6.0.pdf)
+
+[Bilingual chart (PDF)](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-chart.pdf) · [Chinese technical report (PDF)](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-report.zh-CN.pdf) · [Performance data (CSV)](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-rates.csv)
 
 ## Rule checks and reproduction
 
