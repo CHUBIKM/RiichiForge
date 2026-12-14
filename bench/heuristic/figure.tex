@@ -1,0 +1,68 @@
+% Log-axis ratios and the full observed range across five paired repeats.
+\documentclass[tikz,border=0pt]{standalone}
+\input{style.tex}
+\ifdefined\openbench
+  \def\figwidth{221}\def\rightedge{219}\def\midfig{110.5}
+  \def\axone{70}\def\axtwo{122}\def\axthree{174}
+  \def\figtitle{\bi{Self-play with learned calls}{自主副露与高和牌率自博弈吞吐量}}
+  \def\footnoteText{\bi{Wins count completed hands ending in ron or tsumo. Open counts player-hands with at least one chi, pon or open kan. Both rates use CUDA.}{和牌率按自摸或荣和结束的小局占比计算。副露率按至少吃、碰或大明杠一次的玩家小局占比计算。两列均采用 CUDA 对局。}}
+\else
+  \def\figwidth{205}\def\rightedge{203}\def\midfig{102.5}
+  \def\axone{54}\def\axtwo{106}\def\axthree{158}
+  \def\figtitle{\bi{Self-play after cloning a closed-hand policy}{门清启发式策略克隆后的自博弈吞吐量}}
+  \def\footnoteText{\bi{Wins count hands ending in ron or tsumo during online CUDA self-play. Inference uses held-out synthetic observations.}{和牌率按 CUDA 在线自博弈中以荣和或自摸结束的小局占比计算。纯网络前向使用合成留出集。}}
+\fi
+\ifdefined\fastbench
+  \def\figtitle{\bi{FP32 inference and self-play training}{FP32 推理与自主副露训练吞吐量}}
+  \def\footnoteText{\bi{Open circles mark earlier MLP and ResNet inference ratios. The Transformer is an unchanged control measured again.}{空心点标记优化前 MLP 和 ResNet 的推理倍率。Transformer 沿用原有模型作为复测对照。}}
+  \newcommand{\prior}[3]{%
+    \begin{scope}[shift={(\axone,#1)}]
+      \draw[cpu,line width=.4pt] (#2,0)--(#3,0);
+      \draw[draw=muted,fill=white,line width=.6pt] (#2,0) circle (.73);
+    \end{scope}}
+\fi
+\newcommand{\panel}[2]{%
+  \begin{scope}[shift={(#1,0)}]
+  \node[font=\typesize{10.8}] at (22,92) {#2};
+  \foreach \x/\lab in \ticks{
+    \draw[rulegray,dotted,line width=.42pt] (\x,22)--(\x,87);
+    \draw[ink,line width=.38pt] (\x,22)--++(0,-.85);
+    \node[anchor=north,font=\typesize{8.8}] at (\x,20) {\lab};}
+  \draw[muted,line width=.5pt] (\equalx,22)--(\equalx,87);
+  \draw[ink,line width=.38pt] (0,22)--(34,22);
+  \end{scope}}
+\newcommand{\datum}[6]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[forge,line width=.75pt] (#3,0)--(#4,0);
+    \foreach \x in {#3,#4}{\draw[forge,line width=.44pt] (\x,-.93)--(\x,.93);}
+    \fill[forge] (#5,0) circle (.82);
+    \node[anchor=east,font=\typesize{9.1}] at (45,0) {#6$\times$};
+  \end{scope}}
+\newcommand{\rowname}[3]{%
+  \node[anchor=east] at (33,#1) {#2};
+  \node[anchor=east] at (49,#1) {#3\%};}
+\newcommand{\plotresult}{%
+\begin{tikzpicture}[x=1mm,y=1mm,text=ink,font=\typesize{9.4},every node/.style={inner sep=0pt}]
+  \path[use as bounding box,fill=white] (0,0) rectangle (\figwidth,107);
+  \node[anchor=west,font=\typesize{11.2}] at (2,102) {\figtitle};
+  \node[anchor=east,font=\typesize{9.6}] at (\rightedge,102) {RiichiForge / MahJax 0.3.4 \quad RTX PRO 6000 Blackwell};
+  \draw[ink,line width=.55pt] (2,98)--(\rightedge,98);
+  \foreach \y in {66,43}{\draw[rulegray,line width=.32pt] (2,\y)--(\rightedge,\y);}
+  \node[anchor=west] at (2,92) {\bi{Model}{模型}};
+  \node[anchor=east] at (33,92) {\bi{Batch}{批量}};
+  \node[anchor=east] at (49,92) {\bi{Wins}{和牌率}};
+  \ifdefined\openbench\node[anchor=east] at (65,92) {\bi{Open}{副露率}};\fi
+  \node[anchor=west] at (2,76.5) {MLP};
+  \node[anchor=west] at (2,54.5) {ResNet};
+  \node[anchor=west] at (2,32.5) {Transformer};
+  \panel{\axone}{\bi{(a) Inference}{(a) 纯网络前向}}
+  \panel{\axtwo}{\bi{(b) PPO learner}{(b) 同轨迹 PPO 学习}}
+  \panel{\axthree}{\bi{(c) Rollout and update}{(c) 采集与更新}}
+  \input{series.tex}
+  \node[font=\typesize{9.4}] at (\midfig,11.6) {\bi{Throughput ratio relative to native JAX on a log scale. Points show paired medians and whiskers span five repeats.}{相对原生 JAX 的吞吐倍率，横轴为对数刻度。点为五次配对倍率的中位数，横线为实测范围。}};
+  \node[font=\typesize{9.2}] at (\midfig,5) {\footnoteText};
+\end{tikzpicture}}
+\begin{document}
+\zhfalse\plotresult
+\zhtrue\plotresult
+\end{document}

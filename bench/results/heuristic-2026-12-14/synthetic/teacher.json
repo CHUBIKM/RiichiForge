@@ -1,0 +1,84 @@
+{
+  "version": "0.3.4",
+  "jax": "0.7.2",
+  "job": "1277",
+  "backend": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "teacher": "mahjax.rule_based_player",
+  "teacher_sha256": "be7e59aa2ddba2253c3624988eede6ccc390c88fe46aed73ae6f2da6494308ea",
+  "batch": 4096,
+  "rules": "red_4p/half/auto",
+  "shards": [
+    {
+      "split": "train",
+      "seed": 458110,
+      "hands": 41099,
+      "wins": 32409,
+      "games": 4096,
+      "prompts": 2679146,
+      "choices": 2466297,
+      "obs_sha": "6ce46c22279c7ce6da8250c6b4b3289fc814129838ccbcfd18d956c7c90258e6",
+      "labels_sha": "a3e51354f58104b782ab07f996e1f5d4b9b5652f9106dda3864ba311c90495db",
+      "elapsed_s": 51.25421676202677
+    },
+    {
+      "split": "train",
+      "seed": 458111,
+      "hands": 41100,
+      "wins": 32543,
+      "games": 4096,
+      "prompts": 2675943,
+      "choices": 2465777,
+      "obs_sha": "817be114d30ea9b1fcb3f7e1980de04981ea2b2195ef80bc9ecd22f2f2f51ffa",
+      "labels_sha": "bb63e69bff8c5e18d6229e53d6dd672b97ec4c21356ca07a45a2b22db7784341",
+      "elapsed_s": 14.16610253113322
+    },
+    {
+      "split": "train",
+      "seed": 458112,
+      "hands": 41032,
+      "wins": 32482,
+      "games": 4096,
+      "prompts": 2675200,
+      "choices": 2464669,
+      "obs_sha": "437b6361fae869ff6da2c3e2a479d8a835ca280dbdb770f5a0554db8665d6ac0",
+      "labels_sha": "f37f9e864e4f2c9fd1a8e51d58093e9d9be834922776ba6344ae91c7e58cbe14",
+      "elapsed_s": 13.469773925840855
+    },
+    {
+      "split": "train",
+      "seed": 458113,
+      "hands": 41225,
+      "wins": 32689,
+      "games": 4096,
+      "prompts": 2684486,
+      "choices": 2471245,
+      "obs_sha": "e29864e8b0470bfee0c8c26047e3099c8d0bfcb0ab6c2ce2e83791335e817f8b",
+      "labels_sha": "aafc5e8e73aca58ad1dee3f1092674adb6d00b34f3bda4058ffaff52c9c99407",
+      "elapsed_s": 13.155950790969655
+    },
+    {
+      "split": "train",
+      "seed": 458114,
+      "hands": 40907,
+      "wins": 32287,
+      "games": 4096,
+      "prompts": 2667159,
+      "choices": 2455377,
+      "obs_sha": "c393443d4aad3b77a74fa8aa1f59f0dcc001baa4844b86a77c831d45bd9b2782",
+      "labels_sha": "6a81c6328b0cd23820b5f86ea0f780b67746ed59430dd7d72e360176861326d6",
+      "elapsed_s": 13.522470170864835
+    },
+    {
+      "split": "eval",
+      "seed": 458115,
+      "hands": 41073,
+      "wins": 32478,
+      "games": 4096,
+      "prompts": 2677931,
+      "choices": 2466680,
+      "obs_sha": "5d2df51e75fd7c22bf4f179e1c84546704e3d74d61a4728e40e0434268e8f6c7",
+      "labels_sha": "4a30f4715d5cea0c6c9648f9229aa4ee89165aaad877b63dce0083bc0a49ce57",
+      "elapsed_s": 13.132592578884214
+    }
+  ]
+}

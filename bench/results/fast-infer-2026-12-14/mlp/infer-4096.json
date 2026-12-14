@@ -1,0 +1,47 @@
+{
+  "batch": 4096,
+  "scale": 1.0,
+  "job": "1326",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "mahjax": "0.3.4",
+  "jax": "0.7.2",
+  "kind": "mlp",
+  "initial": "e4b58e2c091b37c5053ab7e35c0cb0d97c69c49460409fb419dbf42c058e3357",
+  "params": 120408,
+  "source": "39519687bb5ebacd43e78ab25c8902490502c18ef3d21c863cbe9d0593d80ac1",
+  "optax": "0.2.6",
+  "bc": "a4e34fc1c0697ed3a33f640ff3d38ffa7d9c66ce69a966a39194c4e977dafa13",
+  "inference_impl": "PackedPolicy",
+  "input_sha256": "09ff9824fbb1c48ec2c6ebeb70e1d0c73c939f0ee7dd61c1dab48c2b6dd53ddd",
+  "calls": 256,
+  "trials": [
+    {
+      "cuda": 0.013866950059309602,
+      "jax": 0.07509713200852275
+    },
+    {
+      "jax": 0.02001220895908773,
+      "cuda": 0.013581133913248777
+    },
+    {
+      "cuda": 0.013467205921187997,
+      "jax": 0.017388708190992475
+    },
+    {
+      "jax": 0.01724986103363335,
+      "cuda": 0.013446704018861055
+    },
+    {
+      "cuda": 0.013427824946120381,
+      "jax": 0.017320910934358835
+    },
+    {
+      "jax": 0.017259865999221802,
+      "cuda": 0.013517334125936031
+    }
+  ],
+  "max_error": 3.814697265625e-06,
+  "mean_error": 8.26813389889075e-14
+}

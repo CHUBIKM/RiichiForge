@@ -1,0 +1,4 @@
+# Keep the machine-produced evidence available alongside the code that checks it.
+bench/results/**/*.json linguist-generated=true
+docs/figures/*.svg linguist-generated=true
+docs/figures/release-hashes.json linguist-generated=true

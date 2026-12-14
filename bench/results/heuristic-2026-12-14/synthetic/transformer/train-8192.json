@@ -1,0 +1,249 @@
+{
+  "batch": 8192,
+  "scale": 4.0,
+  "job": "1282",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128",
+  "cuda": {
+    "steps": 5546491,
+    "hands": 81540,
+    "wins": 59927,
+    "trace": "8553ae8ec7a86ed6fe0f27df5641acd2090e9ac7f2630379a9affe6de74c20a1",
+    "pay": "1d8e16c715928dd837070492ed77fe76df77ec28841c5eb140b0fa583f625a64"
+  },
+  "mahjax": "0.3.4",
+  "jax": {
+    "steps": 5546612,
+    "hands": 81541,
+    "wins": 59927,
+    "trace": "8f22965e7cb80fab79b34bc470e7aa3d9898de1fa16ad907e53231c0f6263ffc",
+    "pay": "96d5f21ffe56ccbc627fe94f20122a56451bfeeb206fd82b1d1606b3f84bce31"
+  },
+  "kind": "transformer",
+  "initial": "0dbfc77118d7ab738c5dd4b34bb7d75b6593b6b7ca45dd3db5677edfc6035e41",
+  "params": 209688,
+  "source": "4df2fba15753360e74bd94fd458eacb633516e280e855d570624fb6d23f081f7",
+  "optax": "0.2.6",
+  "bc": "551064c56bc9d8835489f035908dd4025db6b3ffb9c926c81073bc9bca9e6c00",
+  "autograd": [
+    {
+      "n": 17,
+      "loss_error": 0.0,
+      "relative_grad": 5.350622132027638e-07,
+      "max_weight_error": 7.185712456703186e-05
+    },
+    {
+      "n": 8192,
+      "loss_error": 0.0,
+      "relative_grad": 5.870764994142519e-07,
+      "max_weight_error": 3.0800700187683105e-05
+    }
+  ],
+  "versions": {
+    "cuda": "12.8",
+    "jax": "0.7.2"
+  },
+  "seed": 79231,
+  "repeat": 5,
+  "ticks": 1760,
+  "permutation": "546fdacfb1d9136fa4bb9fb296cb351ac8680f7706ed8c44531c53315125eefb",
+  "matching_games": 8190,
+  "matching_pay": 8191,
+  "trials": [
+    {
+      "cuda": {
+        "collect_s": 3.250768427969888,
+        "learn_s": 4.550551895983517,
+        "logp_error": 1.1205673217773438e-05,
+        "steps": 5546491,
+        "optimizer_steps": 1356,
+        "post": "83c085a502994e1f24e69b9a0c104a4889eae9fe9add37afa75e7e16c22dca41",
+        "loss": "237db7f74016a0353a3d41544cf5ba511749142eac507c17450e3e11d72c4626",
+        "repeat_max": 0.0
+      },
+      "shared": {
+        "jax_s": 14.399437272921205,
+        "logp_error": 4.029273986816406e-05,
+        "first_loss_error": 1.862645149230957e-08,
+        "max_loss_error": 1.4357774257659912,
+        "weight_rmse": 0.007635139860212803,
+        "max_weight_error": 0.10055539011955261,
+        "post": "1c27997e6890f333ac82730ebc3e73fdfd6dc65b921f2bfd127007e5131a0f75",
+        "repeat_max": 0.0
+      },
+      "jax": {
+        "collect_s": 10.496588814072311,
+        "learn_s": 13.871904107974842,
+        "logp_error": 0.0,
+        "steps": 5546612,
+        "optimizer_steps": 1356,
+        "post": "5b46ffe4d62469ca35c8cce48fc0c355d75556a5dc9ead6647c159a70decbfc7",
+        "loss": "3a8cf9d8aa79a58369e8a1dfc337cf8f1e92a8a0c3005ea3172f576f03c0fb72",
+        "repeat_max": 0.0
+      }
+    },
+    {
+      "jax": {
+        "collect_s": 10.409891649149358,
+        "learn_s": 7.420828359900042,
+        "logp_error": 0.0,
+        "steps": 5546612,
+        "optimizer_steps": 1356,
+        "post": "5b46ffe4d62469ca35c8cce48fc0c355d75556a5dc9ead6647c159a70decbfc7",
+        "loss": "3a8cf9d8aa79a58369e8a1dfc337cf8f1e92a8a0c3005ea3172f576f03c0fb72",
+        "repeat_max": 0.0
+      },
+      "cuda": {
+        "collect_s": 3.201909539056942,
+        "learn_s": 4.448461818974465,
+        "logp_error": 1.1205673217773438e-05,
+        "steps": 5546491,
+        "optimizer_steps": 1356,
+        "post": "83c085a502994e1f24e69b9a0c104a4889eae9fe9add37afa75e7e16c22dca41",
+        "loss": "237db7f74016a0353a3d41544cf5ba511749142eac507c17450e3e11d72c4626",
+        "repeat_max": 0.0
+      },
+      "shared": {
+        "jax_s": 7.4678606800735,
+        "logp_error": 4.029273986816406e-05,
+        "first_loss_error": 1.862645149230957e-08,
+        "max_loss_error": 1.4357774257659912,
+        "weight_rmse": 0.007635139860212803,
+        "max_weight_error": 0.10055539011955261,
+        "post": "1c27997e6890f333ac82730ebc3e73fdfd6dc65b921f2bfd127007e5131a0f75",
+        "repeat_max": 0.0
+      }
+    },
+    {
+      "cuda": {
+        "collect_s": 3.0958706501405686,
+        "learn_s": 4.446527434978634,
+        "logp_error": 1.1205673217773438e-05,
+        "steps": 5546491,
+        "optimizer_steps": 1356,
+        "post": "83c085a502994e1f24e69b9a0c104a4889eae9fe9add37afa75e7e16c22dca41",
+        "loss": "237db7f74016a0353a3d41544cf5ba511749142eac507c17450e3e11d72c4626",
+        "repeat_max": 0.0
+      },
+      "shared": {
+        "jax_s": 7.460704958997667,
+        "logp_error": 4.029273986816406e-05,
+        "first_loss_error": 1.862645149230957e-08,
+        "max_loss_error": 1.4357774257659912,
+        "weight_rmse": 0.007635139860212803,
+        "max_weight_error": 0.10055539011955261,
+        "post": "1c27997e6890f333ac82730ebc3e73fdfd6dc65b921f2bfd127007e5131a0f75",
+        "repeat_max": 0.0
+      },
+      "jax": {
+        "collect_s": 10.200552243040875,
+        "learn_s": 7.426889069844037,
+        "logp_error": 0.0,
+        "steps": 5546612,
+        "optimizer_steps": 1356,
+        "post": "5b46ffe4d62469ca35c8cce48fc0c355d75556a5dc9ead6647c159a70decbfc7",
+        "loss": "3a8cf9d8aa79a58369e8a1dfc337cf8f1e92a8a0c3005ea3172f576f03c0fb72",
+        "repeat_max": 0.0
+      }
+    },
+    {
+      "jax": {
+        "collect_s": 10.197715105954558,
+        "learn_s": 7.4195135871414095,
+        "logp_error": 0.0,
+        "steps": 5546612,
+        "optimizer_steps": 1356,
+        "post": "5b46ffe4d62469ca35c8cce48fc0c355d75556a5dc9ead6647c159a70decbfc7",
+        "loss": "3a8cf9d8aa79a58369e8a1dfc337cf8f1e92a8a0c3005ea3172f576f03c0fb72",
+        "repeat_max": 0.0
+      },
+      "cuda": {
+        "collect_s": 3.098633327987045,
+        "learn_s": 4.44947171700187,
+        "logp_error": 1.1205673217773438e-05,
+        "steps": 5546491,
+        "optimizer_steps": 1356,
+        "post": "83c085a502994e1f24e69b9a0c104a4889eae9fe9add37afa75e7e16c22dca41",
+        "loss": "237db7f74016a0353a3d41544cf5ba511749142eac507c17450e3e11d72c4626",
+        "repeat_max": 0.0
+      },
+      "shared": {
+        "jax_s": 7.4582391229923815,
+        "logp_error": 4.029273986816406e-05,
+        "first_loss_error": 1.862645149230957e-08,
+        "max_loss_error": 1.4357774257659912,
+        "weight_rmse": 0.007635139860212803,
+        "max_weight_error": 0.10055539011955261,
+        "post": "1c27997e6890f333ac82730ebc3e73fdfd6dc65b921f2bfd127007e5131a0f75",
+        "repeat_max": 0.0
+      }
+    },
+    {
+      "cuda": {
+        "collect_s": 3.0954570858739316,
+        "learn_s": 4.447673020185903,
+        "logp_error": 1.1205673217773438e-05,
+        "steps": 5546491,
+        "optimizer_steps": 1356,
+        "post": "83c085a502994e1f24e69b9a0c104a4889eae9fe9add37afa75e7e16c22dca41",
+        "loss": "237db7f74016a0353a3d41544cf5ba511749142eac507c17450e3e11d72c4626",
+        "repeat_max": 0.0
+      },
+      "shared": {
+        "jax_s": 7.463622651994228,
+        "logp_error": 4.029273986816406e-05,
+        "first_loss_error": 1.862645149230957e-08,
+        "max_loss_error": 1.4357774257659912,
+        "weight_rmse": 0.007635139860212803,
+        "max_weight_error": 0.10055539011955261,
+        "post": "1c27997e6890f333ac82730ebc3e73fdfd6dc65b921f2bfd127007e5131a0f75",
+        "repeat_max": 0.0
+      },
+      "jax": {
+        "collect_s": 10.202723152935505,
+        "learn_s": 7.429516859119758,
+        "logp_error": 0.0,
+        "steps": 5546612,
+        "optimizer_steps": 1356,
+        "post": "5b46ffe4d62469ca35c8cce48fc0c355d75556a5dc9ead6647c159a70decbfc7",
+        "loss": "3a8cf9d8aa79a58369e8a1dfc337cf8f1e92a8a0c3005ea3172f576f03c0fb72",
+        "repeat_max": 0.0
+      }
+    },
+    {
+      "jax": {
+        "collect_s": 10.201318070059642,
+        "learn_s": 7.421451331116259,
+        "logp_error": 0.0,
+        "steps": 5546612,
+        "optimizer_steps": 1356,
+        "post": "5b46ffe4d62469ca35c8cce48fc0c355d75556a5dc9ead6647c159a70decbfc7",
+        "loss": "3a8cf9d8aa79a58369e8a1dfc337cf8f1e92a8a0c3005ea3172f576f03c0fb72",
+        "repeat_max": 0.0
+      },
+      "cuda": {
+        "collect_s": 3.147062244825065,
+        "learn_s": 4.448230830021203,
+        "logp_error": 1.1205673217773438e-05,
+        "steps": 5546491,
+        "optimizer_steps": 1356,
+        "post": "83c085a502994e1f24e69b9a0c104a4889eae9fe9add37afa75e7e16c22dca41",
+        "loss": "237db7f74016a0353a3d41544cf5ba511749142eac507c17450e3e11d72c4626",
+        "repeat_max": 0.0
+      },
+      "shared": {
+        "jax_s": 7.468994976952672,
+        "logp_error": 4.029273986816406e-05,
+        "first_loss_error": 1.862645149230957e-08,
+        "max_loss_error": 1.4357774257659912,
+        "weight_rmse": 0.007635139860212803,
+        "max_weight_error": 0.10055539011955261,
+        "post": "1c27997e6890f333ac82730ebc3e73fdfd6dc65b921f2bfd127007e5131a0f75",
+        "repeat_max": 0.0
+      }
+    }
+  ],
+  "split_norm": true,
+  "specialized_learning": true,
+  "fused_transformer": true
+}

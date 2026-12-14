@@ -63,6 +63,7 @@ def read_files(root):
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"missing file or symlink in {name}")
         if rel.suffix not in SUFFIXES and name not in {
+            ".gitattributes",
             ".gitignore",
             "LICENSE",
             "NOTICE",

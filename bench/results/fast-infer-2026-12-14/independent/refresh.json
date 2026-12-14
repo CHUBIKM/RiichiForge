@@ -1,0 +1,74 @@
+{
+  "mlp": {
+    "batch": 512,
+    "scale": 1.0,
+    "job": "1341",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "mahjax": "0.3.4",
+    "jax": "0.7.2",
+    "kind": "mlp",
+    "initial": "e4b58e2c091b37c5053ab7e35c0cb0d97c69c49460409fb419dbf42c058e3357",
+    "params": 120408,
+    "source": "39519687bb5ebacd43e78ab25c8902490502c18ef3d21c863cbe9d0593d80ac1",
+    "optax": "0.2.6",
+    "bc": "a4e34fc1c0697ed3a33f640ff3d38ffa7d9c66ce69a966a39194c4e977dafa13",
+    "updates": [
+      {
+        "step": 1,
+        "post": "d11cc19969c3a99b68f743cf2af3766e868f15ed8400a6873fcd9993721d2daf",
+        "error": 1.1444091796875e-05,
+        "refresh_s": 0.0003327918238937855
+      },
+      {
+        "step": 2,
+        "post": "7caa39febd06a78d1da5fbb2aa65c37393015c6b2a9f714833a79673e3a9e7fb",
+        "error": 1.1444091796875e-05,
+        "refresh_s": 0.0001989321317523718
+      },
+      {
+        "step": 3,
+        "post": "3959411d1e082b13e1474b8af7c339a440dd45b0dcedf5b97d786cb30dfa8095",
+        "error": 1.1444091796875e-05,
+        "refresh_s": 0.0001390890683978796
+      }
+    ]
+  },
+  "resnet": {
+    "batch": 512,
+    "scale": 1.0,
+    "job": "1341",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "mahjax": "0.3.4",
+    "jax": "0.7.2",
+    "kind": "resnet",
+    "initial": "580c1e73ec8e87735a3b587a97a4d69fd3b55854a605ac14f6d387e29510d41b",
+    "params": 207960,
+    "source": "39519687bb5ebacd43e78ab25c8902490502c18ef3d21c863cbe9d0593d80ac1",
+    "optax": "0.2.6",
+    "bc": "580c1e73ec8e87735a3b587a97a4d69fd3b55854a605ac14f6d387e29510d41b",
+    "updates": [
+      {
+        "step": 1,
+        "post": "b264240274f4509ec5abcd34ddc3c52a11fc884176c578325703672e1e1c1f3a",
+        "error": 1.0967254638671875e-05,
+        "refresh_s": 0.00044363480992615223
+      },
+      {
+        "step": 2,
+        "post": "3207167db4cad88e0965dd01ec2482b2b0e0f42162163b70085c81e53c02df8d",
+        "error": 1.33514404296875e-05,
+        "refresh_s": 0.00034412997774779797
+      },
+      {
+        "step": 3,
+        "post": "d47d6695c1c7bc1cee65bd2f0fe7cf4ebf1057793c8a7bf40745aa948b86619a",
+        "error": 7.152557373046875e-06,
+        "refresh_s": 0.0003062710165977478
+      }
+    ]
+  }
+}

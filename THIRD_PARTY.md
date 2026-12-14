@@ -24,6 +24,8 @@ When redistributing a wheel or container, check the actual libraries and headers
 
 ## Tenhou
 
+The [synthetic self-play experiments](bench/open_bc/README.md) use simulated deals and newly fitted policies. Their [earlier control](bench/heuristic/README.md) calls the separately installed MahJax rule-based player.
+
 The [data use statement](docs/data-usage.md) covers the source, replay cohort, behavioral cloning, held-out inference and online self-play. The project license grants no rights to Tenhou game records or third-party models.
 
 ## 中文说明

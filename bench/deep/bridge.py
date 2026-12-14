@@ -10,6 +10,7 @@ from online import array
 from train_pair import settings
 from policy import weights
 from clone import load
+from mahjong.rl.models.fast_inference import PolicyGraph as Captured  # noqa: F401
 from mahjong.rl.models.paired import WIDTH, HEADS, TOKENS, LAYERS
 
 
@@ -79,28 +80,3 @@ def setup(folder, kind, n):
     assert weights(net) == pilot["initial"]
     info.update(kind=kind, scale=scale, initial=weights(net), params=meta["params"])
     return info, net, parameters(net), implementation(kind)
-
-
-class Captured:
-    """Capture a policy call on static input. Copy the result for independent outputs."""
-
-    @torch.no_grad()
-    def __init__(self, net, n):
-        self.net = net
-        self.x = torch.zeros((n, 124), device="cuda")
-        self.graph = torch.cuda.CUDAGraph()
-        parent = torch.cuda.current_stream()
-        side = torch.cuda.Stream()
-        side.wait_stream(parent)
-        with torch.cuda.stream(side):
-            for _ in range(3):
-                net(self.x)
-            with torch.cuda.graph(self.graph, stream=side):
-                self.y = net(self.x)
-        parent.wait_stream(side)
-
-    @torch.no_grad()
-    def __call__(self, h):
-        self.x.copy_(h)
-        self.graph.replay()
-        return self.y.clone()

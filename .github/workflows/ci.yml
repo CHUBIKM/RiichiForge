@@ -53,4 +53,7 @@ jobs:
           python bench/learner/audit.py
           python bench/deep/audit.py
           python bench/transformer/audit_tx.py
+          python bench/heuristic/audit.py
+          python bench/open_bc/audit_open.py
+          python bench/fast_infer/audit_fast.py
           python bench/figures/build.py --check

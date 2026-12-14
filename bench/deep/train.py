@@ -81,9 +81,16 @@ def check_grad(learner, original, buf):
     return results
 
 
-def run(args, *, fused_transformer=False, output=None):
+def run(
+    args,
+    *,
+    fused_transformer=False,
+    output=None,
+    policy_setup=setup,
+    inference_factory=None,
+):
     n, kind = args.n, args.kind
-    info, model, params, forward = setup(args.dest, kind, n)
+    info, model, params, forward = policy_setup(args.dest, kind, n)
     seed = args.seed
     cg, jg = CudaGames(n), JaxGames()
     x = jg.start(seed, n)
@@ -105,7 +112,7 @@ def run(args, *, fused_transformer=False, output=None):
     actor = deepcopy(model)
     if fused_transformer:
         actor.fuse_transformer()
-    else:
+    elif kind != "mlp":
         actor.specialize(args.special, split_norm=args.norm)
     learner = GraphPPO(actor, count)
     info["autograd"] = check_grad(learner, model, pilot)
@@ -113,12 +120,18 @@ def run(args, *, fused_transformer=False, output=None):
     torch_pay = array(pilot_pay)
     del pilot, pilot_pay, pilot_model
     # Fused collection must reproduce the original actor's pilot trace below.
-    policy = Captured(actor if fused_transformer else model, n)
+    # The paired protocol always resets to model before the timed collection.
+    # Never reuse a frozen snapshot across real policy updates.
+    rollout_model = actor if fused_transformer else model
+    if inference_factory is not None:
+        rollout_model = inference_factory(rollout_model)
+        info["inference_impl"] = type(rollout_model).__name__
+    policy = Captured(rollout_model, n)
     noise = noise[:ticks].clone()
     torch.cuda.empty_cache()
     gumbel = jax.dlpack.from_dlpack(noise)
     collect = scan_rollout(jg, forward, report_hands=True)
-    init, update = jax_learner(forward, chunk_verify=True)
+    init, update = jax_learner(forward, chunk_verify=kind != "mlp")
     opt_state = init(params)
 
     def permutations(size):

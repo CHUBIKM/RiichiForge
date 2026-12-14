@@ -34,6 +34,9 @@ SCRIPTS = (
     "learner/plot.py",
     "deep/plot.py",
     "transformer/plot_tx.py",
+    "heuristic/plot.py",
+    "open_bc/plot_open.py",
+    "fast_infer/plot_fast.py",
 )
 
 
@@ -117,10 +120,24 @@ def manifest(generated):
         ROOT / x for x in (ROOT / "release/public-files.txt").read_text().splitlines()
     ]
     sources = [
-        p for p in paths if BENCH in p.parents and p.suffix in (".tex", ".json", ".py")
+        p
+        for p in paths
+        if BENCH in p.parents
+        and (
+            p.suffix in (".tex", ".json", ".py")
+            or (
+                p.parent
+                in (BENCH / "heuristic", BENCH / "open_bc", BENCH / "fast_infer")
+                and p.suffix in (".cpp", ".sh")
+            )
+        )
     ]
+    sources.extend(
+        ROOT / "python/mahjong/rl/models" / name
+        for name in ("fast_inference.py", "short_ops.cu", "short_ops.py")
+    )
     files = [p for p in paths if OUT in p.parents and p.suffix in (".svg", ".pdf")]
-    assert REPORT in files and len(files) == 26
+    assert REPORT in files and len(files) == 32
     return {
         "sources": hashes(sources),
         "outputs": hashes(files),
@@ -140,7 +157,7 @@ def main():
             raise SystemExit(
                 "Performance data, sources or figures changed. Run python3 bench/figures/build.py"
             )
-        print("Verified benchmark inputs, 24 SVGs and both bilingual reports.")
+        print("Verified benchmark inputs, 30 SVGs and both bilingual reports.")
         return
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)

@@ -1,0 +1,89 @@
+% Two-page experiment brief. The audited values are supplied by report.py.
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=18mm,top=21mm,bottom=20mm,headheight=14pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{graphicx,booktabs,fancyhdr}
+\input{style.tex}
+\special{pdf:docinfo << /Title (RiichiForge - Self-play with learned calls) /Author (CHUBIKM) >>}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\typesize{9}\textbf{RiichiForge}\quad 自博弈系统性能实验}
+\fancyhead[R]{\typesize{9}RTX PRO 6000 Blackwell\qquad 2026-12-14}
+\fancyfoot[L]{\typesize{8.8}\color{muted}MahJax 0.3.4\qquad JAX 0.7.2\qquad Optax 0.2.6\qquad PyTorch 2.8.0+cu128}
+\fancyfoot[R]{\typesize{9}\thepage\,/\,2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\heading}[1]{{\typesize{17}\bfseries #1\par}\vspace{3mm}}
+\newcommand{\subhead}[1]{{\typesize{11.5}\bfseries #1\par}\vspace{1.8mm}}
+\newcommand{\bodytext}[1]{{\fontsize{10.5}{15}\selectfont #1\par}}
+\newcommand{\note}[1]{{\color{muted}\fontsize{9.3}{13}\selectfont #1\par}}
+\newcommand{\tabstyle}{\typesize{9.8}\setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{1.22}}
+\begin{document}
+\heading{高和牌率自主副露负载下的推理与 PPO 训练}
+\bodytext{在 8,192 桌四人赤牌半庄上，RiichiForge 的同轨迹 PPO 学习和端到端训练在三种网络中均快于原生 JAX 对照。纯前向存在架构差异，Transformer 领先，MLP 和 ResNet 仍由 JAX 领先。}
+\vfill
+\includegraphics[width=\linewidth,page=2]{open-ppo.pdf}\par
+\vfill
+\subhead{表 1\quad 三阶段吞吐量，百万次决策每秒}
+{\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{纯前向} & \multicolumn{2}{c}{同轨迹 PPO 学习} & \multicolumn{2}{c}{端到端训练}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+模型 & 桌数 & CUDA & JAX & CUDA & JAX & CUDA & JAX \\
+\midrule
+\ratesRows
+\bottomrule
+\end{tabular*}\par}
+\vspace{1.5mm}
+\note{每列为五次测量的中位数，图中倍率为五次配对比值的中位数。每组在同一张 GPU 上预热一次，再交替运行两个后端。分子包括强制提示，剔除终止填充，两个 PPO 训练轮次仅计一次有效决策。}
+\vfill
+\subhead{计时口径}
+\bodytext{纯前向在同一批留出观测上连续调用 256 次后同步，保留 87 个动作分数及价值。学习器共用一份显存轨迹，包含压紧、分座位 GAE、旧策略概率复核、梯度裁剪及两轮 Adam 更新，小批量为 8,192。端到端分别在两个引擎上采集并学习，初始权重、牌山及采样噪声相同。}
+\vspace{1.4mm}
+\note{每次测量重置策略和优化器。排除行为克隆、编译、图捕获、预置随机量及事后校验。区间反映同一工作量的计时波动，无法据此推断连续训练的收敛速度。}
+\newpage
+\heading{从合成示范到学生网络自主鸣牌}
+\bodytext{教师只看本家手牌、已有面子、风位和合法响应。比较吃碰后的向听数与进张，考虑役牌、断幺和食替限制，大明杠不得恶化向听数。生成 24,576 场完整半庄，前 20,480 场训练，最后 4,096 场留出。整个流程未使用天凤牌谱、真人示范或历史模型权重。}
+\vfill
+\subhead{表 2\quad 8,192 桌实际副露统计}
+{\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+模型 & 小局 & 吃 & 碰 & 大明杠 & 副露率 & 至少一人副露 & 机会采用率 \\
+\midrule
+\callsRows
+\bottomrule
+\end{tabular*}\par}
+\vspace{2mm}
+\note{玩家每小局至少一次吃、碰或大明杠就记为副露，分母为小局数的四倍。至少一人副露按整桌小局计算。机会采用率是鸣牌动作占可鸣牌提示的比例，同一提示有多种合法动作也只计一次。}
+\vfill
+\subhead{表 3\quad 学生对鸣牌机会的区分能力}
+\bodytext{留出集有 \offerCount{} 次鸣牌机会。分组计算学生分配给鸣牌动作的平均概率。Brier 分数衡量概率与教师实际二元选择的均方误差，越小越好。恒定预测留出集鸣牌比例时得分为 \baseBrier{}。}
+\vspace{2mm}
+{\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+模型 & 教师鸣牌时 & 教师过牌时 & Brier 分数 & 额外对局和牌率 & 五组范围 \\
+\midrule
+\policyRows
+\bottomrule
+\end{tabular*}\par}
+\vspace{2mm}
+\note{各模型以同一组新种子复测五批，每批 2,048 桌。学生只接收 37 维手牌和 87 位合法掩码，未显式编码响应牌与风位。副露和和牌均由网络采样决定。该负载没有以人类牌谱校准，无法据此认定其分布与真人一致。}
+\vfill
+\subhead{表 4\quad 8,192 桌配对校验}
+{\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+模型 & CUDA 决策 & JAX 决策 & 轨迹相同 & 终局同分 & 首批损失误差 & 参数 RMSE \\
+\midrule
+\pairRows
+\bottomrule
+\end{tabular*}\par}
+\vspace{2mm}
+\note{轨迹相同与终局同分均按完整半庄计。首批损失误差和更新后参数均方根误差来自同轨迹学习。端到端保留独立采样的全部分歧，各端用自身有效决策数除以采集与学习总时间。}
+\vfill
+\subhead{复现范围}
+\bodytext{使用同一份合成数据分别训练三种网络，采样前在独立 512 桌上选定策略尺度。三者均选中原始尺度 1.0。每轮完整轨迹和终局点数均重新核对摘要。MahJax 环境配合本项目的原生 JAX/Optax 学习器，所有比较均在单卡上执行。}
+\vspace{2mm}
+\note{复算脚本\quad \texttt{bench/open\_bc/audit\_open.py}\qquad 原始计时\quad \texttt{bench/results/open-bc-2026-12-14/}}
+\end{document}

@@ -1,0 +1,40 @@
+{
+  "batch": 512,
+  "scale": 1.0,
+  "job": "1338",
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "mahjax": "0.3.4",
+  "jax": "0.7.2",
+  "kind": "resnet",
+  "initial": "580c1e73ec8e87735a3b587a97a4d69fd3b55854a605ac14f6d387e29510d41b",
+  "params": 207960,
+  "source": "39519687bb5ebacd43e78ab25c8902490502c18ef3d21c863cbe9d0593d80ac1",
+  "optax": "0.2.6",
+  "bc": "580c1e73ec8e87735a3b587a97a4d69fd3b55854a605ac14f6d387e29510d41b",
+  "seed": 79231,
+  "steps": 349502,
+  "trace": "baec263ebc4a8ffb9b67207e05d27d3a11cf0e6c48f3a79cab1f58a35c75be91",
+  "pay": "243b1fd0b3bc2d89c85ce629630f6d3739effcacf78d6fc9605c03fd13fa3759",
+  "permutation": "4e4c3587edb937601f86cd607caa88f02cdcae564d412e87bac9939a9216078f",
+  "original": {
+    "drift": 6.198883056640625e-06,
+    "loss": "07a30105e298911b22ab2463884040364d308850a20c9129b2d1a10280bd9982",
+    "post": "5217b924b1f559bb98669f0ae6f050b13851ad65381987b1da080757970a1f15"
+  },
+  "packed": {
+    "drift": 1.5735626220703125e-05,
+    "loss": "bfbc5a90e055c31cde84831ebfbc95553f6277cbf0b0539d7800f27f47ff16e7",
+    "post": "d6ee338c3ef69eab0517633caf40b5ad3ff47740139adf843fe3b0c826aa3728"
+  },
+  "difference": {
+    "logp_max": 1.5497207641601562e-05,
+    "value_max": 0.0,
+    "loss0": 7.450580596923828e-09,
+    "loss_max": 0.002191252075135708,
+    "parameter_rmse": 0.0005778903141617775,
+    "parameter_max": 0.007343612611293793,
+    "relative_l2": 0.004364544991403818
+  }
+}

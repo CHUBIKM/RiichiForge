@@ -4,14 +4,14 @@
 
 [English](README.md) · [向量环境 API v1](docs/vector-env.md) · [性能与复现](docs/performance.md) · [系统架构](docs/architecture.md) · [版本记录](CHANGELOG.md)
 
-**v0.6.1** · [MIT 许可证](LICENSE) · [第三方软件](THIRD_PARTY.md) · [天凤牌谱使用说明](docs/data-usage.md)
+[最新发布版 v0.6.1](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.6.1) · [MIT 许可证](LICENSE) · [第三方软件](THIRD_PARTY.md) · [天凤牌谱使用说明](docs/data-usage.md)
 
 ## 在 CPU 上完成第一场半庄
 
 需要 Python 3.10 及以上版本、C++20 编译器和 CMake 3.20 及以上版本。CPU 示例只依赖原生扩展和 NumPy。以下命令适用于 Unix Shell。
 
 ```bash
-git clone --branch v0.6.1 https://github.com/CHUBIKM/RiichiForge.git
+git clone https://github.com/CHUBIKM/RiichiForge.git
 cd RiichiForge
 python3 -m venv .venv
 source .venv/bin/activate
@@ -61,34 +61,41 @@ python -m mahjong.rl.train_device --rules mahjax_red_4p --matches 256 --minibatc
 python -m mahjong.rl.train_device --resume artifacts/gpu-demo/latest.pt --updates 1 --output artifacts/gpu-demo
 ```
 
-该命令训练已有的残差策略，输出训练检查点、推理策略和指标。紧凑版 [MLP](docs/learner.md)、[ResNet](docs/deep-policy.md) 和[八位置 Transformer](docs/transformer-learner.md) 实验使用各自的策略接口。Transformer 专用路径可在捕获 CUDA Graph 前调用 `actor.fuse_transformer()` 启用。只加载可信来源的检查点。其他提供 `mahjong` 命名空间的软件包请使用单独的 Python 环境。
+示例训练残差策略，输出检查点和指标。只加载可信来源的检查点。其他提供 `mahjong` 命名空间的软件包请使用单独的 Python 环境。
 
-## 8,192 桌性能对照
+## 单卡合成自博弈
 
-![MLP、ResNet、Transformer 的学习器吞吐倍率为 1.17、1.70、1.66，端到端 PPO 吞吐倍率为 3.26、2.00、2.17。](docs/figures/ppo-comparison.zh-CN.svg)
+开发分支新增紧凑型 MLP 和 ResNet 的 [FP32 推理快照](bench/fast_infer/README.md)。固定批量时，先用 `policy.capture(batch_size)` 捕获计算图，每次更新权重后通过 `policy.refresh_(model)` 刷新。Transformer 沿用[短序列融合内核](docs/transformer-learner.md)。
 
-每组在同一张 RTX PRO 6000 Blackwell 上与 [MahJax 0.3.4](https://github.com/nissymori/mahjax/tree/18fe6c787d5b29934683bdd7a48b627e1ed02e2f) 原生 JAX/Optax 实现配对。左图只测两个学习器处理相同轨迹的速度，右图包含在线自博弈采集和一次 PPO 更新。点为配对倍率中位数，线段表示实测范围。
+[启发式教师](bench/open_bc/teacher.cpp)从零生成 **24,576 场半庄**。其中 20,480 场用于行为克隆，另 4,096 场整场留出用于推理。计时期间，网络自主决定出牌、副露和和牌。复现该负载无需人类牌谱或预训练权重。
 
-| 策略 | 和牌率 | RiichiForge 决策/秒 | 原生 JAX 决策/秒 | 端到端倍率 |
-|---|---:|---:|---:|---:|
-| MLP | 86.13% | 2,436,273 | 748,226 | 3.26× |
-| ResNet | 84.46% | 719,535 | 360,350 | 2.00× |
-| Transformer | 84.04% | 760,973 | 350,980 | 2.17× |
+![512、4,096 和 8,192 桌的前向推理、同轨迹 PPO 学习和端到端吞吐倍率](docs/figures/fast-infer.zh-CN.svg)
 
-初始策略使用 80,000 场天凤半庄做行为克隆。在线 PPO 在新模拟对局中自主采样。[数据来源与使用范围](docs/data-usage.md)
+### 8,192 桌吞吐对比
 
-吞吐量取五次计时的中位数，每次从同一初始策略开始。和牌率为自摸或荣和结束的小局占比。ResNet 有一桌在动作分数非常接近时产生分歧，最终点数一致。实验结论限于这些网络和测试显卡，未验证牌力或长期训练等价性。
+每组在同一张 RTX PRO 6000 Blackwell 上与 [MahJax 0.3.4](https://github.com/nissymori/mahjax/tree/18fe6c787d5b29934683bdd7a48b627e1ed02e2f) 及本项目的原生 JAX/Optax 学习器配对。倍率大于 1× 表示 RiichiForge 更快。预热后重复五次，取配对倍率的中位数。
 
-[v0.6.0 双语报告](docs/figures/riichiforge-v0.6.0.pdf) · [实验方法与限制](docs/performance.md) · [逐轮计时](bench/results) · [XeLaTeX 源码](bench/figures)
+| 模型 | 和牌率 | 副露率 | 纯推理 | PPO 学习 | 自博弈采集与更新 |
+|---|---:|---:|---:|---:|---:|
+| MLP | 86.29% | 35.00% | 1.075× | 1.171× | 3.415× |
+| ResNet | 84.93% | 36.49% | 1.223× | 1.714× | 2.088× |
+| Transformer | 87.73% | 38.36% | 1.716× | 1.669× | 2.229× |
+
+推理使用 256 批留出观测，学习阶段的两个后端共用完全相同的轨迹。最后一列包含各端独立采集和一次 PPO 更新，每次计时前重置参数和 Adam 状态。副露率按每名玩家每小局是否至少副露一次计算。
+
+8,192 桌 Transformer 有一桌动作与终局点数不同。512 桌 ResNet 优化前后的动作与得分一致，更新后参数的相对 L2 差为 0.436%。这些数据仅衡量所测配置下的吞吐，未验证牌力和长期训练等价性。
+
+[实验方法与限制](docs/fast-inference.md) · [逐轮计时](bench/results/fast-infer-2026-12-14) · [复现命令](bench/fast_infer/README.md) · [早期天凤实验](docs/figures/riichiforge-v0.6.0.pdf)
 
 ## 规则验证与复算
 
-RiichiForge CPU、CUDA 与 MahJax 回放了 **100,000 场天凤半庄**。直接回放通过 99,873 场，另 127 场需要依据牌谱推断省略事件。修复两处规则问题后，三方在 **65,867,380 次决策**上的行动座位、动作编号及 87 位合法动作掩码全部一致。这批牌谱参与了开发调试。[查看验证细节](docs/tenhou.md)。
+在独立的规则回归实验中，RiichiForge CPU、CUDA 与 MahJax 回放了 **100,000 场天凤半庄**。直接回放通过 99,873 场，另 127 场需要依据牌谱推断省略事件。修复两处规则问题后，三方在 **65,867,380 次决策**上的行动座位、动作编号及 87 位合法动作掩码全部一致。这批牌谱参与了开发调试。[查看验证细节](docs/tenhou.md)。
 
 使用 Python 标准库即可在 CPU 上复核图表和牌谱统计。
 
 ```bash
 python3 bench/figures/build.py --check
+python3 bench/fast_infer/audit_fast.py
 python3 bench/tenhou/audit.py
 ```
 

@@ -1,0 +1,66 @@
+{
+  "job": "1316",
+  "source": "39519687bb5ebacd43e78ab25c8902490502c18ef3d21c863cbe9d0593d80ac1",
+  "inputs": {
+    "512": "6cf8171152379181e965397303cb1916af3002ffd9ec7070c882b965a8559982",
+    "4096": "09ff9824fbb1c48ec2c6ebeb70e1d0c73c939f0ee7dd61c1dab48c2b6dd53ddd",
+    "8192": "133081ff37522bb3576ec26a81d07f489b31e0ee51ed57aa6c1648e0d4b37618"
+  },
+  "folds": [
+    {
+      "call_order": [
+        54433,
+        24307,
+        4710,
+        92
+      ],
+      "opportunities": 430872
+    },
+    {
+      "call_order": [
+        53688,
+        24197,
+        4532,
+        95
+      ],
+      "opportunities": 430664
+    },
+    {
+      "call_order": [
+        54391,
+        24362,
+        4556,
+        79
+      ],
+      "opportunities": 431709
+    },
+    {
+      "call_order": [
+        54456,
+        24368,
+        4536,
+        89
+      ],
+      "opportunities": 430095
+    },
+    {
+      "call_order": [
+        54335,
+        24338,
+        4536,
+        97
+      ],
+      "opportunities": 431781
+    },
+    {
+      "call_order": [
+        54293,
+        24272,
+        4577,
+        100
+      ],
+      "opportunities": 433103
+    }
+  ],
+  "regenerated": true
+}

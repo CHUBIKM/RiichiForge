@@ -1,0 +1,81 @@
+{
+  "teacher": "shanten_ukeire",
+  "rules": "red_4p/half/auto",
+  "batch": 4096,
+  "teacher_sha256": "360037f271bba3abb237e351a6f43ff19b2846e4811668a0afb1893edc0b72f8",
+  "job": "1284",
+  "shards": [
+    {
+      "split": "train",
+      "seed": 570010,
+      "hands": 39390,
+      "wins": 35146,
+      "prompts": 2418063,
+      "games": 4096,
+      "choices": 2211769,
+      "obs_sha": "36af29b0c8a0fc8912940b935b4160cad74a787dacf1e4a91f4a2ddca278a2b3",
+      "labels_sha": "4027a5b0cb86d86f4712f3e243c5075f8b835f0b8358b82388cd4d99a56883bc",
+      "elapsed_s": 1.7713178650010377
+    },
+    {
+      "split": "train",
+      "seed": 570011,
+      "hands": 39241,
+      "wins": 34887,
+      "prompts": 2409352,
+      "games": 4096,
+      "choices": 2202125,
+      "obs_sha": "7ac448ea8c7f6799e862d91466f430e81026494e1ef51c886ead00e9d12f75e8",
+      "labels_sha": "226aad42ea3e5d8a7150c5e7878949282875402780f9289563d41fcb5b60f4d4",
+      "elapsed_s": 1.7886787930037826
+    },
+    {
+      "split": "train",
+      "seed": 570012,
+      "hands": 39172,
+      "wins": 34885,
+      "prompts": 2408185,
+      "games": 4096,
+      "choices": 2201999,
+      "obs_sha": "5d49709460891e6ad31a559cd4d6b90858b0249570084736b34bd529822ae58f",
+      "labels_sha": "3d889b28e5c6d48dc980910ce89d705640bd72d73db30862909767a1e5dfbe3a",
+      "elapsed_s": 1.7531422360334545
+    },
+    {
+      "split": "train",
+      "seed": 570013,
+      "hands": 39322,
+      "wins": 35036,
+      "prompts": 2417015,
+      "games": 4096,
+      "choices": 2210431,
+      "obs_sha": "43570ee2522505dab5c591aac335acce4abb3b0071e016750e905c372547d9af",
+      "labels_sha": "abed0c16064041e39ab5887b7eb13d7e62784b2b919e07f9e1c33e487b60d09b",
+      "elapsed_s": 1.7493146180640906
+    },
+    {
+      "split": "train",
+      "seed": 570014,
+      "hands": 39388,
+      "wins": 35057,
+      "prompts": 2415095,
+      "games": 4096,
+      "choices": 2208597,
+      "obs_sha": "1b127ce872142403214be89de773f92f5e0195840c0227659c1edb33182b24f1",
+      "labels_sha": "c2d079266915738f57d92e684de1b231bb3f601c7da830ea8efd35685312c07b",
+      "elapsed_s": 1.9022742910310626
+    },
+    {
+      "split": "eval",
+      "seed": 570015,
+      "hands": 39276,
+      "wins": 34999,
+      "prompts": 2413130,
+      "games": 4096,
+      "choices": 2206853,
+      "obs_sha": "4018867940dead16012625e7e39c62d165b94c3c61577ffe839574df0d0b7d66",
+      "labels_sha": "c98dd34e71248ca7562a5f6283fe3adbcfa04a0a510e86ac8111b037e2def28a",
+      "elapsed_s": 1.9362559719011188
+    }
+  ]
+}

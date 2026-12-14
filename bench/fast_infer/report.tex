@@ -1,0 +1,84 @@
+% Two-page experiment brief. The audited values are supplied by report.py.
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=18mm,top=21mm,bottom=20mm,headheight=14pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{graphicx,booktabs,fancyhdr}
+\input{style.tex}
+\special{pdf:docinfo << /Title (RiichiForge - Packed FP32 inference and PPO) /Author (CHUBIKM) >>}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\typesize{9}\textbf{RiichiForge}\quad FP32 推理流水线实验}
+\fancyhead[R]{\typesize{9}RTX PRO 6000 Blackwell\qquad 2026-12-14}
+\fancyfoot[L]{\typesize{8.8}\color{muted}MahJax 0.3.4\qquad JAX 0.7.2\qquad Optax 0.2.6\qquad PyTorch 2.8.0+cu128}
+\fancyfoot[R]{\typesize{9}\thepage\,/\,2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\heading}[1]{{\typesize{17}\bfseries #1\par}\vspace{3mm}}
+\newcommand{\subhead}[1]{{\typesize{11.5}\bfseries #1\par}\vspace{1.8mm}}
+\newcommand{\bodytext}[1]{{\fontsize{10.5}{15}\selectfont #1\par}}
+\newcommand{\note}[1]{{\color{muted}\fontsize{9.3}{13}\selectfont #1\par}}
+\newcommand{\tabstyle}{\typesize{9.8}\setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{1.22}}
+\begin{document}
+\heading{自主副露负载下的 CUDA 推理与 PPO 复测}
+\bodytext{在三个批量和两种优化网络的六组 FP32 前向测试中，RiichiForge 有 \aheadCount{} 组的配对中位吞吐超过原生 JAX。8,192 桌下，MLP 从 \mlpBefore{} 提高到 \mlpAfter{}，ResNet 从 \resBefore{} 提高到 \resAfter{}。}
+\vfill
+\includegraphics[width=\linewidth,page=2]{fast-infer.pdf}\par
+\vfill
+\subhead{表 1\quad 三阶段吞吐量，百万次决策每秒}
+{\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{纯前向} & \multicolumn{2}{c}{同轨迹 PPO 学习} & \multicolumn{2}{c}{端到端训练}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+模型 & 桌数 & CUDA & JAX & CUDA & JAX & CUDA & JAX \\
+\midrule
+\ratesRows
+\bottomrule
+\end{tabular*}\par}
+\vspace{1.5mm}
+\note{每列为五次测量的中位数，图中倍率为五次配对比值的中位数。每组在同一张 GPU 上预热一次，再交替运行两个后端。分子包括强制提示，剔除终止填充，两个 PPO 训练轮次仅计一次有效决策。}
+\vfill
+\subhead{计时口径}
+\bodytext{纯前向在同一批留出观测上连续调用 256 次后同步，保留 87 个动作分数及价值。学习器共用一份显存轨迹，包含压紧、分座位 GAE、旧策略概率复核、梯度裁剪及两轮 Adam 更新，小批量为 8,192。端到端分别在两个引擎上采集并学习，初始权重、牌山及采样噪声相同。}
+\vspace{1.4mm}
+\note{每次测量重置策略和优化器。行为克隆、参数重排、编译、图捕获、预置随机量及校验均在计时外。区间反映同一工作量的计时波动，无法据此推断连续训练的收敛速度。}
+\newpage
+\heading{加速来源与数值校验}
+\bodytext{同一张卡上轮换执行三个 CUDA 版本，每轮连续发起 256 个前向调用后同步，完整保留所有输出。下表给出每批平均耗时在五轮中的中位数。加速比以同一轮原版时间除以优化版时间，再取中位数。}
+\vfill
+\subhead{表 2\quad 同一作业中的逐项消融，微秒每批}
+{\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+模型 & 批量 & 原版 & 中间版本 & 优化版 & 加速比 & 参数打包 & 最大输出误差\\
+\midrule
+\ablationRows
+\bottomrule
+\end{tabular*}\par}
+\vspace{1.7mm}
+\note{参数打包为单独测量的十次初始化中位数，每个固定策略只需一次。最大输出误差取优化版与原版 CUDA 在 256 批全部 88 列输出上的最大绝对差。表 1 与表 2 来自不同作业。}
+\vfill
+\subhead{MLP 与 ResNet 的执行路径}
+\bodytext{MLP 中间版本将两层隐藏层的偏置加法和 ReLU 并入矩阵乘法。优化版进一步将两层权重按输入通道、输出通道顺序连续存储，输出头保留原始布局。}
+\vspace{1.5mm}
+\bodytext{ResNet 中间版本展开三位置卷积窗口，将卷积权重预排为 $192\times64$ 矩阵。优化版通过向量化 CUDA 内核合并残差相加、ReLU 和下一层的补零窗口写入。末层直接写回供输出头读取的中心特征。}
+\vfill
+\subhead{表 3\quad 8,192 桌端到端训练与配对校验}
+{\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+模型 & CUDA 耗时 & JAX 耗时 & CUDA 学习占比 & 轨迹相同 & 同分桌数 & 参数 RMSE\\
+\midrule
+\checkRows
+\bottomrule
+\end{tabular*}\par}
+\vspace{1.8mm}
+\note{耗时以秒计。学习占比按每轮 CUDA 学习时间除以采集与更新总时间计算，再取中位数。轨迹相同与同分均按完整半庄计。参数均方根误差来自同轨迹 PPO 更新后两端参数，在五轮中取最大值。}
+\vspace{1.5mm}
+\bodytext{512 桌 ResNet 的两版 CUDA 动作和终局点数一致，旧动作对数概率最大差为 \logpDiff{}，两轮 PPO 后参数相对 L2 差为 \updateDiff{}。吞吐优势不保证参数更新逐位相同。}
+\vfill
+\subhead{负载和结论范围}
+\bodytext{启发式教师从零生成 24,576 场四人赤牌半庄，其中 20,480 场训练、4,096 场整场留出。没有使用天凤牌谱。学生按合法掩码独立采样，未强制和牌或副露。复测逐项核对输入、初始参数、离散轨迹、终局点数和样本排列摘要。}
+\vspace{1.5mm}
+\bodytext{计时采用 MahJax 环境和项目的原生 JAX/Optax 学习器。CUDA 和 JAX 在各自端到端采集中沿用相同牌山及随机噪声。吞吐按各端有效决策计算，硬件和精度固定在所测配置。该实验不衡量牌力。}
+\vspace{2mm}
+\note{复算脚本\quad \texttt{bench/fast\_infer/audit\_fast.py}\qquad 原始记录\quad \texttt{bench/results/fast-infer-2026-12-14/}}
+\end{document}

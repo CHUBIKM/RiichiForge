@@ -1,0 +1,36 @@
+{
+  "job": "1319",
+  "total": 433103,
+  "teacher_calls": 83242,
+  "obs": "0213fca82e2b99895948766d77b5cf2d3755909ba98bfbd3d4250677b69294af",
+  "labels_sha": "93beaab9503da733f938e5c3b2af0d5acb363ee05be47d0cecebfac7cd3ac0d0",
+  "models": {
+    "mlp": {
+      "initial": "e4b58e2c091b37c5053ab7e35c0cb0d97c69c49460409fb419dbf42c058e3357",
+      "mean_call": 0.18515864340285154,
+      "given_call": 0.5307480304980925,
+      "given_pass": 0.10293298303892974,
+      "brier": 0.08810196258719658,
+      "constant_brier": 0.15525859628346336,
+      "match_action": 0.870439595200218
+    },
+    "resnet": {
+      "initial": "580c1e73ec8e87735a3b587a97a4d69fd3b55854a605ac14f6d387e29510d41b",
+      "mean_call": 0.19284266509322046,
+      "given_call": 0.5293887397721466,
+      "given_pass": 0.11276866899641863,
+      "brier": 0.09112437783315867,
+      "constant_brier": 0.15525859628346336,
+      "match_action": 0.8655562302731683
+    },
+    "transformer": {
+      "initial": "322d616da8a652ea77db87f3f54c009efc3b77e3a79ce34d9f297a84c430d226",
+      "mean_call": 0.20095753985085354,
+      "given_call": 0.5454066598951742,
+      "given_pass": 0.11900318183229947,
+      "brier": 0.09049730198218153,
+      "constant_brier": 0.15525859628346336,
+      "match_action": 0.8662581418276946
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 [Third-party software](../THIRD_PARTY.md) · [Replay protocol](tenhou.md) · [Policy experiments](tenhou-policy.md) · [Performance guide](performance.md)
 
+The [new synthetic benchmarks](fast-inference.md) use only simulated games. The Tenhou terms below concern the earlier replay and policy studies. 新增的[合成副露实验](open-ppo.md)不使用人类牌谱。下文说明早期天凤回放和策略实验的输入与使用范围。
+
 ## Source and permissions
 
 The replay study used the first two Parquet shards of [hhim8826/tenhou-houou-mjai at revision f9a5a0d](https://huggingface.co/datasets/hhim8826/tenhou-houou-mjai/tree/f9a5a0dca2ce4a09d73749582694803c96b04b04/data). The records originate from Tenhou. The [dataset notice](https://huggingface.co/datasets/hhim8826/tenhou-houou-mjai#source-and-terms) grants no additional rights beyond the [original Tenhou terms](https://tenhou.net/sc/raw/).
