@@ -60,17 +60,35 @@ extern "C" __global__ void attend8_bwd(const float4 *in, const float4 *out,
 
 // The three neighboring 64-channel tokens are contiguous except at a boundary.
 // One vectorized input read supplies three rows of the packed convolution.
-extern "C" __global__ void window8(const float4 *x,float4 *z,int n) {
-    int i=blockIdx.x*blockDim.x+threadIdx.x;
-    if (i>=n*128) return;
+__device__ __forceinline__ void scatter_window8(int i,float4 v,float4 *z) {
     int r=i/16, t=r%8, col=i%16;
     int center=r*48+16+col;
-    float4 v=x[i], zero={};
+    float4 zero={};
     z[center]=v;
     if (t>0) z[center-32]=v;
     else z[center-16]=zero;
     if (t<7) z[center+32]=v;
     else z[center+16]=zero;
+}
+extern "C" __global__ void window8(const float4 *x,float4 *z,int n) {
+    int i=blockIdx.x*blockDim.x+threadIdx.x;
+    if (i<n*128) scatter_window8(i,x[i],z);
+}
+
+// Every lane owns a distinct four-channel group, including the two pad regions.
+// Keep the center feature for the next skip and emit the next 3-token window
+// without re-reading it. The last block needs only the center for the head.
+extern "C" __global__ void residual_window8(float4 *skip,const float4 *delta,
+                                          float4 *window,int n) {
+    int i=blockIdx.x*blockDim.x+threadIdx.x;
+    if (i>=n*128) return;
+    float4 x=skip[i], r=delta[i];
+    x.x=fmaxf(0.f, x.x+.5f*r.x);
+    x.y=fmaxf(0.f, x.y+.5f*r.y);
+    x.z=fmaxf(0.f, x.z+.5f*r.z);
+    x.w=fmaxf(0.f, x.w+.5f*r.w);
+    skip[i]=x;
+    if (window) scatter_window8(i,x,window);
 }
 extern "C" __global__ void fold8(const float4 *z,float4 *x,int n) {
     int i=blockIdx.x*blockDim.x+threadIdx.x;

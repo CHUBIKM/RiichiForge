@@ -30,6 +30,7 @@ class ShortOps:
             "attend8_fwd",
             "attend8_bwd",
             "window8",
+            "residual_window8",
             "fold8",
             "norm64_params",
             "bias_tile",
@@ -58,6 +59,16 @@ class ShortOps:
             for t in tensors
         ):
             raise ValueError("expected contiguous aligned FP32 CUDA buffers")
+        if name == "residual_window8":
+            skip, delta, window = tensors
+            if (
+                skip is None
+                or delta is None
+                or skip.numel() != n * 512
+                or delta.numel() != n * 512
+                or (window is not None and window.numel() != n * 1536)
+            ):
+                raise ValueError("expected 8 x 64 features and optional 8 x 192 windows")
         args = [PTR() if t is None else PTR(t.data_ptr()) for t in tensors] + [
             ct.c_int(n)
         ]
@@ -95,7 +106,11 @@ class ShortOps:
 
 @lru_cache(maxsize=8)
 def ops(device):
-    return ShortOps(device)
+    # A device query alone need not make the primary CUDA context current.
+    # Establish it before the first raw driver call, including on a cold worker.
+    with torch.cuda.device(device):
+        torch.empty(1, device=device)
+        return ShortOps(device)
 
 
 class Attention8(torch.autograd.Function):

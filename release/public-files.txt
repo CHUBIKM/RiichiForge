@@ -363,6 +363,7 @@ python/mahjong/rl/models/__init__.py
 python/mahjong/rl/models/conv_backward.py
 python/mahjong/rl/models/fast_conv.py
 python/mahjong/rl/models/fast_head.py
+python/mahjong/rl/models/fast_inference.py
 python/mahjong/rl/models/film_resnet.py
 python/mahjong/rl/models/global_critic.py
 python/mahjong/rl/models/grp.py
@@ -414,6 +415,7 @@ tests/python/test_linear.py
 tests/python/test_match_env.py
 tests/python/test_models.py
 tests/python/test_mp_ppo.py
+tests/python/test_packed_policy.py
 tests/python/test_pbt_ablation.py
 tests/python/test_pbt_styles.py
 tests/python/test_ppo.py
