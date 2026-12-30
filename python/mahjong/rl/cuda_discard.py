@@ -6,6 +6,7 @@ Only public hand and visible counts are encoded in the two temporary channels.
 
 from functools import lru_cache
 import ctypes as ct
+import os
 from pathlib import Path
 import weakref
 
@@ -24,7 +25,7 @@ def _checked(fn, *args):
 
 @lru_cache(maxsize=8)
 def _compile(arch, path=None):
-    runtime = ct.CDLL("libnvrtc.so.12")
+    runtime = ct.CDLL(os.environ.get("RIICHI_NVRTC", "libnvrtc.so.12"))
     prog = PTR()
     source = (path or Path(__file__).with_name("discard.cu")).read_bytes()
     _checked(runtime.nvrtcCreateProgram, ct.byref(prog), source, b"discard.cu", 0, None, None)

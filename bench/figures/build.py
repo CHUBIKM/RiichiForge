@@ -37,6 +37,7 @@ SCRIPTS = (
     "heuristic/plot.py",
     "open_bc/plot_open.py",
     "fast_infer/plot_fast.py",
+    "continuous/plot_continuous.py",
 )
 
 
@@ -127,7 +128,13 @@ def manifest(generated):
             p.suffix in (".tex", ".json", ".py")
             or (
                 p.parent
-                in (BENCH / "heuristic", BENCH / "open_bc", BENCH / "fast_infer")
+                in (
+                    BENCH / "heuristic",
+                    BENCH / "open_bc",
+                    BENCH / "fast_infer",
+                    BENCH / "continuous",
+                    BENCH / "scaling",
+                )
                 and p.suffix in (".cpp", ".sh")
             )
         )
@@ -136,8 +143,12 @@ def manifest(generated):
         ROOT / "python/mahjong/rl/models" / name
         for name in ("fast_inference.py", "short_ops.cu", "short_ops.py")
     )
+    sources.extend(
+        ROOT / "python/mahjong/rl" / name
+        for name in ("mlp_ppo.py", "mlp_ppo.cu", "mlp_kernels.py", "models/paired.py")
+    )
     files = [p for p in paths if OUT in p.parents and p.suffix in (".svg", ".pdf")]
-    assert REPORT in files and len(files) == 32
+    assert REPORT in files and len(files) == 38
     return {
         "sources": hashes(sources),
         "outputs": hashes(files),
@@ -157,7 +168,7 @@ def main():
             raise SystemExit(
                 "Performance data, sources or figures changed. Run python3 bench/figures/build.py"
             )
-        print("Verified benchmark inputs, 30 SVGs and both bilingual reports.")
+        print("Verified benchmark inputs, 36 SVGs and both bilingual reports.")
         return
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)

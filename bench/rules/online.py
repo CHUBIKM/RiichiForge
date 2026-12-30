@@ -131,8 +131,8 @@ def collect_torch(game, x, net, noise, pilot=False):
     return buf[: t + 1], x[:, 126:], (x[:, 125] != 0).all() & ~game.errors.any()
 
 
-def jax_learner(apply_fn=forward, *, chunk_verify=False):
-    tx = optax.chain(optax.clip_by_global_norm(0.5), optax.adam(3.0e-4))
+def jax_learner(apply_fn=forward, *, chunk_verify=False, continuous=False, lr=3e-4, anchor=None, anchor_coef=0.):
+    tx = optax.chain(optax.clip_by_global_norm(0.5), optax.adam(lr))
 
     def loss(params, mb, adv, target, keep):
         y = apply_fn(params, mb[:, :124])
@@ -145,6 +145,11 @@ def jax_learner(apply_fn=forward, *, chunk_verify=False):
         v = y[:, 87]
         clip = mb[:, 127] + j.clip(v - mb[:, 127], -0.2, 0.2)
         per = -gain + 0.25 * j.maximum((v - target) ** 2, (clip - target) ** 2) - 0.01 * ent
+        if anchor_coef:
+            z = apply_fn(anchor, mb[:, :124])[:, :87]
+            ref = jax.nn.log_softmax(j.where(legal, z, -j.inf))
+            delta = j.where(legal, logp, 0.) - j.where(legal, ref, 0.)
+            per = per + anchor_coef * (j.exp(logp)*delta).sum(1)
         return j.where(keep, per, 0.0).sum() / keep.sum()
 
     @jax.jit
@@ -172,7 +177,17 @@ def jax_learner(apply_fn=forward, *, chunk_verify=False):
         b = buf.reshape(-1, 128)[indices]
         a = adv.reshape(-1)[indices]
         target = a + b[:, 127]
-        a = (a - a.mean()) / j.maximum(a.std(), 1e-8)
+        if continuous:
+            # Statically padded permutation buffers avoid recompilation when the
+            # number of active prompts changes. Exclude every padded row.
+            count = valid.sum()
+            active = j.arange(len(a)) < count
+            mean = j.where(active, a, 0.).sum() / count
+            centered = j.where(active, a - mean, 0.)
+            a = centered / j.maximum(j.sqrt((centered * centered).sum() / count), 1e-8)
+        else:
+            count = len(b)
+            a = (a - a.mean()) / j.maximum(a.std(), 1e-8)
         def check(rows):
             y = apply_fn(params, rows[:, :124])
             lp = jax.nn.log_softmax(j.where(rows[:, 37:124] > 0, y[:, :87], -j.inf))
@@ -182,9 +197,9 @@ def jax_learner(apply_fn=forward, *, chunk_verify=False):
             # Keep large convolution/attention activations bounded, like CUDA.
             # The final block repeats the last real row instead of introducing an empty mask.
             def verify_block(i, worst):
-                ix = j.minimum(i * MB + j.arange(MB), len(b)-1)
+                ix = j.minimum(i * MB + j.arange(MB), count-1)
                 return j.maximum(worst, check(b[ix]))
-            drift = jax.lax.fori_loop(0,(len(b)+MB-1)//MB,verify_block,j.float32(0))
+            drift = jax.lax.fori_loop(0,(count+MB-1)//MB,verify_block,j.float32(0))
         else:
             drift = check(b)
 
@@ -197,6 +212,13 @@ def jax_learner(apply_fn=forward, *, chunk_verify=False):
             return (optax.apply_updates(params, updates), state), value
 
         ids = j.pad(perms, ((0, 0), (0, (-len(b)) % MB)), constant_values=-1).reshape(-1, MB)
+        if continuous:
+            def guarded(c, order):
+                return jax.lax.cond(order[0] >= 0, lambda x: batch(x, order),
+                                    lambda x: (x, j.float32(0)), c)
+
+            (new, state), ls = jax.lax.scan(guarded, (params, state), ids)
+            return new, state, ls, drift, count
         (new, _), ls = jax.lax.scan(batch, (params, state), ids)
         return new, ls, drift, valid.sum()
 

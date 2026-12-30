@@ -27,7 +27,7 @@ def _rules_image(arch, rules="mahjong_soul", extra_source=b""):
     # the private fixed-storage vocabulary in device/types.cuh.
     for h in "array cstddef cstdint algorithm bit bitset limits optional span stdexcept string string_view utility".split():
         contents[h] = b""
-    lib = ct.CDLL("libnvrtc.so.12")
+    lib = ct.CDLL(os.environ.get("RIICHI_NVRTC", "libnvrtc.so.12"))
     program = PTR()
     args = [
         f"--gpu-architecture=sm_{arch}".encode(),

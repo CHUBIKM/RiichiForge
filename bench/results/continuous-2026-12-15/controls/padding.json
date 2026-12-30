@@ -1,0 +1,20 @@
+[
+  {
+    "count": 8209,
+    "adam": 4,
+    "max_weights": 0.0,
+    "max_loss": 0.0
+  },
+  {
+    "count": 8187,
+    "adam": 6,
+    "max_weights": 0.0,
+    "max_loss": 0.0
+  },
+  {
+    "count": 8192,
+    "adam": 8,
+    "max_weights": 0.0,
+    "max_loss": 0.0
+  }
+]

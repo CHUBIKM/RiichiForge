@@ -56,4 +56,7 @@ jobs:
           python bench/heuristic/audit.py
           python bench/open_bc/audit_open.py
           python bench/fast_infer/audit_fast.py
+          python bench/continuous/audit_continuous.py
+          python bench/scaling/audit_scaling.py
+          python bench/cross_arch/audit_cross_arch.py
           python bench/figures/build.py --check

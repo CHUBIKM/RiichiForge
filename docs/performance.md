@@ -4,10 +4,18 @@
 
 The [FP32 inference comparison](fast-inference.md) reuses the exact [selective-call workload](open-ppo.md) with synthetic demonstrations and fixed weights. The original v0.6.0 PDF and its [Tenhou-based experiments](data-usage.md) remain available separately.
 
+## Continuous training
+
+[Persistent-state results](continuous-ppo.md) compare two independent policy and Adam trajectories, including optimizer carry, checkpoint restore and policy drift. The [offline audit](../bench/continuous/README.md) covers both learning rates and the 512-table KL sensitivity experiment. The single-update comparisons below restore the initial policy before each repeat.
+
+![Pooled training throughput on independent trajectories](figures/continuous-ppo.svg)
+
 ## Choose a measurement
 
 | Question | Method and limitations | Evidence |
 |---|---|---|
+| Does the end-to-end advantage hold on a second GPU architecture? | [Cross-architecture study (RTX 4090)](cross-architecture.md) · paired Ada Lovelace (SM 8.9) runs vs MahJax + JAX at 512 and 4,096 tables, plus 8,192-table 24 GB OOM boundary. | [Records](../bench/results/cross-arch-4090-2026-12-27) · [Audit](../bench/cross_arch/audit_cross_arch.py) |
+| How well does PPO scale across 1, 2 and 4 GPUs without NVLink? | [Multi-GPU scaling (RTX 4090)](multi-gpu-scaling.md) · `torchrun` + NCCL strong/weak scaling and cross-rank SHA-256 verification. | [Records](../bench/results/scaling-4090-2026-12-27) · [Audit](../bench/scaling/audit_scaling.py) |
 | How much does policy packing help? | [FP32 inference and online training](fast-inference.md) · original and packed CUDA paths, paired JAX and unchanged Transformer control. | [Records](../bench/results/fast-infer-2026-12-14) · [Reproduce](../bench/fast_infer/README.md) |
 | How fast is PPO with learned calls and frequent wins? | [Open-hand self-play](open-ppo.md) · three policies, distinct player-hand counts and a held-out test of when to call. | [Records](../bench/results/open-bc-2026-12-14) · [Reproduce](../bench/open_bc/README.md) |
 | How does the synthetic workload change with the teacher? | [Earlier synthetic study](heuristic-ppo.md) · closed-hand play and a MahJax rule-based control. | [Records](../bench/results/heuristic-2026-12-14) · [Reproduce](../bench/heuristic/README.md) |
@@ -55,7 +63,10 @@ Use Python 3.10+ from the root of the release tree. The first command verifies s
 
 ```bash
 python3 bench/figures/build.py --check
+python3 bench/scaling/audit_scaling.py
+python3 bench/cross_arch/audit_cross_arch.py
 python3 bench/fast_infer/audit_fast.py
+python3 bench/continuous/audit_continuous.py
 python3 bench/open_bc/audit_open.py
 python3 bench/heuristic/audit.py
 python3 bench/tenhou/audit.py
@@ -74,7 +85,7 @@ python3 bench/figures/build.py
 python3 bench/figures/build.py --check
 ```
 
-[Overview](../bench/figures/overview.tex), [report](../bench/figures/release.tex) and specialist plots share a [type and color style](../bench/rules/latex/style.tex). The figure set contains 30 SVGs, the six-page v0.6.0 report and the original four-page baseline. PDF and SVG encodings can vary across toolchains. Inspect changes before updating the manifests.
+[Overview](../bench/figures/overview.tex), [report](../bench/figures/release.tex) and specialist plots share a [type and color style](../bench/rules/latex/style.tex). The figure set contains 34 SVGs, the six-page v0.6.0 report and the original four-page baseline. PDF and SVG encodings can vary across toolchains. Inspect changes before updating the manifests.
 
 For new measurements, start with the [GPU setup](benchmarks.md) and check [data and software terms](../THIRD_PARTY.md). The original private model checkpoints and Tenhou logs are excluded. A new training run can produce different weights and traces.
 

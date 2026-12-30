@@ -86,13 +86,17 @@ def pilot(dest, kind, *, n=512, seed=691994, scales=(1.0, 1.5, 2.0, 3.0, 4.0)):
     return rows
 
 
-def main(root, kind):
+def main(root, kind, *, fp32_mlp=False):
+    if fp32_mlp and kind != "mlp":
+        raise ValueError("fp32_mlp requires an MLP student")
     folder = root / kind
     folder.mkdir(exist_ok=False)
     seed = 72613 if kind == "mlp" else 93825
     torch.set_num_threads(1)
     torch.manual_seed(seed)
-    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cuda.matmul.allow_tf32 = not fp32_mlp
+    if fp32_mlp:
+        torch.backends.cudnn.allow_tf32 = False
     deep = kind != "mlp"
     teacher = json.loads((root / "teacher.json").read_text())["teacher"]
     epochs = 5 if deep else 8
@@ -119,7 +123,7 @@ def main(root, kind):
         prompts=len(valid),
         params=sum(p.numel() for p in net.parameters()),
         lr=lr,
-        precision="bf16" if deep else "tf32",
+        precision="bf16" if deep else ("fp32" if fp32_mlp else "tf32"),
         epochs=[],
     )
     print(info)

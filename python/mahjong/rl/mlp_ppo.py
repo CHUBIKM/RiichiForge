@@ -1,6 +1,7 @@
 """CUDA Graph PPO for the 124 -> 256 -> 256 -> 88 red_4p policy."""
 
 from copy import deepcopy
+import math
 from types import SimpleNamespace
 
 import torch
@@ -62,7 +63,16 @@ class GraphPPO:
     replays a captured update. The actual short tail uses its own denominator.
     """
 
-    def __init__(self, model, capacity, mode="fused"):
+    def __init__(
+        self,
+        model,
+        capacity,
+        mode="fused",
+        *,
+        streaming=False,
+        lr=3e-4,
+        anchor_coef=0.0,
+    ):
         _require_fp32()
         if mode not in ("graph", "fused") or not 0 < capacity < 2**30:
             raise ValueError("invalid learner configuration")
@@ -88,6 +98,19 @@ class GraphPPO:
             raise ValueError(
                 "requires FP32 parameters on the current CUDA device, TF32 disabled"
             )
+        if not math.isfinite(lr) or lr <= 0:
+            raise ValueError("expected a positive finite learning rate")
+        if streaming and (not deep or mode != "fused"):
+            raise ValueError("streaming requires a fused TilePolicy learner")
+        if (
+            not math.isfinite(anchor_coef)
+            or anchor_coef < 0
+            or (anchor_coef and (not deep or mode != "fused"))
+        ):
+            raise ValueError(
+                "KL anchoring requires a fused TilePolicy and a nonnegative coefficient"
+            )
+        self.streaming = streaming
         self.mode = mode
         self.model = model
         self.device = next(model.parameters()).device
@@ -100,9 +123,13 @@ class GraphPPO:
             from .mlp_kernels import DenseStep, EncoderStep
 
             self.fast = (EncoderStep if deep else DenseStep)(model, MB)
+            self.fast.lr = float(lr)
+            if anchor_coef:
+                self.fast.anchor = deepcopy(model).eval().requires_grad_(False)
+                self.fast.anchor_coef = float(anchor_coef)
         else:
             self.opt = torch.optim.Adam(
-                model.parameters(), lr=3e-4, fused=True, capturable=True
+                model.parameters(), lr=lr, fused=True, capturable=True
             )
         self.capacity = max(capacity, MB)
         self.b = torch.empty((self.capacity, 128), device=self.device)
@@ -110,6 +137,8 @@ class GraphPPO:
         self.target = torch.empty_like(self.adv)
         self.ids = torch.arange(MB, device=self.device)
         self._capture()
+        if streaming:
+            self._capture_verification()
 
     def _step(self, ids):
         if self.fast is not None:
@@ -150,6 +179,47 @@ class GraphPPO:
             for value in state.values():
                 value.zero_()
 
+    @torch.no_grad()
+    def _capture_verification(self):
+        # Use the same parameters and fixed batch as training, without Adam writes.
+        self._verify_block = self.b[:MB].clone()
+        self._verify_graph = torch.cuda.CUDAGraph()
+        side = torch.cuda.Stream(device=self.device)
+        side.wait_stream(self.stream)
+        with torch.cuda.stream(side):
+            self.fast.verify(self._verify_block)
+            with torch.cuda.graph(self._verify_graph, stream=side):
+                self._error = self.fast.verify(self._verify_block)
+        self.stream.wait_stream(side)
+
+    @torch.no_grad()
+    def _verify_all(self, b):
+        if len(b) < MB:
+            return self.fast.verify(b)
+        # Overlap only the last verification window. Optimizer tails stay exact.
+        errors = []
+        for start in range(0, len(b), MB):
+            start = min(start, len(b) - MB)
+            self._verify_block.copy_(b[start : start + MB])
+            self._verify_graph.replay()
+            errors.append(self._error.clone())
+        return torch.stack(errors).max()
+
+    @torch.no_grad()
+    def _table_targets(self, live, pay, dealer, count):
+        t, n = live.shape
+        if t * n >= 2**31 or n >= 2**29:
+            raise ValueError("rollout too large for 32-bit indices")
+        prefix = live.flatten().cumsum(0, dtype=torch.int32)
+        seat = (torch.arange(4, device=self.device) - dealer[:, None]) % 4
+        rank = (seat - pay * 4).argsort(1).argsort(1)
+        rewards = ((3 - 2 * rank).double() / 3).float().contiguous()
+        adv = self.adv[:count]
+        self.fast.kernels.call(
+            "table_gae", n, prefix, self.b, rewards, adv, self.target, t, n
+        )
+        adv.copy_((adv - adv.mean()) / adv.std(correction=0).clamp_min(1e-8))
+
     def update(self, buf, pay, dealer, perms, mark=lambda: None):
         _require_fp32()
         if isinstance(self.model, TilePolicy) and torch.backends.cudnn.allow_tf32:
@@ -177,7 +247,8 @@ class GraphPPO:
         ):
             raise ValueError("bad input shape or stream")
         self.arena.n = n
-        ts, lanes = torch.where(buf[:, :, 37:124].sum(2) > 0)
+        live = buf[:, :, 37:124].sum(2) > 0
+        ts, lanes = torch.where(live)
         if len(ts) != count:
             raise ValueError("permutation length does not match rollout")
         b = self.b[:count]
@@ -195,11 +266,16 @@ class GraphPPO:
         if not bool(ok):
             raise ValueError("invalid seat, action or permutation index")
         mark()
-        adv, target = prepare(self.arena, b, lanes, pay, dealer)
-        self.adv[:count].copy_(adv)
-        self.target[:count].copy_(target)
+        if self.streaming:
+            self._table_targets(live, pay, dealer, count)
+        else:
+            adv, target = prepare(self.arena, b, lanes, pay, dealer)
+            self.adv[:count].copy_(adv)
+            self.target[:count].copy_(target)
         mark()
-        if self.fast is not None:
+        if self.streaming:
+            drift = self._verify_all(b)
+        elif self.fast is not None:
             drift = self.fast.verify(b)
         else:
             with torch.no_grad():
@@ -216,6 +292,15 @@ class GraphPPO:
         if not bool(drift < 1e-4):
             raise ValueError("invalid or stale behavior log-probability")
         mark()
+        losses = self._optimize(perms)
+        if self.fast is not None and bool(self.fast.coeff[4]):
+            raise FloatingPointError(
+                "non-finite minibatch: optimizer stopped, reset required"
+            )
+        return losses, drift, count
+
+    def _optimize(self, perms):
+        """Run two epochs after local trajectory checks and advantage estimation."""
         losses = []
         for order in perms:
             for ids in order.split(MB):
@@ -225,9 +310,4 @@ class GraphPPO:
                     losses.append(self.loss.clone())
                 else:
                     losses.append(self._step(ids))
-        if self.fast is not None:
-            if bool(self.fast.coeff[4]):
-                raise FloatingPointError(
-                    "non-finite minibatch: optimizer stopped, reset required"
-                )
-        return torch.stack(losses), drift, count
+        return torch.stack(losses)

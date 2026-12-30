@@ -1,0 +1,53 @@
+\documentclass[tikz,border=0pt]{standalone}
+\input{style.tex}
+\definecolor{rust}{HTML}{99501D}
+\definecolor{pine}{HTML}{04715D}
+\newcommand{\frameplot}[4]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \y/\lab in {#3}{
+      \draw[rulegray,dotted,line width=.38pt] (0,\y)--(74,\y);
+      \node[anchor=east] at (-1.5,\y) {\lab};}
+    \foreach \x/\lab in {#4}{
+      \draw[ink,line width=.38pt] (\x,0)--++(0,-.9);
+      \node[anchor=north] at (\x,-1.45) {\lab};}
+    \draw[muted,densely dotted,line width=.5pt] (37,0)--(37,32);
+    \draw[ink,line width=.45pt] (0,32)--(0,0)--(74,0);
+  \end{scope}}
+\newcommand{\curve}[5]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[line width=.77pt,color=#3,#4] plot coordinates {#5};
+  \end{scope}}
+\newcommand{\legend}[4]{%
+  \draw[#2,#3,line width=.95pt] (#1,\y)--++(7,0);
+  \node[anchor=west] at (#1+8.5,\y) {#4};}
+\newcommand{\fig}{%
+\begin{tikzpicture}[x=1mm,y=1mm,text=ink,font=\typesize{9.3},every node/.style={inner sep=0pt}]
+  \path[use as bounding box,fill=white] (0,0) rectangle (202,127);
+  \node[anchor=west,font=\typesize{11.2}] at (2,122) {\bi{Policy drift during self-play}{持续自博弈中的策略变化}};
+  \def\y{122}
+  \legend{117}{ink}{solid}{RiichiForge}
+  \legend{156}{ink}{dashed}{MahJax + JAX}
+  \draw[ink,line width=.45pt] (2,117)--(200,117);
+  \node[font=\typesize{10.5}] at (61,112) {ResNet};
+  \node[font=\typesize{10.5}] at (159,112) {Transformer};
+  \node[rotate=90] at (5,87) {\bi{Wins (\%)}{和牌率（\%）}};
+  \node[rotate=90] at (5,36) {\bi{Open (\%)}{副露率（\%）}};
+  \foreach \x in {24,122}{
+     \frameplot{\x}{71}{0/70,8/75,16/80,24/85,32/90}{0/0,14.8/2,29.6/4,44.4/6,59.2/8,74/10}
+     \frameplot{\x}{20}{0/10,8/20,16/30,24/40,32/50}{0/0,18.5/5,37/10,55.5/15,74/20}}
+  \def\y{107}
+  \node[anchor=west] at (15,\y) {\bi{8,192 tables}{8,192 桌}};
+  \legend{68}{rust}{solid}{$\eta=3\times10^{-4}$}
+  \legend{126}{forge}{solid}{$\eta=3\times10^{-5}$}
+  \def\y{56}
+  \node[anchor=west] at (15,\y) {\bi{512 tables}{512 桌}};
+  \legend{68}{forge}{solid}{$\eta=3\times10^{-5}$}
+  \legend{126}{pine}{solid}{$\eta=3\times10^{-5}$\quad $+0.2\,\mathrm{KL}$}
+  \input{series.tex}
+  \node at (101,9) {\bi{PPO update index. The dotted vertical marks the checkpoint reload.}{横轴为 PPO 更新轮次，竖向虚线标记中途重新载入检查点。}};
+  \node at (101,3.5) {\bi{Opening counts a player once per hand, regardless of the number of calls.}{副露率按玩家小局去重。每名玩家每小局做出多次副露也只计一次。}};
+\end{tikzpicture}}
+\begin{document}
+\zhfalse\fig
+\zhtrue\fig
+\end{document}

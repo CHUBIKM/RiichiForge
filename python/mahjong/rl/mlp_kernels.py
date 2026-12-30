@@ -23,10 +23,12 @@ class Kernels:
         self.handles = {}
         for name in (
             "ppo_grad",
+            "ppo_grad_anchor",
             "bias88",
             "squared_norm",
             "coefficients",
             "clipped_adam",
+            "table_gae",
         ):
             handle = PTR()
             _checked(
@@ -38,8 +40,15 @@ class Kernels:
             self.handles[name] = handle
 
     def call(self, name, count, *args):
-        vals = [ct.c_int(t) if isinstance(t, int) else PTR(t.data_ptr()) for t in args]
-        threads = 1 if count == 1 else 256
+        vals = [
+            ct.c_int(t)
+            if isinstance(t, int)
+            else ct.c_double(t)
+            if isinstance(t, float)
+            else PTR(t.data_ptr())
+            for t in args
+        ]
+        threads = 32 if name == "table_gae" else (1 if count == 1 else 256)
         CudaDiscard._launch(
             self,
             self.handles[name],
@@ -55,6 +64,7 @@ class DenseStep:
 
     def __init__(self, model, mb):
         self.device = next(model.parameters()).device
+        self.lr = 3e-4
         self.kernels = Kernels(self.device)
         # Preserve channel-last convolution layout in the contiguous optimizer
         # buffer. The gradients use identical strides, so Adam sees matching IDs.
@@ -111,6 +121,12 @@ class DenseStep:
 
     @torch.no_grad()
     def step(self, b, adv, target, ids):
+        loss = self.backward(b, adv, target, ids)
+        self.apply(loss)
+        return loss
+
+    @torch.no_grad()
+    def backward(self, b, adv, target, ids):
         n = len(ids)
         m = b.index_select(0, ids)
         x = m[:, :124]
@@ -140,15 +156,13 @@ class DenseStep:
         torch.ops.aten.threshold_backward.grad_input(d1, h1, 0.0, grad_input=d1)
         torch.mm(d1.t(), x, out=dw1)
         torch.mv(d1.t(), ones, out=db1)
-        loss = rows.mean()
-        self.apply(loss)
-        return loss
+        return rows.mean()
 
     def apply(self, loss):
         self.kernels.call(
             "squared_norm", 256 * 256, self.grad, self.parts, self.vec.numel()
         )
-        self.kernels.call("coefficients", 256, self.parts, loss, self.coeff)
+        self.kernels.call("coefficients", 256, self.parts, loss, self.coeff, self.lr)
         self.kernels.call(
             "clipped_adam",
             self.vec.numel(),
@@ -168,6 +182,7 @@ class EncoderStep(DenseStep):
         super().__init__(model, mb)
         self.model = model
         self.layers = tuple(model.parameters())
+        self.anchor = None
 
     @torch.no_grad()
     def verify(self, b, chunk=8192):
@@ -180,15 +195,37 @@ class EncoderStep(DenseStep):
         return torch.stack(errors).max()
 
     @torch.enable_grad()
-    def step(self, b, adv, target, ids):
+    def backward(self, b, adv, target, ids):
+        """Write the local mean gradient before global clipping or Adam."""
         n = len(ids)
         m = b.index_select(0, ids)
         y = self.model(m[:, :124]).contiguous()
         rows = torch.empty(n, device=self.device)
         dy = torch.empty_like(y)
-        self.kernels.call("ppo_grad", n * 32, m, y, ids, adv, target, rows, dy, n)
+        if self.anchor is None:
+            self.kernels.call("ppo_grad", n * 32, m, y, ids, adv, target, rows, dy, n)
+        else:
+            with torch.no_grad():
+                ref = self.anchor(m[:, :124])[:, :87]
+                logq = (
+                    ref.masked_fill(m[:, 37:124] == 0, -torch.inf)
+                    .log_softmax(1)
+                    .contiguous()
+                )
+            self.kernels.call(
+                "ppo_grad_anchor",
+                n * 32,
+                m,
+                y,
+                ids,
+                adv,
+                target,
+                rows,
+                dy,
+                n,
+                logq,
+                self.anchor_coef,
+            )
         grads = torch.autograd.grad(y, self.layers, dy)
         torch._foreach_copy_(self.derivs, grads)
-        loss = rows.mean()
-        self.apply(loss)
-        return loss
+        return rows.mean()

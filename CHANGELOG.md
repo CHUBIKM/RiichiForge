@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.8.0](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.8.0) · 2026-12-31
+
+- Add [continuous PPO benchmarks](docs/continuous-ppo.md) with persistent parameters and Adam moments across updates, streaming per-seat GAE, learner layout optimizations, KL-anchor sensitivity controls and verified cross-process checkpoint resume (`2.332×` ResNet and `2.393×` Transformer sustained end-to-end throughput vs native JAX at 8,192 tables on RTX PRO 6000).
+- Add [multi-GPU data-parallel PPO](docs/multi-gpu-scaling.md) with a [standalone launcher and gradient checks](bench/scaling/REPRODUCE.md) (`ParallelPPO` with `torchrun` + NCCL gradient all-reduce and split backward/optimizer graph execution) and verify 1/2/4-GPU strong and weak scaling on 4 × RTX 4090 without NVLink (`94.1%` / `93.8%` / `86.6%` weak-scaling efficiency at 4,096 tables/GPU, 72 multi-GPU updates with 100% cross-rank SHA-256 agreement on parameters and Adam moments).
+- Add [cross-architecture paired validation on RTX 4090 (Ada Lovelace SM 8.9)](docs/cross-architecture.md) against MahJax 0.3.4 + native JAX/Optax: RiichiForge leads in all 30/30 end-to-end paired trials across MLP, ResNet and Transformer at 512 and 4,096 tables (`1.200×`–`2.781×`), documenting both the stable rollout collection advantage and negative results on large-batch pure forward, the ResNet learner and 24 GB dual-framework co-residency at 8,192 tables.
+- Reserve enough rows for a full rollout when running the multi-GPU smoke test with random weights.
+- Add offline CPU audit scripts for continuous PPO, 4090 multi-GPU scaling and 4090 cross-architecture paired runs to CI.
+
+[Compare v0.7.0 and v0.8.0](https://github.com/CHUBIKM/RiichiForge/compare/v0.7.0...v0.8.0)
+
 ## [0.7.0](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.7.0) · 2026-12-15
 
 - Add [packed MLP and ResNet inference](bench/fast_infer/README.md) with stable CUDA Graph buffers, in-place policy refresh and fused residual, ReLU and window writes.

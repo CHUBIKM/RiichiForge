@@ -1,0 +1,44 @@
+\documentclass[tikz,border=0pt]{standalone}
+\input{style.tex}
+\newcommand{\panel}[2]{%
+  \begin{scope}[shift={(#1,0)}]
+  \node[font=\typesize{10.5}] at (35,69) {#2};
+  \foreach \x in {0,1,2,3}{
+    \draw[rulegray,dotted,line width=.4pt] (\x*13,18)--(\x*13,64);
+    \node[anchor=north] at (\x*13,16.8) {\x};}
+  \draw[muted,line width=.46pt] (13,18)--(13,64);
+  \draw[ink,line width=.4pt] (0,64)--(0,18)--(39,18);
+  \node[anchor=east,font=\typesize{8.8}] at (56,62.4) {CUDA};
+  \node[anchor=east,font=\typesize{8.8}] at (71,62.4) {JAX};
+  \end{scope}}
+\newcommand{\rate}[6]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \draw[forge,line width=.7pt] (13,0)--(#3,0);
+  \fill[forge] (#3,0) circle (.84);
+  \node[anchor=west,font=\typesize{9}] at (#3+1.4,0) {#4$\times$};
+  \node[anchor=east] at (56,0) {#5};
+  \node[anchor=east] at (71,0) {#6};
+  \end{scope}}
+\newcommand{\fig}{%
+\begin{tikzpicture}[x=1mm,y=1mm,text=ink,font=\typesize{9.5},every node/.style={inner sep=0pt}]
+  \path[use as bounding box,fill=white] (0,0) rectangle (202,84);
+  \node[anchor=west,font=\typesize{11.4}] at (2,79) {\bi{Continuous PPO throughput}{连续 PPO 训练吞吐量}};
+  \node[anchor=east,font=\typesize{9.6}] at (200,79) {\GPU\quad $\eta=3\times10^{-5}$};
+  \draw[ink,line width=.5pt] (2,74)--(200,74);
+  \node[anchor=west] at (2,69) {\bi{Model}{模型}};
+  \node[anchor=east] at (33,69) {\bi{Tables}{桌数}};
+  \node[anchor=west] at (2,50.5) {ResNet};
+  \node[anchor=west] at (2,27.5) {Transformer};
+  \foreach \y/\n in {57/512,50.5/4096,44/8192,34/512,27.5/4096,21/8192}{
+    \node[anchor=east] at (33,\y) {\n};}
+  \draw[rulegray,line width=.35pt] (2,39)--(200,39);
+  \panel{40}{\bi{(a) Learner only}{(a) 独立轨迹上的学习阶段}}
+  \panel{129}{\bi{(b) Full training loop}{(b) 端到端连续训练}}
+  \input{series.tex}
+  \node at (101,9) {\bi{Points show CUDA / JAX ratios. Columns give millions of active decisions per second.}{点为 CUDA 相对原生 JAX 的吞吐倍率，右侧两列的单位为百万次有效决策每秒。}};
+  \node at (101,3.5) {\bi{Each backend retains its own weights and Adam state. One training update warms up each run.}{两端独立保留策略参数和 Adam 状态。首轮更新参与训练，不计入吞吐量。}};
+\end{tikzpicture}}
+\begin{document}
+\zhfalse\fig
+\zhtrue\fig
+\end{document}

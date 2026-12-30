@@ -1,0 +1,73 @@
+{
+  "batch": 8192,
+  "scale": 1.0,
+  "job": "70853",
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.13.0+cu130",
+  "cuda": {
+    "steps": 5417893,
+    "hands": 85231,
+    "wins": 73713,
+    "trace": "7132a25f36939efb5b8d748b9e1a9b63366f5163f87d0e0535ece0080081e157",
+    "pay": "35dd0a81ab64ae67306403b7ae4c833a3441668d171c7eebfcc2df4de6ef813e"
+  },
+  "mahjax": "0.3.4",
+  "jax": {
+    "steps": 5417893,
+    "hands": 85231,
+    "wins": 73713,
+    "trace": "7132a25f36939efb5b8d748b9e1a9b63366f5163f87d0e0535ece0080081e157",
+    "pay": "35dd0a81ab64ae67306403b7ae4c833a3441668d171c7eebfcc2df4de6ef813e"
+  },
+  "kind": "mlp",
+  "initial": "29e0b4208a46b2b51726926dc146db935756a966dfd83b35aac47eab1593848b",
+  "params": 120408,
+  "source": "39519687bb5ebacd43e78ab25c8902490502c18ef3d21c863cbe9d0593d80ac1",
+  "training_source": "1e37524f1f3a23cbe56911df1d05a93ae70c470a6e585b0d995c8ee69e85e6a6",
+  "optax": "0.2.6",
+  "bc": "eb76a53441c01ac88c817a47b06e13ca429b12404d2b5d7b174f673648230b52",
+  "precision": {
+    "matmul_tf32": false,
+    "cudnn_tf32": false,
+    "autocast": false,
+    "jax_precision": "highest",
+    "sm": [
+      8,
+      9
+    ]
+  },
+  "autograd": [
+    {
+      "n": 17,
+      "loss_error": 0.0,
+      "relative_grad": 1.8145391322832438e-07,
+      "max_weight_error": 8.743256330490112e-06
+    },
+    {
+      "n": 8192,
+      "loss_error": 0.0,
+      "relative_grad": 4.241359761181229e-07,
+      "max_weight_error": 5.513429641723633e-07
+    }
+  ],
+  "wall_sha": "3a1a7154daaa23854ac8329e38b26bacd3d78e880f8d86fb81e2849f5e5a51c0",
+  "dealer_sha": "74217a6595e4ce513f525dd34b9e33aa76c77a02763189d0a313b9f473f98bf0",
+  "inference_impl": "PackedPolicy",
+  "gumbel_sha": "cdfc223112242982a2403f09ff7619ebaaee5fdf088c5d4c1307d69ec524c012",
+  "versions": {
+    "cuda": "13.0",
+    "jax": "0.7.2"
+  },
+  "seed": 79231,
+  "repeat": 5,
+  "ticks": 1600,
+  "permutation": "1b4109810c5eb169e3b97331ef32dfd1320fed22efee1ef8f6458a8e4b0abbcf",
+  "mismatched_games": [],
+  "mismatched_pay": [],
+  "matching_games": 8192,
+  "matching_pay": 8192,
+  "trials": [],
+  "split_norm": false,
+  "specialized_learning": false,
+  "fused_transformer": false
+}

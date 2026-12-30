@@ -68,7 +68,9 @@ class ShortOps:
                 or delta.numel() != n * 512
                 or (window is not None and window.numel() != n * 1536)
             ):
-                raise ValueError("expected 8 x 64 features and optional 8 x 192 windows")
+                raise ValueError(
+                    "expected 8 x 64 features and optional 8 x 192 windows"
+                )
         args = [PTR() if t is None else PTR(t.data_ptr()) for t in tensors] + [
             ct.c_int(n)
         ]
@@ -142,7 +144,7 @@ class Attention8(torch.autograd.Function):
 
 class Conv8(torch.autograd.Function):
     @staticmethod
-    def forward(ctx, x, weight, bias):
+    def forward(ctx, x, weight, bias, transpose=False, relu=False):
         if (
             x.shape[1:] != (8, 64)
             or weight.shape != (64, 64, 1, 3)
@@ -152,15 +154,23 @@ class Conv8(torch.autograd.Function):
         packed = x.new_empty((len(x) * 8, 192))
         ops(x.device).call("window8", len(x), x, packed)
         w = weight.permute(0, 2, 3, 1).reshape(64, 192)
-        ctx.save_for_backward(packed, w)
-        return torch.addmm(bias, packed, w.t()).view(-1, 8, 64)
+        wt = w.t().contiguous() if transpose else w.t()
+        y = (
+            torch._addmm_activation(bias, packed, wt)
+            if relu
+            else torch.addmm(bias, packed, wt)
+        )
+        ctx.save_for_backward(packed, w, y if relu else None)
+        return y.view(-1, 8, 64)
 
     @staticmethod
     @once_differentiable
     def backward(ctx, dy):
-        x, w = ctx.saved_tensors
+        x, w, act = ctx.saved_tensors
         n = len(dy)
         g = dy.reshape(-1, 64)
+        if act is not None:
+            g = torch.ops.aten.threshold_backward.default(g, act, 0.0)
         if n % 256 == 0:
             dw = torch.bmm(
                 g.view(-1, 512, 64).transpose(1, 2), x.view(-1, 512, 192)
@@ -169,7 +179,9 @@ class Conv8(torch.autograd.Function):
             dw = g.t() @ x
         dx = dy.new_empty((n, 8, 64))
         ops(dy.device).call("fold8", n, g @ w, dx)
-        return dx, dw.reshape(64, 1, 3, 64).permute(0, 3, 1, 2), g.sum(0)
+        return (dx, dw.reshape(64, 1, 3, 64).permute(0, 3, 1, 2), g.sum(0), None, None)[
+            : len(ctx.needs_input_grad)
+        ]
 
 
 class Norm64(torch.autograd.Function):
@@ -243,7 +255,7 @@ class LinearTile(torch.autograd.Function):
     """FP32 linear or linear+ReLU, tiled bias reduction, optional split-K dW."""
 
     @staticmethod
-    def forward(ctx, x, w, b, relu, split):
+    def forward(ctx, x, w, b, relu, split, pack=False):
         h = x.reshape(-1, x.size(-1))
         if (
             w.shape[0] not in (64, 128, 192, 512)
@@ -251,9 +263,8 @@ class LinearTile(torch.autograd.Function):
             or not x.is_cuda
         ):
             raise ValueError("unsupported linear shape or dtype")
-        result = (
-            torch._addmm_activation(b, h, w.t()) if relu else torch.addmm(b, h, w.t())
-        )
+        wt = w.t().contiguous() if pack and len(h) == 8192 * 8 else w.t()
+        result = torch._addmm_activation(b, h, wt) if relu else torch.addmm(b, h, wt)
         ctx.save_for_backward(h, w, result if relu else None)
         ctx.shape = x.shape
         ctx.split = split
@@ -277,7 +288,7 @@ class LinearTile(torch.autograd.Function):
             dw = torch.bmm(d, h.reshape(ctx.split, -1, h.shape[1])).sum(0)
         else:
             dw = g.t() @ h
-        return dx, dw, db, None, None
+        return (dx, dw, db, None, None, None)[: len(ctx.needs_input_grad)]
 
 
 def transformer8(net, obs):
@@ -289,7 +300,9 @@ def transformer8(net, obs):
         split = (
             net.split_k if layer.out_features == 128 or layer.in_features == 128 else 1
         )
-        return LinearTile.apply(x, layer.weight, layer.bias, relu, split)
+        return LinearTile.apply(
+            x, layer.weight, layer.bias, relu, split, net.pack_training
+        )
 
     def norm(layer, x, skip=None):
         if not net.fuse_norm:

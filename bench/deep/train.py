@@ -55,7 +55,7 @@ def check_grad(learner, original, buf):
         tgt = torch.cos(torch.arange(m, device="cuda").float())
         ids = torch.arange(m - 1, -1, -1, device="cuda")
         ref = deepcopy(original)
-        opt = torch.optim.Adam(ref.parameters(), lr=0.0003, fused=True)
+        opt = torch.optim.Adam(ref.parameters(), lr=learner.fast.lr, fused=True)
         loss = minibatch(ref, x[ids], adv[ids], tgt[ids])
         loss.backward()
         grad = torch.cat([p.grad.flatten() for p in ref.parameters()])

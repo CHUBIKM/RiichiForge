@@ -1,0 +1,341 @@
+{
+  "config": {
+    "model": "resnet",
+    "tables": 4096,
+    "world": 1,
+    "warmup": 1,
+    "rounds": 5,
+    "seed": 1540001,
+    "rank_stride": 10000000,
+    "epochs": 2,
+    "minibatch": 8192,
+    "lr": 3e-05,
+    "anchor_coef": 0.2,
+    "tf32": false,
+    "attention": null,
+    "deal": "native_red_4p",
+    "horizon": 2304,
+    "noise_chunk": 32,
+    "job": "70733",
+    "host": "node18",
+    "python": "3.13.12",
+    "torch": "2.13.0+cu130",
+    "cuda": "13.0",
+    "nccl": [
+      2,
+      29,
+      7
+    ],
+    "devices": [
+      {
+        "rank": 0,
+        "name": "NVIDIA GeForce RTX 4090",
+        "bus": 39,
+        "sm": [
+          8,
+          9
+        ],
+        "bytes": 25250627584
+      }
+    ],
+    "gradient_bytes": 831840
+  },
+  "initial": [
+    {
+      "step": 0,
+      "p": "af1008e8d8835bc14ebd04f0e0d74e1439e94ae7796d9d8ea62289e95b8ee042",
+      "p_norm": 60.36768026554172,
+      "m": "33e4210a591bfd0b962c6612ab54f0a45569098b06d54b818fd14397935826f7",
+      "m_norm": 0.0,
+      "v": "33e4210a591bfd0b962c6612ab54f0a45569098b06d54b818fd14397935826f7",
+      "v_norm": 0.0
+    }
+  ],
+  "setup_s": [
+    1.3878302089869976
+  ],
+  "history": [
+    {
+      "update": 1,
+      "warmup": true,
+      "ranks": [
+        {
+          "rank": 0,
+          "seed": 1540001,
+          "decisions": 2750155,
+          "hands": 42498,
+          "ticks": 1408,
+          "collect_s": 2.055478686466813,
+          "learn_s": 4.815239168703556,
+          "total_s": 6.870717855170369,
+          "all_reduce_s": 0.0,
+          "all_reduces": 0,
+          "steps": 672,
+          "loss": 0.004494015593081713,
+          "drift": 1.6689300537109375e-05,
+          "finite": true,
+          "errors": 0,
+          "unsettled": 0,
+          "bad_matches": 0,
+          "bad_pay": 0,
+          "after": {
+            "step": 672,
+            "p": "9349ad4382c7979f913e9c0a77889ced1de4476cc707e9bdd769c0d1c2710aae",
+            "p_norm": 60.37232366200306,
+            "m": "2f2385f7447fb803e8c163e346809971eb760f1e0078302421b1508e7e4e63c5",
+            "m_norm": 0.10115098778892904,
+            "v": "5b4d34f867f59af866111e29fa091099467c1463ccf3d36e4e1d5005ffded88f",
+            "v_norm": 0.0004369738796005736
+          },
+          "allocated_mib": 7504.70751953125,
+          "reserved_mib": 9144.0,
+          "open_seats": 61953,
+          "chi": 46622,
+          "pon": 54542,
+          "kan": 3455,
+          "riichi": 45654,
+          "probe": 32768,
+          "approx_kl": 0.0017541232518851757,
+          "clip_fraction": 0.0206298828125,
+          "entropy": 0.38858649134635925,
+          "value_rms": 0.011095253750681877
+        }
+      ]
+    },
+    {
+      "update": 2,
+      "warmup": false,
+      "ranks": [
+        {
+          "rank": 0,
+          "seed": 1540002,
+          "decisions": 2717972,
+          "hands": 42251,
+          "ticks": 1440,
+          "collect_s": 1.9840969210490584,
+          "learn_s": 4.71100065484643,
+          "total_s": 6.695097575895488,
+          "all_reduce_s": 0.0,
+          "all_reduces": 0,
+          "steps": 664,
+          "loss": 0.004883721470832825,
+          "drift": 2.1696090698242188e-05,
+          "finite": true,
+          "errors": 0,
+          "unsettled": 0,
+          "bad_matches": 0,
+          "bad_pay": 0,
+          "after": {
+            "step": 1336,
+            "p": "1fb00a122484fa6faf749559677a2e649cc482295036767818de3dccb82456c2",
+            "p_norm": 60.3770690060971,
+            "m": "6238990e9602004112a39d9b410a41d8662e3f722948048e2f7154e7c18e6d1f",
+            "m_norm": 0.0957203749233654,
+            "v": "bd619e035a4a6595bff9e5e410ec3e3aa46c771ca0e0862f62789b63ac689bc0",
+            "v_norm": 0.0006454066182288153
+          },
+          "allocated_mib": 7504.70751953125,
+          "reserved_mib": 9144.0,
+          "open_seats": 61202,
+          "chi": 44601,
+          "pon": 54339,
+          "kan": 3325,
+          "riichi": 45588,
+          "probe": 32768,
+          "approx_kl": 0.0018355308566242456,
+          "clip_fraction": 0.021728515625,
+          "entropy": 0.3868010938167572,
+          "value_rms": 0.014085753820836544
+        }
+      ]
+    },
+    {
+      "update": 3,
+      "warmup": false,
+      "ranks": [
+        {
+          "rank": 0,
+          "seed": 1540003,
+          "decisions": 2737105,
+          "hands": 42231,
+          "ticks": 1376,
+          "collect_s": 1.9423428196460009,
+          "learn_s": 4.775798880495131,
+          "total_s": 6.718141700141132,
+          "all_reduce_s": 0.0,
+          "all_reduces": 0,
+          "steps": 670,
+          "loss": 0.0049392906948924065,
+          "drift": 1.5497207641601562e-05,
+          "finite": true,
+          "errors": 0,
+          "unsettled": 0,
+          "bad_matches": 0,
+          "bad_pay": 0,
+          "after": {
+            "step": 2006,
+            "p": "36a4b790a372f8e999336002011a4f9031684ee7afa3aebb5bf1335eaa6864e1",
+            "p_norm": 60.38319559569141,
+            "m": "e5fd5fe6e605e6966b6f58cdc51aeb320741715d54ea79f36d9a80d6238c4b98",
+            "m_norm": 0.09732975715781277,
+            "v": "5ee50ca7b05d6eed7b7c4e75962dfc0c1103e283d8293b4d696b98fb08bfc88d",
+            "v_norm": 0.0007559543812146306
+          },
+          "allocated_mib": 7504.70751953125,
+          "reserved_mib": 9144.0,
+          "open_seats": 60221,
+          "chi": 44985,
+          "pon": 52860,
+          "kan": 3441,
+          "riichi": 46240,
+          "probe": 32768,
+          "approx_kl": 0.0018683398375287652,
+          "clip_fraction": 0.021575927734375,
+          "entropy": 0.3831977844238281,
+          "value_rms": 0.013745133765041828
+        }
+      ]
+    },
+    {
+      "update": 4,
+      "warmup": false,
+      "ranks": [
+        {
+          "rank": 0,
+          "seed": 1540004,
+          "decisions": 2731628,
+          "hands": 42264,
+          "ticks": 1440,
+          "collect_s": 2.005165260285139,
+          "learn_s": 4.774027936160564,
+          "total_s": 6.7791931964457035,
+          "all_reduce_s": 0.0,
+          "all_reduces": 0,
+          "steps": 668,
+          "loss": 0.005179079249501228,
+          "drift": 2.09808349609375e-05,
+          "finite": true,
+          "errors": 0,
+          "unsettled": 0,
+          "bad_matches": 0,
+          "bad_pay": 0,
+          "after": {
+            "step": 2674,
+            "p": "be0b9286f5175241eefc797dca54e18d3ac56a83e62077084e81b872f9acbd72",
+            "p_norm": 60.38714751768282,
+            "m": "d2f9ef14843c866ae300965b995ed9a9b025f7e0a29f90e19f6a7769e28990d0",
+            "m_norm": 0.09530238041948787,
+            "v": "7619b02963bd86fb11d21f20af3076650f5b5b80b9b5b81dd57e8f983e2a5790",
+            "v_norm": 0.0008100634179746806
+          },
+          "allocated_mib": 7504.70751953125,
+          "reserved_mib": 9144.0,
+          "open_seats": 58089,
+          "chi": 43511,
+          "pon": 50734,
+          "kan": 3396,
+          "riichi": 46765,
+          "probe": 32768,
+          "approx_kl": 0.0016382948961108923,
+          "clip_fraction": 0.018707275390625,
+          "entropy": 0.3851777911186218,
+          "value_rms": 0.013162904419004917
+        }
+      ]
+    },
+    {
+      "update": 5,
+      "warmup": false,
+      "ranks": [
+        {
+          "rank": 0,
+          "seed": 1540005,
+          "decisions": 2734081,
+          "hands": 42374,
+          "ticks": 1472,
+          "collect_s": 2.0231825578957796,
+          "learn_s": 4.780476983636618,
+          "total_s": 6.803659541532397,
+          "all_reduce_s": 0.0,
+          "all_reduces": 0,
+          "steps": 668,
+          "loss": 0.0051574199460446835,
+          "drift": 1.9550323486328125e-05,
+          "finite": true,
+          "errors": 0,
+          "unsettled": 0,
+          "bad_matches": 0,
+          "bad_pay": 0,
+          "after": {
+            "step": 3342,
+            "p": "9f7ec10076fb399be57a7d398493a46d2b43b774fbf724d181019517d279e20a",
+            "p_norm": 60.39195434113068,
+            "m": "665d93dabbef5241518d7ad563ad0df2105fe5da904f9d6806dbf9f357042752",
+            "m_norm": 0.09763747384742368,
+            "v": "0e3f4df2b4ec5247586ce5dd1ad14e0a6e396c793ec28320d489a745eb3d68ca",
+            "v_norm": 0.0008393112115073329
+          },
+          "allocated_mib": 7504.70751953125,
+          "reserved_mib": 9144.0,
+          "open_seats": 59145,
+          "chi": 44197,
+          "pon": 52179,
+          "kan": 3316,
+          "riichi": 46700,
+          "probe": 32768,
+          "approx_kl": 0.0018457173136994243,
+          "clip_fraction": 0.022705078125,
+          "entropy": 0.38314133882522583,
+          "value_rms": 0.014231013134121895
+        }
+      ]
+    },
+    {
+      "update": 6,
+      "warmup": false,
+      "ranks": [
+        {
+          "rank": 0,
+          "seed": 1540006,
+          "decisions": 2731985,
+          "hands": 42282,
+          "ticks": 1440,
+          "collect_s": 2.0019775731489062,
+          "learn_s": 4.779567993246019,
+          "total_s": 6.781545566394925,
+          "all_reduce_s": 0.0,
+          "all_reduces": 0,
+          "steps": 668,
+          "loss": 0.005312456749379635,
+          "drift": 2.6226043701171875e-05,
+          "finite": true,
+          "errors": 0,
+          "unsettled": 0,
+          "bad_matches": 0,
+          "bad_pay": 0,
+          "after": {
+            "step": 4010,
+            "p": "5d74528e3df813d944f7ae1869e10724585f0fc2661c485c84b1659d3342b63b",
+            "p_norm": 60.39694725699545,
+            "m": "d53e7eb371071f13276667bdb1beaa671664f0b8d520ad9ab0c6f3b3485e641c",
+            "m_norm": 0.09819463402677844,
+            "v": "b65e1ae4d0fcec065d73adc018d535cab32f3dfe4aa61380dd849b6cf6a73556",
+            "v_norm": 0.0008531476680477699
+          },
+          "allocated_mib": 7504.70751953125,
+          "reserved_mib": 9144.0,
+          "open_seats": 59789,
+          "chi": 43828,
+          "pon": 53828,
+          "kan": 3423,
+          "riichi": 46124,
+          "probe": 32768,
+          "approx_kl": 0.002279657870531082,
+          "clip_fraction": 0.0286865234375,
+          "entropy": 0.3902793526649475,
+          "value_rms": 0.013446923345327377
+        }
+      ]
+    }
+  ]
+}

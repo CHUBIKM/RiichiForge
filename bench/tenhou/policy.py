@@ -33,7 +33,7 @@ def weights(net):
     )
 
 
-def from_bc(folder, scale):
+def from_bc(folder, scale, *, device="cuda"):
     # A common exact FP32 grid keeps the first policy identical across matmul implementations.
     model = network()
     model.load_state_dict(
@@ -44,7 +44,7 @@ def from_bc(folder, scale):
             p.copy_((p * 64).round() / 64)
         model[-1].weight[:87].mul_(scale)
         model[-1].bias[:87].mul_(scale)
-    return model.cuda()
+    return model.to(device)
 
 
 def encode(root, folder):

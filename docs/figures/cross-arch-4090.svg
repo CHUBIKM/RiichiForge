@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 596" role="img" aria-label="同卡端到端配对倍率，4090 和 PRO 6000">
+<rect width="960" height="596" fill="#fbfcfe"/>
+<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,sans-serif" fill="#142c44">
+<text x="26" y="38" font-size="23" fill="#142c44" font-weight="700" text-anchor="start">每秒有效决策数  ·  RiichiForge / MahJax + JAX</text>
+<text x="26" y="67" font-size="15" fill="#485f75" font-weight="400" text-anchor="start">一次完整半庄采集与两轮 PPO 更新   /   五轮配对中位数</text>
+<circle cx="633.00" cy="63" r="5" fill="#007771" stroke="#007771" stroke-width="2"/>
+<text x="647" y="68" font-size="14" fill="#007771" font-weight="600" text-anchor="start">RTX 4090</text>
+<circle cx="754.00" cy="63" r="5" fill="#fbfcfe" stroke="#96510a" stroke-width="2"/>
+<text x="768" y="68" font-size="14" fill="#96510a" font-weight="600" text-anchor="start">RTX PRO 6000</text>
+<text x="26" y="108" font-size="13" fill="#485f75" font-weight="600" text-anchor="start">模型</text>
+<text x="154" y="108" font-size="13" fill="#485f75" font-weight="600" text-anchor="start">桌数</text>
+<text x="773" y="108" font-size="13" fill="#485f75" font-weight="600" text-anchor="start">4090</text>
+<text x="859" y="108" font-size="13" fill="#485f75" font-weight="600" text-anchor="start">PRO 6000</text>
+<text x="222.0" y="108" font-size="13" fill="#142c44" font-weight="400" text-anchor="middle">0.5×</text>
+<path d="M222.00 121 L222.00 522" stroke="#e1e7ed" stroke-width="1"/>
+<text x="303.3333333333333" y="108" font-size="13" fill="#142c44" font-weight="400" text-anchor="middle">1×</text>
+<path d="M303.33 121 L303.33 522" stroke="#93a5b7" stroke-width="2"/>
+<text x="384.66666666666663" y="108" font-size="13" fill="#142c44" font-weight="400" text-anchor="middle">1.5×</text>
+<path d="M384.67 121 L384.67 522" stroke="#e1e7ed" stroke-width="1"/>
+<text x="466.0" y="108" font-size="13" fill="#142c44" font-weight="400" text-anchor="middle">2×</text>
+<path d="M466.00 121 L466.00 522" stroke="#e1e7ed" stroke-width="1"/>
+<text x="547.3333333333333" y="108" font-size="13" fill="#142c44" font-weight="400" text-anchor="middle">2.5×</text>
+<path d="M547.33 121 L547.33 522" stroke="#e1e7ed" stroke-width="1"/>
+<text x="628.6666666666667" y="108" font-size="13" fill="#142c44" font-weight="400" text-anchor="middle">3×</text>
+<path d="M628.67 121 L628.67 522" stroke="#e1e7ed" stroke-width="1"/>
+<text x="710.0" y="108" font-size="13" fill="#142c44" font-weight="400" text-anchor="middle">3.5×</text>
+<path d="M710.00 121 L710.00 522" stroke="#e1e7ed" stroke-width="1"/>
+<path d="M26.00 121 L932.00 121" stroke="#cdd8e1" stroke-width="1"/>
+<text x="26" y="148" font-size="15" fill="#142c44" font-weight="600" text-anchor="start">MLP</text>
+<text x="183" y="148" font-size="15" fill="#142c44" font-weight="400" text-anchor="end">512</text>
+<text x="928" y="148" font-size="15" fill="#96510a" font-weight="500" text-anchor="end">1.750×</text>
+<path d="M432.07 143 L425.26 143" stroke="#b8c6d4" stroke-width="2"/>
+<path d="M430.00 143 L432.86 143" stroke="#007771" stroke-width="3"/>
+<circle cx="432.07" cy="143" r="5" fill="#007771" stroke="#007771" stroke-width="2"/>
+<text x="819" y="148" font-size="15" fill="#007771" font-weight="700" text-anchor="end">1.791×</text>
+<circle cx="425.26" cy="143" r="5" fill="#fbfcfe" stroke="#96510a" stroke-width="2"/>
+<text x="183" y="193" font-size="15" fill="#142c44" font-weight="400" text-anchor="end">4,096</text>
+<text x="928" y="193" font-size="15" fill="#96510a" font-weight="500" text-anchor="end">2.448×</text>
+<path d="M592.97 188 L538.79 188" stroke="#b8c6d4" stroke-width="2"/>
+<path d="M592.35 188 L594.53 188" stroke="#007771" stroke-width="3"/>
+<circle cx="592.97" cy="188" r="5" fill="#007771" stroke="#007771" stroke-width="2"/>
+<text x="819" y="193" font-size="15" fill="#007771" font-weight="700" text-anchor="end">2.781×</text>
+<circle cx="538.79" cy="188" r="5" fill="#fbfcfe" stroke="#96510a" stroke-width="2"/>
+<text x="183" y="238" font-size="15" fill="#142c44" font-weight="400" text-anchor="end">8,192</text>
+<text x="928" y="238" font-size="15" fill="#96510a" font-weight="500" text-anchor="end">3.415×</text>
+<text x="819" y="238" font-size="14" fill="#5f6d7b" font-weight="600" text-anchor="end">OOM</text>
+<circle cx="696.23" cy="233" r="5" fill="#fbfcfe" stroke="#96510a" stroke-width="2"/>
+<path d="M26.00 256 L932.00 256" stroke="#cdd8e1" stroke-width="1"/>
+<text x="26" y="283" font-size="15" fill="#142c44" font-weight="600" text-anchor="start">ResNet</text>
+<text x="183" y="283" font-size="15" fill="#142c44" font-weight="400" text-anchor="end">512</text>
+<text x="928" y="283" font-size="15" fill="#96510a" font-weight="500" text-anchor="end">1.622×</text>
+<path d="M381.11 278 L404.53 278" stroke="#b8c6d4" stroke-width="2"/>
+<path d="M380.85 278 L381.21 278" stroke="#007771" stroke-width="3"/>
+<circle cx="381.11" cy="278" r="5" fill="#007771" stroke="#007771" stroke-width="2"/>
+<text x="819" y="283" font-size="15" fill="#007771" font-weight="700" text-anchor="end">1.478×</text>
+<circle cx="404.53" cy="278" r="5" fill="#fbfcfe" stroke="#96510a" stroke-width="2"/>
+<text x="183" y="328" font-size="15" fill="#142c44" font-weight="400" text-anchor="end">4,096</text>
+<text x="928" y="328" font-size="15" fill="#96510a" font-weight="500" text-anchor="end">2.069×</text>
+<path d="M335.92 323 L477.24 323" stroke="#b8c6d4" stroke-width="2"/>
+<path d="M335.70 323 L336.01 323" stroke="#007771" stroke-width="3"/>
+<circle cx="335.92" cy="323" r="5" fill="#007771" stroke="#007771" stroke-width="2"/>
+<text x="819" y="328" font-size="15" fill="#007771" font-weight="700" text-anchor="end">1.200×</text>
+<circle cx="477.24" cy="323" r="5" fill="#fbfcfe" stroke="#96510a" stroke-width="2"/>
+<text x="183" y="373" font-size="15" fill="#142c44" font-weight="400" text-anchor="end">8,192</text>
+<text x="928" y="373" font-size="15" fill="#96510a" font-weight="500" text-anchor="end">2.088×</text>
+<text x="819" y="373" font-size="14" fill="#5f6d7b" font-weight="600" text-anchor="end">OOM</text>
+<circle cx="480.35" cy="368" r="5" fill="#fbfcfe" stroke="#96510a" stroke-width="2"/>
+<path d="M26.00 391 L932.00 391" stroke="#cdd8e1" stroke-width="1"/>
+<text x="26" y="418" font-size="15" fill="#142c44" font-weight="600" text-anchor="start">Transformer</text>
+<text x="183" y="418" font-size="15" fill="#142c44" font-weight="400" text-anchor="end">512</text>
+<text x="928" y="418" font-size="15" fill="#96510a" font-weight="500" text-anchor="end">1.603×</text>
+<path d="M397.16 413 L401.44 413" stroke="#b8c6d4" stroke-width="2"/>
+<path d="M396.83 413 L398.04 413" stroke="#007771" stroke-width="3"/>
+<circle cx="397.16" cy="413" r="5" fill="#007771" stroke="#007771" stroke-width="2"/>
+<text x="819" y="418" font-size="15" fill="#007771" font-weight="700" text-anchor="end">1.577×</text>
+<circle cx="401.44" cy="413" r="5" fill="#fbfcfe" stroke="#96510a" stroke-width="2"/>
+<text x="183" y="463" font-size="15" fill="#142c44" font-weight="400" text-anchor="end">4,096</text>
+<text x="928" y="463" font-size="15" fill="#96510a" font-weight="500" text-anchor="end">1.989×</text>
+<path d="M381.60 458 L464.22 458" stroke="#b8c6d4" stroke-width="2"/>
+<path d="M381.38 458 L381.79 458" stroke="#007771" stroke-width="3"/>
+<circle cx="381.60" cy="458" r="5" fill="#007771" stroke="#007771" stroke-width="2"/>
+<text x="819" y="463" font-size="15" fill="#007771" font-weight="700" text-anchor="end">1.481×</text>
+<circle cx="464.22" cy="458" r="5" fill="#fbfcfe" stroke="#96510a" stroke-width="2"/>
+<text x="183" y="508" font-size="15" fill="#142c44" font-weight="400" text-anchor="end">8,192</text>
+<text x="928" y="508" font-size="15" fill="#96510a" font-weight="500" text-anchor="end">2.229×</text>
+<text x="819" y="508" font-size="14" fill="#5f6d7b" font-weight="600" text-anchor="end">OOM</text>
+<circle cx="503.28" cy="503" r="5" fill="#fbfcfe" stroke="#96510a" stroke-width="2"/>
+<path d="M26.00 526 L932.00 526" stroke="#cdd8e1" stroke-width="1"/>
+<text x="26" y="554" font-size="14" fill="#485f75" font-weight="400" text-anchor="start">1× 表示两端吞吐相同。绿色横线为 4090 五次实测范围，短于标记时被覆盖。</text>
+<text x="26" y="577" font-size="14" fill="#485f75" font-weight="400" text-anchor="start">各设备独立配对。驱动、CUDA 和 PyTorch 版本不同，MLP 使用同教师的另一份权重。</text>
+</g></svg>

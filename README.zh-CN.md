@@ -4,14 +4,14 @@
 
 [English](README.md) · [向量环境 API v1](docs/vector-env.md) · [性能与复现](docs/performance.md) · [系统架构](docs/architecture.md) · [版本记录](CHANGELOG.md)
 
-[最新发布版 v0.7.0](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.7.0) · [MIT 许可证](LICENSE) · [第三方软件](THIRD_PARTY.md) · [天凤牌谱使用说明](docs/data-usage.md)
+[最新发布版 v0.8.0](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.8.0) · [MIT 许可证](LICENSE) · [第三方软件](THIRD_PARTY.md) · [天凤牌谱使用说明](docs/data-usage.md)
 
 ## 在 CPU 上完成第一场半庄
 
 需要 Python 3.10 及以上版本、C++20 编译器和 CMake 3.20 及以上版本。CPU 示例只依赖原生扩展和 NumPy。以下命令适用于 Unix Shell。
 
 ```bash
-git clone --branch v0.7.0 https://github.com/CHUBIKM/RiichiForge.git
+git clone --branch v0.8.0 https://github.com/CHUBIKM/RiichiForge.git
 cd RiichiForge
 python3 -m venv .venv
 source .venv/bin/activate
@@ -87,7 +87,13 @@ RiichiForge v0.7.0 新增紧凑型 MLP 和 ResNet 的 [FP32 推理快照](bench/
 
 [实验方法与限制](docs/fast-inference.md) · [逐轮计时](bench/results/fast-infer-2026-12-14) · [复现命令](bench/fast_infer/README.md) · [早期天凤实验](docs/figures/riichiforge-v0.6.0.pdf)
 
-[双语图表 PDF](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-chart.pdf) · [中文技术报告 PDF](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-report.zh-CN.pdf) · [性能数据 CSV](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-rates.csv)
+## 连续训练、多卡扩展与跨架构验证
+
+RiichiForge v0.8.0 新增保留优化器状态的连续 PPO 训练验证、单节点多卡数据并行 PPO，以及在 RTX 4090（Ada Lovelace，SM 8.9）上的跨架构实测：
+
+- **连续 PPO 训练**（[报告](docs/continuous-ppo.md)）：在 RTX PRO 6000 上保留参数与 Adam 动量连续更新，8,192 桌下 ResNet 与 Transformer 端到端持续吞吐分别为原生 JAX 的 **2.332×** 和 **2.393×**，并通过跨进程断点续训哈希核验与 KL 正则敏感性对照。
+- **多卡扩展实测**（[报告](docs/multi-gpu-scaling.md) · [多卡复现步骤](bench/scaling/REPRODUCE.md)）：在无 NVLink（PCIe + SHM）的 4 × RTX 4090 节点上，`ParallelPPO` 每卡 4,096 桌（共 16,384 桌）的弱扩展效率达 **Transformer 94.1%（96.7 万/秒）、ResNet 93.8%（151.2 万/秒）、MLP 86.6%（682.2 万/秒）**；总计 4,096 桌四卡强扩展加速 **3.08× / 2.78× / 1.29×**。全部 72 轮多卡更新跨卡参数与 Adam 矩 SHA-256 100% 一致。
+- **跨 GPU 架构同卡配对**（[报告](docs/cross-architecture.md)）：在单张 RTX 4090 上，512 和 4,096 桌全部三种模型共 **30/30 次端到端配对均领先 MahJax 0.3.4 + 原生 JAX（1.200× – 2.781×）**。即使大批量纯前向与 ResNet 学习器在 4090 上由 JAX 领先，设备常驻自博弈采集（1.689× – 3.103×）仍保证端到端稳健胜出。8,192 桌在双框架同驻时触及 24 GB 显存上限 OOM。
 
 ## 规则验证与复算
 
@@ -97,6 +103,9 @@ RiichiForge v0.7.0 新增紧凑型 MLP 和 ResNet 的 [FP32 推理快照](bench/
 
 ```bash
 python3 bench/figures/build.py --check
+python3 bench/continuous/audit_continuous.py
+python3 bench/scaling/audit_scaling.py
+python3 bench/cross_arch/audit_cross_arch.py
 python3 bench/fast_infer/audit_fast.py
 python3 bench/tenhou/audit.py
 ```

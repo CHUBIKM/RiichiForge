@@ -1,0 +1,60 @@
+{
+  "batch": 512,
+  "scale": 1.0,
+  "job": "70853",
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.13.0+cu130",
+  "cuda": "13.0",
+  "mahjax": "0.3.4",
+  "jax": "0.7.2",
+  "kind": "resnet",
+  "initial": "580c1e73ec8e87735a3b587a97a4d69fd3b55854a605ac14f6d387e29510d41b",
+  "params": 207960,
+  "source": "39519687bb5ebacd43e78ab25c8902490502c18ef3d21c863cbe9d0593d80ac1",
+  "training_source": "39519687bb5ebacd43e78ab25c8902490502c18ef3d21c863cbe9d0593d80ac1",
+  "optax": "0.2.6",
+  "bc": "580c1e73ec8e87735a3b587a97a4d69fd3b55854a605ac14f6d387e29510d41b",
+  "precision": {
+    "matmul_tf32": false,
+    "cudnn_tf32": false,
+    "autocast": false,
+    "jax_precision": "highest",
+    "sm": [
+      8,
+      9
+    ]
+  },
+  "inference_impl": "PackedPolicy",
+  "input_sha256": "6cf8171152379181e965397303cb1916af3002ffd9ec7070c882b965a8559982",
+  "calls": 256,
+  "trials": [
+    {
+      "cuda": 0.03293530619703233,
+      "jax": 1.7394625039305538
+    },
+    {
+      "jax": 0.03994716191664338,
+      "cuda": 0.032920137979090214
+    },
+    {
+      "cuda": 0.03278358606621623,
+      "jax": 0.036520194029435515
+    },
+    {
+      "jax": 0.03622897807508707,
+      "cuda": 0.030582495965063572
+    },
+    {
+      "cuda": 0.030518115032464266,
+      "jax": 0.03658869490027428
+    },
+    {
+      "jax": 0.03635158599354327,
+      "cuda": 0.030593416187912226
+    }
+  ],
+  "logits_max": 3.0517578125e-05,
+  "value_max": 0.0,
+  "max_error": 3.0517578125e-05,
+  "mean_error": 1.1938423085666727e-06
+}

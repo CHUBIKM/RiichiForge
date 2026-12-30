@@ -11,6 +11,7 @@ LAYERS = {"resnet": 4, "transformer": 3}
 
 
 class ResidualConv(nn.Module):
+    pack_training = False
     specialized = False
 
     def __init__(self):
@@ -22,6 +23,10 @@ class ResidualConv(nn.Module):
         if self.specialized:
             from .short_ops import Conv8
 
+            if self.pack_training:
+                hidden = Conv8.apply(x, self.conv1.weight, self.conv1.bias, True, True)
+                y = Conv8.apply(hidden, self.conv2.weight, self.conv2.bias, True, False)
+                return torch.add(x, y, alpha=0.5).relu_()
             hidden = Conv8.apply(x, self.conv1.weight, self.conv1.bias)
             return F.relu(
                 x
@@ -80,6 +85,7 @@ class TilePolicy(nn.Module):
             raise ValueError("expected resnet or transformer")
         self.fast_ffn = self.fuse_norm = False
         self.split_k = 1
+        self.pack_training = False
         self.kind = kind
         self.stem = nn.Linear(124, TOKENS * WIDTH)
         block = {"resnet": ResidualConv, "transformer": Encoder}[kind]
@@ -116,6 +122,13 @@ class TilePolicy(nn.Module):
         for m in self.modules():
             if isinstance(m, TokenNorm):
                 m.split_gradient = enabled and split_norm
+        return self
+
+    def pack_for_training(self, enabled=True):
+        """Opt into contiguous GEMMs before capture. Repack live weights on each step."""
+        self.pack_training = enabled
+        for block in self.blocks:
+            block.pack_training = enabled
         return self
 
     def fuse_transformer(self):

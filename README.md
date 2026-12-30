@@ -4,14 +4,14 @@
 
 [简体中文](README.zh-CN.md) · [Vector API v1](docs/vector-env.md) · [Performance](docs/performance.md) · [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md)
 
-[Latest release v0.7.0](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.7.0) · [MIT license](LICENSE) · [Third-party software](THIRD_PARTY.md) · [Tenhou data use](docs/data-usage.md)
+[Latest release v0.8.0](https://github.com/CHUBIKM/RiichiForge/releases/tag/v0.8.0) · [MIT license](LICENSE) · [Third-party software](THIRD_PARTY.md) · [Tenhou data use](docs/data-usage.md)
 
 ## Start on CPU
 
 Use Python 3.10+, a C++20 compiler and CMake 3.20+. The CPU example only needs the native extension and NumPy. The commands below use a Unix shell.
 
 ```bash
-git clone --branch v0.7.0 https://github.com/CHUBIKM/RiichiForge.git
+git clone --branch v0.8.0 https://github.com/CHUBIKM/RiichiForge.git
 cd RiichiForge
 python3 -m venv .venv
 source .venv/bin/activate
@@ -87,7 +87,13 @@ One Transformer table out of 8,192 differed in actions and final points. At 512 
 
 [Methods and limits](docs/performance.md) · [All timings](bench/results/fast-infer-2026-12-14) · [Reproduce](bench/fast_infer/README.md) · [Earlier Tenhou study](docs/figures/riichiforge-v0.6.0.pdf)
 
-[Bilingual chart (PDF)](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-chart.pdf) · [Chinese technical report (PDF)](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-report.zh-CN.pdf) · [Performance data (CSV)](https://github.com/CHUBIKM/RiichiForge/releases/download/v0.7.0/RiichiForge-v0.7.0-rates.csv)
+## Continuous training, multi-GPU scaling and Ada Lovelace
+
+RiichiForge v0.8.0 adds persistent-state multi-update benchmarks, verified multi-GPU data-parallel PPO, and cross-architecture validation on RTX 4090 (Ada Lovelace, SM 8.9):
+
+- **Continuous PPO** ([report](docs/continuous-ppo.md)): Retaining policy weights and Adam moments across rounds on RTX PRO 6000, RiichiForge reaches **2.332× (ResNet)** and **2.393× (Transformer)** end-to-end throughput over native JAX at 8,192 tables, with verified cross-process checkpoint resume and KL-anchor sensitivity checks.
+- **Multi-GPU scaling** ([report](docs/multi-gpu-scaling.md) · [run on 1–4 GPUs](bench/scaling/REPRODUCE.md)): On a 4 × RTX 4090 node without NVLink (PCIe + SHM), `ParallelPPO` achieves **94.1% (Transformer, 967k/s)**, **93.8% (ResNet, 1.51M/s)** and **86.6% (MLP, 6.82M/s)** weak-scaling efficiency at 4,096 tables/GPU (16,384 total), and **3.08× / 2.78× / 1.29×** 4-GPU strong scaling at 4,096 total tables. All 72 multi-GPU updates match across ranks by SHA-256 on parameters and Adam moments.
+- **Cross-architecture paired check** ([report](docs/cross-architecture.md)): On one RTX 4090, RiichiForge leads MahJax 0.3.4 + native JAX end-to-end in **30 / 30 paired trials** across MLP, ResNet and Transformer at 512 and 4,096 tables (**1.200× – 2.781×**), driven by **1.689× – 3.103×** faster online self-play collection even where large-batch pure forward or the ResNet learner trail JAX on Ada. Dual-framework co-residency OOMs at 8,192 tables on 24 GB.
 
 ## Rule checks and reproduction
 
@@ -97,6 +103,9 @@ Check the published figures and replay counts on CPU using the Python standard l
 
 ```bash
 python3 bench/figures/build.py --check
+python3 bench/continuous/audit_continuous.py
+python3 bench/scaling/audit_scaling.py
+python3 bench/cross_arch/audit_cross_arch.py
 python3 bench/fast_infer/audit_fast.py
 python3 bench/tenhou/audit.py
 ```
